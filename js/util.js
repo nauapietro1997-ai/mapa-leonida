@@ -62,7 +62,7 @@
       return caixa;
     }
     const img = el("img", {
-      src: "assets/icones/" + nome + ".png",
+      src: "assets/icones/" + nome + ".png?v=20261128", // 28/11/2026: silhuetas (troca o cache)
       alt: "",
       width: 64,
       height: 64,
@@ -159,7 +159,9 @@
     )
       return s;
     if (s.length > 2000) return null;
-    if (/^assets\/(icones|marca)\/[a-z0-9-]+\.png$/.test(s)) return s;
+    // ?v=AAAAMMDD opcional: troca o cache quando os ícones mudam (28/11/2026)
+    if (/^assets\/(icones|marca)\/[a-z0-9-]+\.png(\?v=\d{8})?$/.test(s))
+      return s;
     if (
       /^img\/[A-Za-z0-9/_.-]+\.(webp|jpe?g|png)$/.test(s) &&
       !s.includes("..")

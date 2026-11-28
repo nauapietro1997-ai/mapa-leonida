@@ -1126,9 +1126,10 @@ body:has(.detalhe:not([hidden])) .leaflet-top.leaflet-left {
 }
 
 /* ---------- Pinos ----------
-   O ícone da categoria JÁ é o pino: círculo liso da cor da categoria com o símbolo branco
-   (assets/icones). Só um contorno escuro fino para destacar do mapa; nada de filter
-   (drop-shadow em ~220 pinos pesava no zoom). Hover = só cresce um pouco, rápido.
+   28/11/2026: o ícone da categoria é uma SILHUETA recortada (arte do Flow, assets/icones),
+   sem círculo nem anel: o pino é só a silhueta, com contorno azul-marinho da própria arte e
+   uma sombra leve para ler sobre o mapa. Durante a animação de zoom do Leaflet a sombra sai
+   (.leaflet-zoom-anim), porque filter em ~300 pinos pesava. Hover = só cresce um pouco.
    Estas regras valem SÓ no site público e mandam por cima do camadas-gta.css (mapa da live). */
 .pino-wrap {
   background: none;
@@ -1139,12 +1140,14 @@ body:has(.detalhe:not([hidden])) .leaflet-top.leaflet-left {
 .pino {
   --cor: #fff;
   position: relative;
-  width: 28px;
-  height: 28px;
+  width: 34px;
+  height: 34px;
   display: grid;
   place-items: center;
+  margin: 0;
+  padding: 0;
   border: 0;
-  border-radius: 50%;
+  border-radius: 0;
   background: none;
   box-shadow: none;
   transition:
@@ -1153,18 +1156,23 @@ body:has(.detalhe:not([hidden])) .leaflet-top.leaflet-left {
     filter 0.35s ease;
 }
 .pino-ic {
-  width: 28px;
-  height: 28px;
+  width: 34px;
+  height: 34px;
   display: grid;
   place-items: center;
-  border-radius: 50%;
   font-size: 16px;
   line-height: 1;
-  box-shadow: 0 0 0 1.5px rgb(0 0 0 / 0.55);
+}
+.pino-ic img {
+  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.75));
+}
+.leaflet-zoom-anim .pino-ic img {
+  filter: none;
 }
 .pino-ic.ic-emoji {
   width: 24px;
   height: 24px;
+  border-radius: 50%;
   background: var(--noite);
   border: 2px solid var(--cor);
   font-size: 12px;
@@ -1172,9 +1180,8 @@ body:has(.detalhe:not([hidden])) .leaflet-top.leaflet-left {
 .pino-wrap:hover .pino {
   transform: scale(1.12);
 }
-/* ponto aberto: uma regra só (a do camadas-gta.css pulava com mola e o anel pulsava sem
-   parar). Entra crescendo em 220 ms, contorno branco de 2 px e o anel rosa "trava" no
-   pino uma vez (~600 ms) e fica parado. */
+/* ponto aberto: entra crescendo em 220 ms e fica parado. Sem círculo: contorno branco fino
+   seguindo a forma da silhueta + brilho rosa que "acende" uma vez (~600 ms) e fica. */
 .pino.sel {
   transform: scale(1.5);
   background: none;
@@ -1191,9 +1198,20 @@ body:has(.detalhe:not([hidden])) .leaflet-top.leaflet-left {
   transform: scale(1.6);
 }
 .pino.sel .pino-ic {
-  box-shadow:
-    0 0 0 2px #fff,
-    0 0 0 3px rgb(0 0 0 / 0.45);
+  animation: none; /* o mapa da live flutua; o site fica parado */
+}
+.pino.sel .pino-ic img {
+  filter: drop-shadow(0.75px 0 0 #fff) drop-shadow(-0.75px 0 0 #fff)
+    drop-shadow(0 0.75px 0 #fff) drop-shadow(0 -0.75px 0 #fff)
+    drop-shadow(0 0 5px rgb(255 46 136 / 0.95));
+  animation: pub-brilho 600ms var(--entra) 1 both;
+}
+@keyframes pub-brilho {
+  from {
+    filter: drop-shadow(0.75px 0 0 #fff) drop-shadow(-0.75px 0 0 #fff)
+      drop-shadow(0 0.75px 0 #fff) drop-shadow(0 -0.75px 0 #fff)
+      drop-shadow(0 0 0 rgb(255 46 136 / 0));
+  }
 }
 .pino.sel .pino-ic.ic-emoji {
   background: var(--cor);
@@ -1201,19 +1219,7 @@ body:has(.detalhe:not([hidden])) .leaflet-top.leaflet-left {
   box-shadow: none;
 }
 .pino.sel::before {
-  inset: -5px;
-  border: 2px solid var(--rosa);
-  animation: pub-anel 600ms var(--entra) 1 both;
-}
-@keyframes pub-anel {
-  from {
-    transform: scale(1.8);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 0.95;
-  }
+  content: none;
 }
 .pino.pego .pino-ic {
   filter: grayscale(1);
@@ -1237,8 +1243,8 @@ body:has(.detalhe:not([hidden])) .leaflet-top.leaflet-left {
 }
 .mapa-longe .pino,
 .mapa-longe .pino-ic {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
 }
 .mapa-longe .pino-ic.ic-emoji {
   width: 16px;
@@ -2170,9 +2176,8 @@ body:has(.detalhe:not([hidden])) .leaflet-top.leaflet-left {
       opacity 150ms ease,
       visibility 0s !important;
   }
-  .pino.sel::before {
-    transform: none;
-    opacity: 0.95;
+  .pino.sel .pino-ic img {
+    animation: none;
   }
 }
 @media (prefers-reduced-motion: reduce) and (max-width: 900px) {
