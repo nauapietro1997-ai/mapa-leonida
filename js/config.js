@@ -27,7 +27,9 @@ window.CONFIG = Object.freeze({
   // 0-6 (6 = 2x, nítido). Ligado, ele é o fundo em TODOS os zooms; faltando img/tiles-decalque, o site
   // volta sozinho para MAPA_TILES. Trocar o ?v= sempre que os ladrilhos forem refeitos.
   MAPA_BASE_VETOR: true,
-  MAPA_TILES_VETOR: "img/tiles-decalque/{z}/{x}/{y}.webp?v=20261124b",
+  // 28/11/2026: Vice City com a v11 (mapa do jogo de dia), igual à live (img/tiles-decalque-v11 = cópia
+  // de assets/baixados/tiles-decalque-v11). Desfazer: "img/tiles-decalque/{z}/{x}/{y}.webp?v=20261124b".
+  MAPA_TILES_VETOR: "img/tiles-decalque-v11/{z}/{x}/{y}.webp?v=20261128",
   MAPA_TILES_NIVEL_EXTRA: false, // existe img/tiles/6 (pôster 2x, ferramentas/gerar-tiles-nivel6.py)
   MAPA_TILES_LARGURA: 5775,
   MAPA_TILES_ALTURA: 7900,
