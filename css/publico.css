@@ -1583,6 +1583,264 @@ body:has(.detalhe:not([hidden])) .leaflet-top.leaflet-left {
   border-top: 1px solid var(--linha);
 }
 
+/* ---------- Cartas dos conjuntos (28/11/2026) ----------
+   Com o cartão de um conjunto aberto, as cartas viram pinos (a cartinha dourada,
+   assets/icones/carta.png) numa camada própria por cima dos outros pinos, que ficam apagados.
+   "?" = posição de uma fonte só. A carta clicada cresce e ganha contorno branco. */
+.pino.pino-carta,
+.pino.pino-carta .pino-ic {
+  width: 24px;
+  height: 24px;
+}
+.mapa-longe .pino.pino-carta,
+.mapa-longe .pino.pino-carta .pino-ic {
+  width: 20px;
+  height: 20px;
+}
+.pino.pino-carta.conferir::after {
+  content: "?";
+  position: absolute;
+  top: -5px;
+  right: -7px;
+  width: 13px;
+  height: 13px;
+  display: grid;
+  place-items: center;
+  background: var(--noite);
+  border: 1px solid var(--ouro);
+  color: var(--ouro);
+  font: 700 9px / 1 var(--f-rotulo);
+  pointer-events: none;
+}
+.pino.pino-carta.carta-sel {
+  transform: scale(1.5);
+  animation: pub-sel-entrar 220ms var(--entra);
+}
+.pino.pino-carta.carta-sel .pino-ic img {
+  filter: drop-shadow(0.75px 0 0 #fff) drop-shadow(-0.75px 0 0 #fff)
+    drop-shadow(0 0.75px 0 #fff) drop-shadow(0 -0.75px 0 #fff)
+    drop-shadow(0 0 5px rgb(255 211 106 / 0.95));
+}
+.pino-wrap:hover .pino.pino-carta.carta-sel {
+  transform: scale(1.6);
+}
+/* com as cartas na tela, os outros pinos e grupos ficam apagados; as cartas nunca */
+#mapa.com-cartas .pino:not(.pino-carta),
+#mapa.com-cartas .grupo-gta-wrap {
+  opacity: 0.35;
+  filter: saturate(0.5);
+}
+.tem-selecionado .pino.pino-carta:not(.sel) {
+  opacity: 1;
+  filter: none;
+}
+.leaflet-tooltip.dica-carta {
+  padding: var(--e-4) var(--e-8);
+  background: var(--hud);
+  border: 1px solid var(--linha-forte);
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--texto);
+  font: 400 var(--t-13) / 1.3 var(--f-texto);
+  width: max-content;
+  max-width: 240px;
+  white-space: normal;
+}
+.leaflet-tooltip.dica-carta::before {
+  display: none;
+}
+.dica-carta strong,
+.dica-carta span,
+.dica-carta em {
+  display: block;
+}
+.dica-carta strong {
+  color: var(--ouro);
+  font-weight: 600;
+}
+.dica-carta .dica-local {
+  color: var(--texto-2);
+}
+.dica-carta em {
+  margin-top: 2px;
+  color: var(--texto-3);
+  font: 600 var(--t-11) / 1.2 var(--f-rotulo);
+  font-style: normal;
+  letter-spacing: var(--rotulo-esp);
+  text-transform: uppercase;
+}
+/* lista das cartas no cartão do conjunto */
+.cartas-mapa-linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-8) var(--e-12);
+  margin-bottom: var(--e-8);
+}
+.cartas-interruptor {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-8);
+  min-height: 36px;
+  color: var(--texto);
+  font: 600 var(--t-13) / 1 var(--f-rotulo);
+  letter-spacing: var(--rotulo-esp);
+  cursor: pointer;
+}
+.cartas-interruptor.desligado {
+  color: var(--texto-3);
+  cursor: default;
+}
+.cartas-interruptor input {
+  appearance: none;
+  position: relative;
+  width: 34px;
+  height: 18px;
+  margin: 0;
+  border: 1px solid var(--linha-forte);
+  background: transparent;
+  cursor: inherit;
+  transition:
+    background 150ms var(--entra),
+    border-color 150ms var(--entra);
+}
+.cartas-interruptor input::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 10px;
+  height: 10px;
+  background: var(--texto-3);
+  transition:
+    transform 150ms var(--entra),
+    background 150ms var(--entra);
+}
+.cartas-interruptor input:checked {
+  border-color: var(--ouro);
+  background: rgb(255 211 106 / 0.14);
+}
+.cartas-interruptor input:checked::after {
+  transform: translateX(16px);
+  background: var(--ouro);
+}
+.cartas-interruptor input:focus-visible {
+  outline: 2px solid var(--ouro);
+  outline-offset: 2px;
+}
+.cartas-no-mapa {
+  color: var(--texto-3);
+  font: 600 var(--t-11) / 1 var(--f-rotulo);
+  letter-spacing: var(--rotulo-esp);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+.cartas-lista {
+  max-height: 320px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  border-top: 1px solid var(--linha);
+}
+.cartas-lista ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.carta-grupo h4 {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: var(--e-8) var(--e-4) var(--e-4);
+  color: var(--texto-3);
+  font: 600 var(--t-11) / 1.2 var(--f-rotulo);
+  letter-spacing: var(--rotulo-esp);
+  text-transform: uppercase;
+}
+.carta {
+  display: grid;
+  gap: 2px;
+  padding: var(--e-8) var(--e-4) var(--e-8) var(--e-8);
+  border-bottom: 1px solid var(--linha);
+  border-left: 2px solid transparent;
+  transition:
+    background 150ms var(--entra),
+    border-color 150ms var(--entra);
+}
+.carta.carta-destaque {
+  border-left-color: var(--ouro);
+  background: rgb(255 211 106 / 0.08);
+}
+.carta-nome {
+  color: var(--texto);
+  font-weight: 600;
+}
+.carta-cor {
+  margin-left: var(--e-8);
+  color: var(--ouro);
+  font: 600 var(--t-11) / 1 var(--f-rotulo);
+  letter-spacing: var(--rotulo-esp);
+  text-transform: uppercase;
+}
+.carta-local {
+  color: var(--texto-2);
+  font-size: var(--t-13);
+  overflow-wrap: anywhere;
+}
+.carta-pos {
+  color: var(--texto-3);
+  font-size: var(--t-13);
+}
+.carta-pos a {
+  font-weight: 600;
+}
+.carta-ver {
+  min-height: 28px;
+  padding: 0 var(--e-8);
+  border: 1px solid var(--linha-forte);
+  background: transparent;
+  color: var(--texto);
+  font: 600 var(--t-11) / 1 var(--f-rotulo);
+  letter-spacing: var(--rotulo-esp);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.carta-ver:hover,
+.carta-ver:focus-visible {
+  border-color: var(--ouro);
+  color: var(--ouro);
+}
+.carta-conferir {
+  color: var(--sol);
+}
+.cartas-nota {
+  margin-top: var(--e-8) !important;
+  color: var(--texto-3) !important;
+  font-size: var(--t-13);
+}
+/* celular: com as cartas na tela, a folha fica mais baixa para sobrar mapa */
+@media (max-width: 900px) {
+  body.cartas-visiveis .detalhe[data-tipo="ponto"] {
+    max-height: 44%;
+  }
+  .cartas-lista {
+    max-height: none;
+    overflow: visible;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pino.pino-carta.carta-sel,
+  .cartas-interruptor input,
+  .cartas-interruptor input::after,
+  .carta {
+    animation: none;
+    transition: none;
+  }
+}
+
 /* ---------- Formulários ---------- */
 .form-sugestao {
   display: grid;

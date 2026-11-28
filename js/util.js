@@ -40,16 +40,23 @@
   // Ícone da categoria: imagem gerada (assets/icones/<nome>.png). Se o arquivo
   // não existir, troca sozinho pelo emoji (o pino continua funcionando).
   const iconesFaltando = new Set(); // não pede de novo um arquivo que já deu erro
-  function iconeCategoria(categoria, subtipo, classe) {
+  // Conjunto de cartas e pinos das cartas: a cartinha dourada (assets/icones/carta.png, 28/11/2026,
+  // arte do Flow aprovada pelo dono). Use iconeCategoria("carta", null, classe) ou passe
+  // ehConjunto = true para um ponto de conjunto. Os outros colecionáveis seguem com a estrela.
+  const ICONE_CARTA = { nome: "carta", emoji: "🃏", v: "20261128b" };
+  function iconeCategoria(categoria, subtipo, classe, ehConjunto) {
+    const carta = categoria === "carta" || !!ehConjunto;
     const cat = CATEGORIAS[categoria] || CATEGORIAS.misterios;
-    const nome =
-      categoria === "veiculos" && SUBTIPOS[subtipo] && subtipo !== "carro"
+    const nome = carta
+      ? ICONE_CARTA.nome
+      : categoria === "veiculos" && SUBTIPOS[subtipo] && subtipo !== "carro"
         ? subtipo
         : CATEGORIAS[categoria]
           ? categoria
           : "misterios";
-    const emoji =
-      categoria === "veiculos" && SUBTIPOS[subtipo]
+    const emoji = carta
+      ? ICONE_CARTA.emoji
+      : categoria === "veiculos" && SUBTIPOS[subtipo]
         ? SUBTIPOS[subtipo]
         : cat.icone;
     const caixa = el("span", {
@@ -62,7 +69,8 @@
       return caixa;
     }
     const img = el("img", {
-      src: "assets/icones/" + nome + ".png?v=20261128", // 28/11/2026: silhuetas (troca o cache)
+      // 28/11/2026: silhuetas (troca o cache); a cartinha tem a sua versão
+      src: "assets/icones/" + nome + ".png?v=" + (carta ? ICONE_CARTA.v : "20261128"),
       alt: "",
       width: 64,
       height: 64,
@@ -160,7 +168,7 @@
       return s;
     if (s.length > 2000) return null;
     // ?v=AAAAMMDD opcional: troca o cache quando os ícones mudam (28/11/2026)
-    if (/^assets\/(icones|marca)\/[a-z0-9-]+\.png(\?v=\d{8})?$/.test(s))
+    if (/^assets\/(icones|marca)\/[a-z0-9-]+\.png(\?v=\d{8}[a-z]?)?$/.test(s))
       return s;
     if (
       /^img\/[A-Za-z0-9/_.-]+\.(webp|jpe?g|png)$/.test(s) &&

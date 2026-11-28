@@ -133,9 +133,10 @@
   }
 
   // Pino = ícone gerado da categoria (assets/icones). Sem o arquivo, vira o círculo com emoji.
-  function iconePino(categoria, extra, subtipo) {
+  // ehConjunto: ponto de conjunto de cartas (cartinha no lugar da estrela)
+  function iconePino(categoria, extra, subtipo, ehConjunto) {
     const cat = CATEGORIAS[categoria] || CATEGORIAS.misterios;
-    const pino = el("span", { class: "pino " + (extra || ""), cor: cat.cor }, iconeCategoria(categoria, subtipo, "pino-ic"));
+    const pino = el("span", { class: "pino " + (extra || ""), cor: cat.cor }, iconeCategoria(categoria, subtipo, "pino-ic", ehConjunto));
     return L.divIcon({ className: "pino-wrap", html: pino, iconSize: [40, 40], iconAnchor: [20, 20] });
   }
 

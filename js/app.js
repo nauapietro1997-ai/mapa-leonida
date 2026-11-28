@@ -196,6 +196,8 @@
   function fecharPainelAgora() {
     detalhe.hidden = true;
     selecionado = null;
+    cartasConjunto = null;
+    cartaDestacada = null;
     cancelarEscolha();
     atualizarPinos();
     marcarLista();
@@ -248,7 +250,7 @@
       const cl = selecionado === p.id ? "sel" : "";
       // só troca o ícone quando muda (assim o "apagar os outros" anima suave)
       if (classesAtuais[p.id] !== cl) {
-        m.setIcon(iconePino(p.categoria, cl, p.subtipo));
+        m.setIcon(iconePino(p.categoria, cl, p.subtipo, ehConjunto(p)));
         classesAtuais[p.id] = cl;
       }
       m.setZIndexOffset(selecionado === p.id ? 1000 : 0);
@@ -261,7 +263,10 @@
       });
     }
     agrupamento.definir(lista);
-    GTA.destacar(mapa, selecionado && lista.some((x) => x.id === selecionado));
+    const destaque = !!(selecionado && lista.some((x) => x.id === selecionado));
+    if (destaque || !cartasNaTela()) GTA.destacar(mapa, destaque);
+    else mapa.getContainer().classList.remove("tem-selecionado");
+    desenharPinosCartas();
   }
 
   // Põe o ponto aberto no meio da parte livre do mapa: acima da folha (celular) ou à
@@ -288,6 +293,319 @@
     }).observe(detalhe);
   }
 
+  // ---------- Cartas dos conjuntos (pinos por conjunto) ----------
+  // dados/cartas.json (gerado por ferramentas/exportar-cartas.js a partir do mapa da live), casado
+  // pelo "slug" do ponto do conjunto. Os pinos das cartas aparecem SÓ com o cartão do conjunto
+  // aberto e o interruptor "Mostrar cartas no mapa" ligado; somem ao fechar. Ficam numa camada
+  // própria, fora dos grupos. O site não guarda "peguei" (não há estado por visitante no mapa).
+  let cartasPorSlug = {};
+  const pedidoCartas = lerJson("dados/cartas.json").then((j) => {
+    const c =
+      j && j.conjuntos && typeof j.conjuntos === "object" ? j.conjuntos : {};
+    const m = {};
+    for (const [slug, lista] of Object.entries(c)) {
+      if (!/^[a-z0-9-]{1,80}$/.test(slug) || !Array.isArray(lista)) continue;
+      m[slug] = lista.filter((x) => x && typeof x.nome === "string");
+    }
+    cartasPorSlug = m;
+  });
+  const cartasDe = (p) => (p && p.slug && cartasPorSlug[p.slug]) || null;
+  const ehConjunto = (p) => !!(cartasDe(p) && cartasDe(p).length);
+  const posCarta = (c) =>
+    Number.isFinite(c.x) &&
+    Number.isFinite(c.y) &&
+    c.x >= 0 &&
+    c.y >= 0 &&
+    c.x <= window.CONFIG.MAPA_LARGURA &&
+    c.y <= window.CONFIG.MAPA_ALTURA;
+  const nomeCarta = (c) => c.nome + (c.cor ? " (" + c.cor + ")" : "");
+  let cartasConjunto = null; // id do ponto do conjunto aberto
+  let cartasLigadas = true;
+  let cartaDestacada = null; // chave
+  const paneCartas = mapa.createPane("cartasGTA");
+  paneCartas.style.zIndex = 610; // acima dos pinos (600), abaixo das dicas (650)
+  const camadaCartas = L.layerGroup();
+  const pinosCartas = new Map();
+
+  function cartasNaTela() {
+    const p = cartasConjunto && pontos.find((x) => x.id === cartasConjunto);
+    return (
+      !!p &&
+      cartasLigadas &&
+      !detalhe.hidden &&
+      detalhe.dataset.tipo === "ponto" &&
+      selecionado === cartasConjunto &&
+      (cartasDe(p) || []).some(posCarta)
+    );
+  }
+
+  function desenharPinosCartas() {
+    camadaCartas.clearLayers();
+    pinosCartas.clear();
+    const p = cartasConjunto && pontos.find((x) => x.id === cartasConjunto);
+    const lista = cartasNaTela() ? cartasDe(p).filter(posCarta) : [];
+    for (const c of lista) {
+      const destacada = cartaDestacada === c.chave;
+      const pino = el(
+        "span",
+        {
+          class:
+            "pino pino-carta" +
+            (c.conferir ? " conferir" : "") +
+            (destacada ? " carta-sel" : ""),
+          cor: "#ffd36a",
+        },
+        U.iconeCategoria("carta", null, "pino-ic"),
+      );
+      const m = L.marker(paraLatLng(c.x, c.y), {
+        icon: L.divIcon({
+          className: "pino-wrap pino-carta-wrap",
+          html: pino,
+          iconSize: [32, 32],
+          iconAnchor: [16, 16],
+        }),
+        pane: "cartasGTA",
+        keyboard: true,
+        zIndexOffset: destacada ? 1000 : 0,
+      });
+      m.bindTooltip(
+        el(
+          "span",
+          null,
+          el("strong", { text: nomeCarta(c) }),
+          c.local ? el("span", { class: "dica-local", text: c.local }) : null,
+          c.conferir ? el("em", { text: "Posição a conferir no jogo" }) : null,
+        ),
+        { direction: "top", offset: [0, -12], className: "dica-carta" },
+      );
+      m.on("add", () => {
+        const e = m.getElement();
+        if (!e) return;
+        e.setAttribute("role", "button");
+        e.setAttribute(
+          "aria-label",
+          "Carta " + nomeCarta(c) + (c.local ? ", " + c.local : ""),
+        );
+        e.dataset.carta = c.chave;
+      });
+      m.on("click", () => focarCarta(p, c, false));
+      m.on("keypress", (ev) => {
+        const k = ev.originalEvent;
+        if (k && (k.key === "Enter" || k.keyCode === 13)) focarCarta(p, c, false);
+      });
+      camadaCartas.addLayer(m);
+      pinosCartas.set(c.chave, m);
+    }
+    const tem = pinosCartas.size > 0;
+    if (tem && !mapa.hasLayer(camadaCartas)) camadaCartas.addTo(mapa);
+    if (!tem && mapa.hasLayer(camadaCartas)) camadaCartas.remove();
+    mapa.getContainer().classList.toggle("com-cartas", tem);
+    document.body.classList.toggle("cartas-visiveis", tem);
+    // cartas saíram (interruptor desligado ou cartão fechado): o limite de arrasto volta
+    if (!tem && !mapa.getContainer().classList.contains("tem-selecionado"))
+      GTA.destacar(mapa, false);
+  }
+
+  // Quanto o cartão cobre do mapa: à direita no PC; embaixo no celular, pela altura MÁXIMA da
+  // folha (a foto carrega depois e a folha cresce).
+  function cobertoPeloCartao() {
+    if (detalhe.hidden) return L.point(0, 0);
+    const cm = mapa.getContainer().getBoundingClientRect();
+    const r = detalhe.getBoundingClientRect();
+    if (!r.width || !r.height) return L.point(0, 0);
+    if (r.width < cm.width * 0.8)
+      return L.point(Math.max(0, cm.right - r.left), 0);
+    let alto = cm.bottom - r.top;
+    const mh = getComputedStyle(detalhe).maxHeight;
+    const base = detalhe.offsetParent
+      ? detalhe.offsetParent.clientHeight
+      : cm.height;
+    if (/%$/.test(mh)) alto = Math.max(alto, (base * parseFloat(mh)) / 100);
+    else if (/px$/.test(mh)) alto = Math.max(alto, parseFloat(mh));
+    return L.point(0, Math.max(0, Math.min(alto, cm.height - 56)));
+  }
+
+  // Enquadra todas as cartas com posição na parte do mapa livre do cartão
+  function enquadrarCartas(p) {
+    if (!cartasNaTela()) return;
+    const pts = cartasDe(p)
+      .filter(posCarta)
+      .map((c) => paraLatLng(c.x, c.y));
+    if (!pts.length) return;
+    const b = L.latLngBounds(pts);
+    const cob = cobertoPeloCartao();
+    const margem = mapa.getSize().x < 600 ? 64 : 90;
+    let z = mapa.getBoundsZoom(b, false, cob.add(L.point(margem, margem)));
+    z = Math.max(mapa.getMinZoom(), Math.min(z, -0.5));
+    const alvo = mapa.unproject(
+      mapa.project(b.getCenter(), z).add(L.point(cob.x / 2, cob.y / 2)),
+      z,
+    );
+    // afastado, a tela passa do limite de arrasto e o Leaflet recentralizaria (as cartas do sul
+    // ficariam embaixo da folha): o limite sai enquanto as cartas estão na tela
+    if (!("_limitesGTA" in mapa) && mapa.options.maxBounds)
+      mapa._limitesGTA = mapa.options.maxBounds;
+    mapa.setMaxBounds(null);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches)
+      mapa.setView(alvo, z, { animate: false });
+    else mapa.flyTo(alvo, z, { duration: 0.8 });
+  }
+
+  // Lista das cartas no cartão do conjunto: interruptor, "x de y no mapa" e as cartas por área
+  function campoCartas(p) {
+    const lista = cartasDe(p);
+    const comPos = lista.filter(posCarta).length;
+    const grupos = new Map();
+    for (const c of lista) {
+      const a = c.area || "Área não informada";
+      if (!grupos.has(a)) grupos.set(a, []);
+      grupos.get(a).push(c);
+    }
+    const ordem = [...grupos.keys()].sort((a, b) =>
+      a === "Área não informada"
+        ? 1
+        : b === "Área não informada"
+          ? -1
+          : a.localeCompare(b, "pt-BR"),
+    );
+    const interruptor = el("input", {
+      type: "checkbox",
+      id: "cartas-mapa",
+      role: "switch",
+      checked: !!(comPos && cartasLigadas),
+      disabled: !comPos,
+      onchange: (ev) => {
+        cartasLigadas = ev.target.checked;
+        desenharPinosCartas();
+        if (cartasLigadas) enquadrarCartas(p);
+      },
+    });
+    const linhas = ordem.map((a) =>
+      el(
+        "li",
+        { class: "carta-grupo" },
+        el("h4", null, a, el("span", { text: grupos.get(a).length })),
+        el(
+          "ul",
+          null,
+          grupos.get(a).map((c) => {
+            const fontes = posCarta(c) ? c.fontes || [] : [];
+            return el(
+              "li",
+              {
+                class:
+                  "carta" + (cartaDestacada === c.chave ? " carta-destaque" : ""),
+                dataset: { chave: c.chave },
+              },
+              el(
+                "span",
+                { class: "carta-nome" },
+                c.nome,
+                c.cor ? el("span", { class: "carta-cor", text: c.cor }) : null,
+              ),
+              c.local
+                ? el("span", { class: "carta-local", text: c.local })
+                : null,
+              posCarta(c)
+                ? el(
+                    "span",
+                    { class: "carta-pos" },
+                    el("button", {
+                      type: "button",
+                      class: "carta-ver",
+                      text: "Ver no mapa",
+                      onclick: () => focarCarta(p, c, true),
+                    }),
+                    fontes.length ? " · Posição: " : null,
+                    fontes.flatMap((f, i) => [
+                      i ? ", " : null,
+                      el("a", {
+                        href: f.url,
+                        target: "_blank",
+                        rel: "noopener noreferrer nofollow",
+                        text: f.site,
+                      }),
+                    ]),
+                    c.conferir
+                      ? el("span", {
+                          class: "carta-conferir",
+                          text: " · a conferir no jogo",
+                        })
+                      : null,
+                  )
+                : null,
+            );
+          }),
+        ),
+      ),
+    );
+    return el(
+      "div",
+      { class: "det-campo det-cartas" },
+      el("h3", { text: "Cartas do conjunto" }),
+      el(
+        "div",
+        { class: "cartas-mapa-linha" },
+        el(
+          "label",
+          { class: "cartas-interruptor" + (comPos ? "" : " desligado") },
+          interruptor,
+          el("span", { text: "Mostrar cartas no mapa" }),
+        ),
+        el("span", {
+          class: "cartas-no-mapa",
+          id: "cartas-no-mapa",
+          text: comPos + " de " + lista.length + " no mapa",
+        }),
+      ),
+      el("ul", { class: "cartas-lista", id: "cartas-lista" }, linhas),
+      el("p", {
+        class: "cartas-nota",
+        text: "Cada cor conta como carta separada. Pino com “?” = posição de uma fonte só: confira no jogo.",
+      }),
+    );
+  }
+
+  // Rola só a lista de cartas e o conteúdo do cartão (o scrollIntoView rolava a página no celular)
+  function rolarAteCarta(lista, li) {
+    const rl = lista.getBoundingClientRect();
+    const r = li.getBoundingClientRect();
+    lista.scrollTop += r.top - rl.top - (rl.height - r.height) / 2;
+    const rc = conteudo.getBoundingClientRect();
+    const r2 = li.getBoundingClientRect();
+    conteudo.scrollTo({
+      top: conteudo.scrollTop + (r2.top - rc.top) - (rc.height - r2.height) / 2,
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+    });
+  }
+
+  // Clique no pino ou "Ver no mapa": cartão do conjunto aberto, carta marcada na lista e pino maior
+  function focarCarta(p, c, voar) {
+    if (selecionado !== p.id || detalhe.hidden) abrirPonto(p.id, false);
+    cartaDestacada = c.chave;
+    const lista = document.getElementById("cartas-lista");
+    if (lista) {
+      lista
+        .querySelectorAll(".carta-destaque")
+        .forEach((x) => x.classList.remove("carta-destaque"));
+      const li = [...lista.querySelectorAll(".carta")].find(
+        (x) => x.dataset.chave === c.chave,
+      );
+      if (li) {
+        li.classList.add("carta-destaque");
+        rolarAteCarta(lista, li);
+      }
+    }
+    desenharPinosCartas();
+    if (voar && posCarta(c))
+      GTA.centralizar(L, mapa, paraLatLng(c.x, c.y), {
+        zoom: Math.max(mapa.getZoom(), -1),
+        painel: detalhe,
+      });
+  }
+
   function itemLista(p) {
     const cat = CATEGORIAS[p.categoria] || CATEGORIAS.misterios;
     return el(
@@ -304,7 +622,7 @@
         el(
           "span",
           { class: "item-ic", cor: cat.cor },
-          U.iconeCategoria(p.categoria, p.subtipo, "item-ic-img"),
+          U.iconeCategoria(p.categoria, p.subtipo, "item-ic-img", ehConjunto(p)),
         ),
         el(
           "span",
@@ -469,6 +787,14 @@
     const p = pontos.find((x) => x.id === id);
     if (!p) return;
     cancelarEscolha();
+    // conjunto de cartas aberto agora (não é só o clique numa carta dele): cartas ligadas
+    const conjuntoNovo = ehConjunto(p) && cartasConjunto !== id;
+    if (conjuntoNovo) {
+      cartasLigadas = true;
+      cartaDestacada = null;
+    }
+    cartasConjunto = ehConjunto(p) ? id : null;
+    if (!cartasConjunto) cartaDestacada = null;
     selecionado = id;
     const cat = CATEGORIAS[p.categoria] || CATEGORIAS.misterios;
     limpar(conteudo);
@@ -485,7 +811,7 @@
           el(
             "span",
             { class: "det-cat", cor: cat.cor },
-            U.iconeCategoria(p.categoria, p.subtipo, "det-cat-ic"),
+            U.iconeCategoria(p.categoria, p.subtipo, "det-cat-ic", ehConjunto(p)),
             el("span", { text: cat.nome }),
           ),
           p.precisao ? el("span", { class: "selo", text: p.precisao }) : null,
@@ -534,6 +860,7 @@
         p.codigo
           ? campo("Código", el("p", { class: "det-codigo", text: p.codigo }))
           : null,
+        ehConjunto(p) ? campoCartas(p) : null,
         p.observacoes
           ? el(
               "div",
@@ -580,6 +907,12 @@
     abrirPainel("Detalhes de " + p.nome, "ponto");
     atualizarPinos();
     marcarLista();
+    // conjunto de cartas: enquadra as cartas (depois da animação do cartão, para medir
+    // quanto ele cobre); clique numa carta (focarCarta) não mexe na vista
+    if (conjuntoNovo && cartasNaTela()) {
+      setTimeout(() => enquadrarCartas(p), 260);
+      return;
+    }
     // da lista: aproxima; tocando no pino: mantém o zoom. Nos dois casos o pino fica
     // visível acima da folha (celular) ou à esquerda do painel (PC).
     centralizarPonto(p, !centralizar);
@@ -611,6 +944,7 @@
   async function carregarPontos() {
     try {
       pontos = await api.pontos();
+      await pedidoCartas;
     } catch (e) {
       $("#carregando").textContent =
         "Não consegui carregar os pontos. " + textoErro(e);
@@ -623,7 +957,7 @@
     for (const p of pontos) {
       if (p.x === null || p.x === undefined) continue;
       const m = L.marker(paraLatLng(p.x, p.y), {
-        icon: iconePino(p.categoria, "", p.subtipo),
+        icon: iconePino(p.categoria, "", p.subtipo, ehConjunto(p)),
         title: p.nome,
         alt: p.nome,
         keyboard: true,
