@@ -66,6 +66,11 @@
   let passosNaTela = null; // {p, camada, pinos: Map("x,y" -> {m, pino, ns})}
   let passoSel = null; // número da etapa destacada
   let nomesGTA = null; // nomes do mapa (camadas-gta.js), para desviarem dos pinos dos passos
+  let randy = null; // Lista do Randy (dados/randy.json): {slug, resumo, fontes, carros}
+  let escondidos = new Set(); // slugs dos pontos que só aparecem dentro do Randy
+  let pontoRandy = null; // o ponto do Randy (Balsero)
+  let randyNaTela = null; // {pinos: Map(chave do lugar -> {m, pino, c, l, pos})}
+  let randyDestacado = null; // chave do carro destacado no cartão
   let perfil = null;
   let formAberto = false; // cartão/folha mostra o formulário "Sugerir lugar"
 
@@ -131,6 +136,8 @@
     pl.style.pointerEvents = "none";
   }
   if (!mapa.getPane("passos")) mapa.createPane("passos").style.zIndex = 625;
+  // Lista do Randy: pinos dos carros acima dos pinos normais
+  if (!mapa.getPane("randy")) mapa.createPane("randy").style.zIndex = 622;
 
   // ---------- Folhas do celular (mola) ----------
   const alturaPeek = () => {
@@ -168,7 +175,8 @@
       const h = window.innerHeight;
       return {
         cheia: topoCheio(),
-        meia: Math.round(h * 0.42),
+        // com os carros do Randy no mapa a folha fica mais baixa (~44% da tela)
+        meia: Math.round(h * (randyNaTela ? 0.56 : 0.42)),
         fechado: h + 12,
       };
     },
@@ -308,6 +316,64 @@
     }
     passosPorSlug = m;
   });
+  // Lista do Randy (dados/randy.json, gerado por ferramentas/exportar-randy.js), casada pelo slug
+  // do ponto do Randy. "esconder" = pontos que viraram carro da lista: ficam fora do mapa e da
+  // lista; abrir um deles (link antigo #p=) abre o Randy com o carro destacado.
+  const pedidoRandy = lerJson("dados/randy.json").then((j) => {
+    const slugOk = (v) => typeof v === "string" && /^[a-z0-9-]{1,80}$/.test(v);
+    const txt = (v) => (typeof v === "string" ? v : "");
+    const fontesOk = (l) =>
+      (Array.isArray(l) ? l : [])
+        .map((x) => ({
+          site: txt(x && x.site).slice(0, 50),
+          url: linkSeguro(x && x.url),
+        }))
+        .filter((x) => x.url);
+    escondidos = new Set(
+      (j && Array.isArray(j.esconder) ? j.esconder : []).filter(slugOk),
+    );
+    const r = j && j.randy;
+    if (!r || !slugOk(r.slug) || !Array.isArray(r.carros)) return;
+    const num = (v) => (Number.isFinite(v) ? v : null);
+    const carros = r.carros
+      .filter((c) => c && slugOk(c.chave) && txt(c.nome))
+      .map((c) => ({
+        chave: c.chave,
+        nome: c.nome,
+        fabricante: txt(c.fabricante),
+        modelo: txt(c.modelo),
+        tipo_local: txt(c.tipo_local),
+        valor: txt(c.valor),
+        condicao: txt(c.condicao),
+        como_pegar: txt(c.como_pegar),
+        confianca: txt(c.confianca),
+        ponto: slugOk(c.ponto) ? c.ponto : null,
+        foto: slugOk(c.foto) ? c.foto : null,
+        fontes: fontesOk(c.fontes),
+        lugares: (Array.isArray(c.lugares) ? c.lugares : [])
+          .filter((l) => l && slugOk(l.chave))
+          .map((l) => {
+            const x = num(l.x),
+              y = num(l.y);
+            const tem = x !== null && y !== null;
+            return {
+              chave: l.chave,
+              onde: txt(l.onde),
+              x: tem ? x : null,
+              y: tem ? y : null,
+              conferir: tem && l.conferir === true,
+              fontes: fontesOk(l.fontes),
+            };
+          }),
+      }));
+    if (carros.length)
+      randy = {
+        slug: r.slug,
+        resumo: txt(r.resumo),
+        fontes: fontesOk(r.fontes),
+        carros,
+      };
+  });
 
   function erroCarregar(e) {
     $titulo.textContent = "Não consegui carregar os pontos.";
@@ -318,6 +384,13 @@
   function preparar(p) {
     p.cat = CATEGORIAS[p.categoria] ? p.categoria : "misterios";
     p.chave = p.slug || String(p.id);
+    // carro que agora é "só no Randy": sem pino nem item; abrir leva ao Randy (ver abrir())
+    if (randy && p.slug && escondidos.has(p.slug)) {
+      p.soNoRandy = true;
+      porChave.set(p.chave, p);
+      porChave.set(String(p.id), p);
+      return p;
+    }
     p.ehConjunto = !!(p.slug && conjuntos[p.slug] && conjuntos[p.slug].length);
     p.conferir = /conferir/i.test(p.precisao || "");
     const pp = p.slug ? passosPorSlug[p.slug] : null;
@@ -532,7 +605,12 @@
   });
   $busca.querySelector("form").addEventListener("submit", (e) => {
     e.preventDefault();
-    const primeiro = $lista.querySelector(".item");
+    // carro da Lista do Randy achado na busca vem antes (ex.: "Tempesta" leva ao Randy)
+    const lr = $("bloco-randy").hidden ? null : $("lista-randy");
+    const primeiro =
+      (lr && lr.querySelector(".item-randy-carro")) ||
+      $lista.querySelector(".item") ||
+      (lr && lr.querySelector(".item"));
     if (primeiro) primeiro.click();
   });
   function limparBusca() {
@@ -585,15 +663,27 @@
     let total = 0,
       itensPontos = [];
     const quad = ehQuadrante(q);
+    // Lista do Randy: item próprio no topo ("Carros para o Randy"); não repete nas listas comuns
+    const nRandy = desenharRandyLateral(t);
+    const foraDaLista = (p) => nRandy > 0 && p === pontoRandy;
     let semLugar = pontos.filter(
-      (p) => !p._ll && !p.ehConjunto && (!filtros.size || filtros.has(p.cat)),
+      (p) =>
+        !p._ll &&
+        !p.ehConjunto &&
+        !foraDaLista(p) &&
+        (!filtros.size || filtros.has(p.cat)),
     );
 
     if (q) {
       $titulo.textContent = "Resultados";
       if (quad) frag.append(el("li", {}, itemQuadrante(quad)));
       const achados = pontos
-        .filter((p) => (!filtros.size || filtros.has(p.cat)) && combina(p, t))
+        .filter(
+          (p) =>
+            (!filtros.size || filtros.has(p.cat)) &&
+            combina(p, t) &&
+            !foraDaLista(p),
+        )
         .map((p) => ({
           p,
           s: p.buscaNome.startsWith(t[0])
@@ -629,12 +719,14 @@
         .forEach(({ dono, c }) =>
           frag.append(el("li", {}, itemCarta(dono, c))),
         );
-      total = achados.length + cartas.length + (quad ? 1 : 0);
+      total = achados.length + cartas.length + (quad ? 1 : 0) + nRandy;
       $conta.textContent = total
         ? total + (total === 1 ? " achado" : " achados")
         : "";
     } else {
-      const base = pontos.filter((p) => !filtros.size || filtros.has(p.cat));
+      const base = pontos.filter(
+        (p) => (!filtros.size || filtros.has(p.cat)) && !foraDaLista(p),
+      );
       if (filtros.size === 1)
         $titulo.textContent = CATEGORIAS[[...filtros][0]].nome;
       else if (filtros.size > 1)
@@ -810,7 +902,7 @@
     const t = mapa.getSize();
     if (ehPC())
       return L.point(clamp(t.x * 0.42, 440, Math.max(440, t.x - 412)), t.y / 2);
-    const meia = Math.round(window.innerHeight * 0.42);
+    const meia = Math.round(window.innerHeight * (randyNaTela ? 0.56 : 0.42));
     return L.point(t.x / 2, Math.max(70, meia / 2 + 10));
   }
   function levarAte(ll, z) {
@@ -854,6 +946,14 @@
   }
   function abrir(p, op) {
     op = op || {};
+    // carro que agora é "só no Randy" (link antigo #p=, histórico): abre o Randy nele
+    if (p && p.soNoRandy) {
+      const c = randy && randy.carros.find((x) => x.ponto === p.slug);
+      if (c && pontoRandy) {
+        focarCarroRandy(c, null, !op.semVoo, op);
+        return;
+      }
+    }
     cancelarEscolha();
     if (formAberto)
       fecharFormulario({ semHistorico: true, manterCartao: true });
@@ -865,6 +965,13 @@
     montarPonto(p);
     // passo a passo: pinos numerados só com o ponto aberto (antes do cartão: no PC ele fica fixo)
     const comPassos = mostrarPassos(p);
+    // Lista do Randy: pinos dos carros só com o cartão do Randy aberto (antes do cartão: no PC
+    // ele fica fixo ao lado da busca; no celular a folha fica mais baixa)
+    const comRandy = p === pontoRandy && mostrarRandy();
+    if (!comRandy) {
+      esconderRandy();
+      randyDestacado = null;
+    }
     if (p._pino) p._pino.classList.add("sel");
     mapa.getContainer().classList.add("tem-selecionado");
     atualizarPinos();
@@ -894,6 +1001,8 @@
     }
     if (comPassos) {
       if (!op.semVoo) enquadrarPassos(p);
+    } else if (comRandy) {
+      if (!op.semVoo) enquadrarRandy(p);
     } else if (p._ll && !op.semVoo)
       levarAte(p._ll, Math.max(mapa.getZoom(), -1.25));
     if (p.ehConjunto) mostrarCartas(p, op.carta);
@@ -927,6 +1036,8 @@
     mapa.getContainer().classList.remove("tem-selecionado");
     esconderCartas();
     esconderPassos();
+    esconderRandy();
+    randyDestacado = null;
     atualizarPinos();
     marcarAtivoNaLista();
     if (!op.manterCartao) esconderCartao();
@@ -1044,8 +1155,9 @@
       x = vw - m - w;
       y = 72;
       origem = "right top"; // formulário: canto direito, abaixo das ações
-    } else if (!aberto._ll || passosNaTela) {
-      // sem pino, ou com os passos no mapa: fixo ao lado da busca (preso ao pino cobriria as etapas)
+    } else if (!aberto._ll || passosNaTela || randyNaTela) {
+      // sem pino, ou com passos/carros do Randy no mapa: fixo ao lado da busca (preso ao pino
+      // cobriria as etapas e os carros)
       x = 16 + 384 + 16;
       y = m;
       origem = "left top";
@@ -1068,7 +1180,8 @@
     if (aberto && ehPC()) posicionarCartao();
   });
   mapa.on("zoomanim", (e) => {
-    if (!aberto || !aberto._ll || !ehPC() || passosNaTela) return;
+    if (!aberto || !aberto._ll || !ehPC() || passosNaTela || randyNaTela)
+      return;
     const pt = mapa
       ._latLngToNewLayerPoint(aberto._ll, e.zoom, e.center)
       .add(mapa._getMapPanePos());
@@ -1268,6 +1381,7 @@
       );
     if (p.ehConjunto) corpo.append(montarCartas(p));
     if (p.passos) corpo.append(montarPassos(p));
+    if (p === pontoRandy) corpo.append(montarRandy());
     if (p.observacoes)
       corpo.append(
         el(
@@ -1919,6 +2033,518 @@
     }
   }
 
+  // ---------- Lista do Randy (carros de luxo que o Randy compra em Balsero), 29/11/2026 ----------
+  // Igual ao mapa da live, no visual do site novo. Dados em dados/randy.json (estático). Na busca:
+  // item próprio "Lista do Randy" no topo ("Carros para o Randy"); com texto, os carros achados
+  // aparecem embaixo dele (clicar abre o Randy no carro). No cartão do Randy: a lista dos carros
+  // (foto com crédito, valor, lugares com "Ver no mapa", "Posição: <site>", "Falta conferir").
+  // No mapa: com o cartão do Randy aberto, 1 pino (silhueta de carro) por LUGAR de cada carro,
+  // camada própria, fora dos grupos; "?" = a conferir/1 fonte; somem ao fechar. Sem "peguei":
+  // os pinos nunca ficam cinza.
+  const TIPO_LOCAL = {
+    fixo: "Lugar fixo",
+    area: "Aparece numa área",
+    transito: "Trânsito",
+    missao: "Missão",
+  };
+  const lugaresComPos = (c) => c.lugares.filter(temLugar);
+  // texto da busca de cada carro (o nome do ponto antigo também acha o carro)
+  function prepararRandy() {
+    pontoRandy = randy ? porChave.get(randy.slug) || null : null;
+    if (!pontoRandy || pontoRandy.soNoRandy) {
+      pontoRandy = null;
+      return;
+    }
+    for (const c of randy.carros) {
+      const antigo = c.ponto ? porChave.get(c.ponto) : null;
+      c.busca = semAcento(
+        [
+          c.nome,
+          c.fabricante,
+          c.modelo,
+          antigo ? antigo.nome : "",
+          ...c.lugares.map((l) => l.onde),
+        ].join(" "),
+      );
+    }
+    // o pino do Randy fica à mostra quando a busca acha um carro dele
+    pontoRandy.busca += " " + randy.carros.map((c) => c.busca).join(" ");
+  }
+  const fotoCarro = (c) => (c.foto && fotosGuia[c.foto]) || null;
+  function linksFonte(lista) {
+    return (lista || []).flatMap((f, i) => [
+      i ? ", " : null,
+      el("a", {
+        href: f.url,
+        rel: "noopener noreferrer nofollow",
+        target: "_blank",
+        text: f.site || dominio(f.url),
+      }),
+    ]);
+  }
+
+  // Lateral: "Carros para o Randy". Devolve quantos itens mostrou (0 = bloco escondido).
+  function desenharRandyLateral(t) {
+    const bloco = $("bloco-randy"),
+      ul = $("lista-randy");
+    const p = pontoRandy;
+    const termosB = t || [];
+    const achados =
+      p && termosB.length
+        ? randy.carros.filter((c) => termosB.every((x) => c.busca.includes(x)))
+        : [];
+    const mostra =
+      !!p &&
+      (!filtros.size || filtros.has(p.cat)) &&
+      (!termosB.length || achados.length > 0 || combina(p, termosB));
+    bloco.hidden = !mostra;
+    if (!mostra) {
+      ul.replaceChildren();
+      return 0;
+    }
+    const nLug = randy.carros.reduce((n, c) => n + lugaresComPos(c).length, 0);
+    const itens = [];
+    const b = el(
+      "button",
+      {
+        type: "button",
+        class: "item item-randy",
+        "data-chave": p.chave,
+        "aria-label":
+          "Lista do Randy: " +
+          randy.carros.length +
+          " carros, " +
+          nLug +
+          " lugares no mapa",
+      },
+      el("img", {
+        src: iconeSrc(p.cat, false, "carro"),
+        alt: "",
+        width: 32,
+        height: 32,
+      }),
+      el("span", { class: "item-nome", text: "Lista do Randy" }),
+      el("span", {
+        class: "item-sub",
+        text: randy.carros.length + " carros de luxo · entrega em Balsero",
+      }),
+    );
+    b.addEventListener("click", () => abrir(p, { botao: b }));
+    itens.push(el("li", {}, b));
+    for (const c of achados.slice(0, 24)) {
+      const onde = c.lugares.find((l) => l.onde);
+      const b2 = el(
+        "button",
+        {
+          type: "button",
+          class: "item item-randy-carro",
+          "data-carro": c.chave,
+        },
+        el("img", {
+          src: iconeSrc("veiculos", false, "carro"),
+          alt: "",
+          width: 32,
+          height: 32,
+          loading: "lazy",
+        }),
+        el("span", { class: "item-nome", text: c.nome }),
+        el("span", {
+          class: "item-sub",
+          text:
+            "Na Lista do Randy · " +
+            (onde ? onde.onde : TIPO_LOCAL[c.tipo_local] || "sem lugar fixo"),
+        }),
+      );
+      b2.addEventListener("click", () =>
+        focarCarroRandy(c, null, true, { botao: b2 }),
+      );
+      itens.push(el("li", {}, b2));
+    }
+    ul.replaceChildren(...itens);
+    return itens.length;
+  }
+
+  // Cartão do Randy: a lista dos carros
+  function montarRandy() {
+    const carros = randy ? randy.carros : [];
+    const nLug = carros.reduce((n, c) => n + lugaresComPos(c).length, 0);
+    const semLugar = carros.filter((c) => !lugaresComPos(c).length).length;
+    const sec = el("section", {
+      class: "ponto-secao randy",
+      cor: CATEGORIAS.veiculos.cor,
+    });
+    sec.append(
+      el(
+        "div",
+        { class: "passos-cab" },
+        el("h3", { text: "Carros da lista" }),
+        el("p", {
+          class: "passos-conta",
+          id: "randy-no-mapa",
+          text:
+            carros.length +
+            " carros · " +
+            nLug +
+            (nLug === 1 ? " lugar" : " lugares") +
+            " no mapa",
+        }),
+      ),
+    );
+    if (semLugar)
+      sec.append(
+        el("p", {
+          class: "randy-aviso-sem",
+          text:
+            semLugar +
+            (semLugar === 1
+              ? " carro ainda sem lugar no mapa (aparece numa área ou no trânsito)."
+              : " carros ainda sem lugar no mapa (aparecem numa área ou no trânsito)."),
+        }),
+      );
+    if (randy && randy.resumo)
+      sec.append(
+        el(
+          "details",
+          { class: "randy-mais randy-pesquisa" },
+          el("summary", { text: "Resumo da pesquisa" }),
+          el("p", { text: randy.resumo }),
+        ),
+      );
+    const ul = el("ul", { class: "randy-lista", id: "randy-lista" });
+    for (const c of carros) ul.append(itemRandy(c));
+    sec.append(ul);
+    if (carros.some((c) => lugaresComPos(c).some((l) => l.conferir)))
+      sec.append(
+        el("p", {
+          class: "passos-nota",
+          text: "Pino com “?” = posição de uma fonte só: confere no jogo.",
+        }),
+      );
+    if (randy && randy.fontes.length)
+      sec.append(
+        el(
+          "p",
+          { class: "passo-fonte randy-fontes" },
+          "Fontes da lista: ",
+          linksFonte(randy.fontes),
+        ),
+      );
+    return sec;
+  }
+  function itemRandy(c) {
+    const foto = fotoCarro(c);
+    const sub = [c.fabricante, c.modelo].filter(Boolean).join(" ");
+    const tipo = TIPO_LOCAL[c.tipo_local] || "";
+    const linhaSub = [
+      sub && semAcento(sub) !== semAcento(c.nome) ? sub : "",
+      tipo,
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    const cab = el(
+      "div",
+      { class: "randy-cab" },
+      foto
+        ? el(
+            "button",
+            {
+              type: "button",
+              class: "randy-foto",
+              "aria-label": "Ampliar a foto: " + c.nome,
+              onclick: () =>
+                ampliarFoto(foto.src, "Foto de " + c.nome, credito(foto)),
+            },
+            el("img", {
+              src: foto.src,
+              alt: "",
+              width: 88,
+              height: 56,
+              loading: "lazy",
+              decoding: "async",
+              onerror: (ev) => {
+                const b = ev.target.closest(".randy-foto");
+                if (b) b.remove();
+              },
+            }),
+          )
+        : null,
+      el(
+        "div",
+        { class: "randy-txt" },
+        el("p", { class: "randy-nome", text: c.nome }),
+        linhaSub ? el("p", { class: "randy-sub", text: linhaSub }) : null,
+        c.valor ? el("p", { class: "randy-valor", text: c.valor }) : null,
+      ),
+    );
+    const li = el(
+      "li",
+      {
+        class: "randy-carro" + (randyDestacado === c.chave ? " ativo" : ""),
+        "data-chave": c.chave,
+      },
+      cab,
+    );
+    if (c.lugares.length) {
+      const ls = el("ul", { class: "randy-lugares" });
+      for (const l of c.lugares) {
+        const tem = temLugar(l);
+        const item = el(
+          "li",
+          {
+            class: "randy-lugar " + (tem ? "com-lugar" : "sem-lugar"),
+            "data-lugar": l.chave,
+          },
+          el("p", {
+            class: "randy-onde",
+            text: l.onde || "Lugar sem descrição",
+          }),
+        );
+        const linha = el("div", { class: "passo-mapa" });
+        if (tem)
+          linha.append(
+            el("button", {
+              type: "button",
+              class: "passo-ver randy-ver",
+              "aria-label": "Ver no mapa: " + c.nome + ", " + (l.onde || ""),
+              text: "Ver no mapa",
+              onclick: () => focarCarroRandy(c, l.chave, true),
+            }),
+          );
+        else
+          linha.append(
+            el("span", { class: "randy-sem-pos", text: "Sem posição no mapa" }),
+          );
+        if (l.conferir)
+          linha.append(
+            el("span", {
+              class: "passo-conferir",
+              text: "Falta conferir no jogo",
+            }),
+          );
+        item.append(linha);
+        if (l.fontes.length)
+          item.append(
+            el(
+              "p",
+              { class: "passo-fonte" },
+              tem ? "Posição: " : "Fonte: ",
+              linksFonte(l.fontes),
+            ),
+          );
+        ls.append(item);
+      }
+      li.append(ls);
+    } else {
+      li.append(
+        el("p", {
+          class: "randy-sem-pos randy-semlugar",
+          text:
+            "Sem lugar fixo" +
+            (c.tipo_local === "transito" ? ": aparece no trânsito." : "."),
+        }),
+      );
+    }
+    if (foto)
+      li.append(el("p", { class: "passo-fonte randy-credito" }, credito(foto)));
+    const ficha = [];
+    if (c.condicao)
+      ficha.push(
+        el("dt", { text: "Quando aparece" }),
+        el("dd", { text: c.condicao }),
+      );
+    if (c.como_pegar)
+      ficha.push(
+        el("dt", { text: "Como pegar" }),
+        el("dd", { text: c.como_pegar }),
+      );
+    if (c.confianca)
+      ficha.push(
+        el("dt", { text: "Confiança" }),
+        el("dd", { text: c.confianca }),
+      );
+    if (ficha.length || c.fontes.length)
+      li.append(
+        el(
+          "details",
+          { class: "randy-mais" },
+          el("summary", { text: "Detalhes" }),
+          ficha.length ? el("dl", { class: "randy-ficha" }, ficha) : null,
+          c.fontes.length
+            ? el(
+                "p",
+                { class: "passo-fonte" },
+                "Fontes: ",
+                linksFonte(c.fontes),
+              )
+            : null,
+        ),
+      );
+    return li;
+  }
+
+  // Pinos dos carros (1 por lugar com posição). Devolve true se algo foi para o mapa.
+  function mostrarRandy() {
+    esconderRandy();
+    if (!randy || !pontoRandy) return false;
+    const pinos = new Map();
+    for (const c of randy.carros) {
+      for (const l of lugaresComPos(c)) {
+        const pino = el(
+          "span",
+          {
+            class:
+              "pino pino-carta pino-randy" +
+              (l.conferir ? " conferir" : "") +
+              (randyDestacado === c.chave ? " carta-sel" : ""),
+            cor: CATEGORIAS.veiculos.cor,
+          },
+          el("img", {
+            src: iconeSrc("veiculos", false, "carro"),
+            alt: "",
+            width: 24,
+            height: 24,
+            draggable: "false",
+          }),
+        );
+        const pos = L.latLng(paraLatLng(l.x, l.y));
+        const descricao =
+          c.nome +
+          (l.onde ? ", " + l.onde : "") +
+          (l.conferir ? " (a conferir no jogo)" : "");
+        const m = L.marker(pos, {
+          pane: "randy",
+          icon: L.divIcon({
+            className: "pino-wrap",
+            html: pino,
+            iconSize: [36, 36],
+            iconAnchor: [18, 18],
+          }),
+          title:
+            descricao.length > 140 ? descricao.slice(0, 139) + "…" : descricao,
+          keyboard: true,
+          zIndexOffset: randyDestacado === c.chave ? 1000 : 0,
+        }).addTo(mapa);
+        const elm = m.getElement();
+        if (elm) {
+          elm.setAttribute("role", "button");
+          elm.setAttribute(
+            "aria-label",
+            "Carro da Lista do Randy: " + descricao,
+          );
+          elm.dataset.randy = c.chave;
+          elm.dataset.lugar = l.chave;
+        }
+        m.on("click", () =>
+          focarCarroRandy(c, l.chave, false, { rolar: true }),
+        );
+        m.on("keypress", (e) => {
+          if (e.originalEvent && e.originalEvent.key === "Enter")
+            focarCarroRandy(c, l.chave, false, { rolar: true });
+        });
+        pinos.set(l.chave, { m, pino, c, l, pos });
+      }
+    }
+    if (!pinos.size) return false;
+    randyNaTela = { pinos };
+    mapa.getContainer().classList.add("com-randy");
+    if (nomesGTA) nomesGTA.atualizar();
+    return true;
+  }
+  function esconderRandy() {
+    if (!randyNaTela) return;
+    randyNaTela.pinos.forEach(({ m }) => m.remove());
+    randyNaTela = null;
+    mapa.getContainer().classList.remove("com-randy");
+    if (nomesGTA) nomesGTA.atualizar();
+  }
+  // Caixas (px do mapa) dos pinos dos carros, para os nomes do mapa não ficarem por cima
+  function retangulosRandy() {
+    if (!randyNaTela) return [];
+    const caixa = mapa.getContainer().getBoundingClientRect();
+    const saida = [];
+    randyNaTela.pinos.forEach(({ pino }) => {
+      const r = pino.getBoundingClientRect();
+      if (!r.width) return;
+      saida.push({
+        grupo: false,
+        x1: r.left - caixa.left - 4,
+        y1: r.top - caixa.top - 4,
+        x2: r.right - caixa.left + 4,
+        y2: r.bottom - caixa.top + 4,
+      });
+    });
+    return saida;
+  }
+  // Ao abrir o Randy: todos os lugares dos carros (e o pino do Randy) na parte livre do mapa
+  function enquadrarRandy(p) {
+    if (!randyNaTela) return;
+    const ll = [...randyNaTela.pinos.values()].map((x) => x.pos);
+    if (p && p._ll) ll.push(p._ll);
+    const b = L.latLngBounds(ll);
+    const op = ehPC()
+      ? { paddingTopLeft: [416 + 368 + 40, 64], paddingBottomRight: [64, 64] }
+      : {
+          paddingTopLeft: [32, 64],
+          paddingBottomRight: [32, window.innerHeight * 0.44 + 32],
+        };
+    op.maxZoom = -0.5;
+    if (reduz()) mapa.fitBounds(b, Object.assign(op, { animate: false }));
+    else mapa.flyToBounds(b, Object.assign(op, { duration: 0.8 }));
+  }
+  // Destaca o carro c (pinos maiores + linha marcada no cartão). Abre o Randy se precisar.
+  // lugarChave = lugar escolhido; voar = leva o mapa até o lugar (com "menos movimento" só pula);
+  // op.rolar = rola o cartão até o carro (clique no pino).
+  function focarCarroRandy(c, lugarChave, voar, op) {
+    op = op || {};
+    if (!pontoRandy || !c) return;
+    const ls = lugaresComPos(c);
+    if (aberto !== pontoRandy) {
+      randyDestacado = c.chave;
+      abrir(pontoRandy, {
+        botao: op.botao,
+        semHistorico: op.semHistorico,
+        semFoco: op.semFoco,
+        // vai voar até o carro: não enquadra todos antes
+        semVoo: !!voar && ls.length > 0,
+      });
+      op.rolar = true;
+    }
+    randyDestacado = c.chave;
+    if (randyNaTela)
+      randyNaTela.pinos.forEach((x) => {
+        const sel = x.c.chave === c.chave;
+        x.pino.classList.toggle("carta-sel", sel);
+        x.m.setZIndexOffset(sel ? 1000 : 0);
+      });
+    $rolagem
+      .querySelectorAll(".randy-carro.ativo")
+      .forEach((x) => x.classList.remove("ativo"));
+    const li = $rolagem.querySelector(
+      `.randy-carro[data-chave="${CSS.escape(c.chave)}"]`,
+    );
+    if (li) {
+      li.classList.add("ativo");
+      if (op.rolar) rolarAtePasso(li);
+    }
+    if (voar && ls.length && randyNaTela) {
+      const l = ls.find((x) => x.chave === lugarChave) || ls[0];
+      const alvo = randyNaTela.pinos.get(l.chave);
+      if (!alvo) return;
+      if (!ehPC() && folhaPonto.atual() === "cheia") folhaPonto.irPara("meia");
+      const z = Math.max(mapa.getZoom(), -0.75);
+      const t = mapa.getSize();
+      const alvoTela = ehPC()
+        ? L.point(clamp((416 + 368 + t.x) / 2, 420, t.x - 60), t.y / 2)
+        : alvoNaTela();
+      const centro = mapa.unproject(
+        mapa.project(alvo.pos, z).subtract(alvoTela).add(t.divideBy(2)),
+        z,
+      );
+      if (reduz()) mapa.setView(centro, z, { animate: false });
+      else mapa.flyTo(centro, z, { duration: 0.6 });
+    }
+  }
+
   // ---------- Sugerir lugar (precisa entrar com o Discord) ----------
   let escolhendo = false;
   let marcadorNovo = null;
@@ -2447,8 +3073,11 @@
         pedidoCartas,
         pedidoFotos,
         pedidoPassos,
+        pedidoRandy,
       ]);
-      pontos = (lista || []).map(preparar);
+      // os carros que viraram "só no Randy" ficam fora da lista de pontos (porChave guarda)
+      pontos = (lista || []).map(preparar).filter((p) => !p.soNoRandy);
+      prepararRandy();
     } catch (e) {
       erroCarregar(e);
       return;
@@ -2459,7 +3088,8 @@
       const lugares = dl && Array.isArray(dl.lugares) ? dl.lugares : [];
       const nomes = GTA.criarNomes(L, mapa, lugares, {
         // nomes desviam dos grupos, dos pinos e dos pinos numerados dos passos
-        obstaculos: () => agrup.retangulos().concat(retangulosPassos()),
+        obstaculos: () =>
+          agrup.retangulos().concat(retangulosPassos(), retangulosRandy()),
         escalonar: true,
         faixas: () => GTA.FAIXAS_JOGO,
         nuncaPorCima: true,

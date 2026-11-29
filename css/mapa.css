@@ -2298,3 +2298,226 @@ html.emoldurado body {
     transition: none;
   }
 }
+
+/* ---------- Lista do Randy (carros de luxo), 29/11/2026 ----------
+   Item próprio no topo da busca ("Carros para o Randy"); no cartão do Randy, a lista dos carros
+   (foto com crédito, valor, lugares com "Ver no mapa"). Com o cartão aberto, 1 pino por lugar
+   (silhueta de carro, camada própria, apagados os outros); "?" = posição de 1 fonte. Sem
+   "peguei": os pinos nunca ficam cinza. */
+.bloco-randy {
+  padding: 10px 0 2px;
+  box-shadow: inset 0 -1px 0 var(--vidro-linha);
+}
+.bloco-randy[hidden] {
+  display: none;
+}
+.bloco-randy-titulo {
+  margin: 0;
+  padding: 4px 20px 2px;
+  color: var(--tinta-3);
+  font: 700 var(--t-1) / 1.3 var(--f-texto);
+}
+.bloco-randy .lista {
+  padding-bottom: 6px;
+}
+.item-randy .item-nome {
+  color: var(--tinta);
+}
+
+/* Pinos dos carros: um pouco maiores que as cartas */
+.pino-carta.pino-randy,
+.pino-carta.pino-randy img,
+.mapa-longe .pino-carta.pino-randy,
+.mapa-longe .pino-carta.pino-randy img {
+  width: 24px;
+  height: 24px;
+}
+.pino-carta.pino-randy.carta-sel {
+  transform: scale(1.5);
+}
+.pino-carta.pino-randy.carta-sel img {
+  filter: drop-shadow(0.75px 0 0 #fff) drop-shadow(-0.75px 0 0 #fff)
+    drop-shadow(0 0.75px 0 #fff) drop-shadow(0 -0.75px 0 #fff)
+    drop-shadow(0 0 6px var(--rosa)) drop-shadow(0 3px 4px rgb(5 0 15 / 0.75));
+}
+.com-randy .pino:not(.pino-randy):not(.sel) {
+  opacity: 0.3;
+}
+
+/* Dentro do cartão */
+.ponto-secao .randy-aviso-sem {
+  margin: 2px 0 6px;
+  color: var(--tinta-3);
+  font-size: var(--t-1);
+}
+.randy-mais {
+  margin-top: 8px;
+}
+.randy-mais summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--tinta-2);
+  font: 700 var(--t-1) / 1 var(--f-texto);
+  cursor: pointer;
+  list-style-position: inside;
+}
+.randy-mais summary:focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .randy-mais summary:hover {
+    color: var(--tinta);
+  }
+}
+.ponto-secao .randy-pesquisa p {
+  margin-top: 4px;
+  font-size: var(--t-1);
+  line-height: 1.5;
+}
+.ponto-secao ul.randy-lista {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.randy-carro {
+  margin: 0 -10px;
+  padding: 12px 10px;
+  border-radius: var(--r-ctl);
+  transition: background-color var(--d-ui) ease;
+}
+.randy-carro + .randy-carro {
+  box-shadow: inset 0 1px 0 var(--vidro-linha);
+}
+.randy-carro.ativo {
+  background: color-mix(in srgb, var(--rosa) 13%, transparent);
+  box-shadow: none;
+}
+.randy-carro.ativo + .randy-carro {
+  box-shadow: none;
+}
+.randy-cab {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.randy-foto {
+  flex: 0 0 auto;
+  width: 88px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.06);
+  cursor: zoom-in;
+  transition: transform var(--d-toque) var(--ease-out);
+}
+.randy-foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.randy-foto:active {
+  transform: scale(0.96);
+}
+.randy-foto:focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: 2px;
+}
+.randy-txt {
+  min-width: 0;
+}
+.ponto-secao .randy-nome {
+  color: var(--tinta);
+  font: 800 var(--t-3) / 1.2 var(--f-texto);
+  overflow-wrap: anywhere;
+}
+.ponto-secao .randy-sub {
+  margin-top: 2px;
+  color: var(--tinta-3);
+  font-size: var(--t-1);
+  line-height: 1.35;
+}
+.ponto-secao .randy-valor {
+  margin-top: 4px;
+  color: var(--sol);
+  font-size: var(--t-1);
+  font-weight: 700;
+  line-height: 1.4;
+}
+.ponto-secao ul.randy-lugares {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.randy-lugar {
+  padding: 6px 0 6px 12px;
+  box-shadow: inset 2px 0 0 rgb(255 255 255 / 0.12);
+}
+.randy-lugar.com-lugar {
+  box-shadow: inset 2px 0 0 var(--cor, var(--rosa));
+}
+.randy-lugar + .randy-lugar {
+  margin-top: 4px;
+}
+.ponto-secao .randy-onde {
+  color: var(--tinta-2);
+  font-size: var(--t-2);
+  line-height: 1.45;
+}
+.randy-sem-pos {
+  color: var(--tinta-3);
+  font-size: var(--t-1);
+  font-weight: 600;
+}
+.ponto-secao .randy-semlugar {
+  margin-top: 8px;
+}
+.ponto-secao .randy-credito {
+  margin-top: 6px;
+}
+.randy-credito a {
+  color: var(--tinta-2);
+}
+.randy-ficha {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 4px 0 6px;
+  font-size: var(--t-1);
+  line-height: 1.45;
+}
+.randy-ficha dt {
+  color: var(--tinta-3);
+  font-weight: 700;
+}
+.randy-ficha dd {
+  margin: 0;
+  color: var(--tinta-2);
+}
+.ponto-secao .randy-fontes {
+  margin-top: 12px;
+}
+@media (max-width: 420px) {
+  .randy-foto {
+    width: 72px;
+    height: 46px;
+  }
+  .randy-ficha {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .randy-ficha dd + dt {
+    margin-top: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .randy-carro,
+  .randy-foto {
+    transition: none;
+  }
+}
