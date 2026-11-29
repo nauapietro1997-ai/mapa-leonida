@@ -65,7 +65,6 @@
     v.setAttribute("tabindex", "-1");
     v.disablePictureInPicture = true;
     v.preload = "auto";
-    v.src = celular ? "img/platina-capa-cel.mp4" : "img/platina-capa-pc.mp4";
     let naTela = true;
     const tocar = () => {
       if (naTela && !document.hidden && !menosMov.matches) {
@@ -78,7 +77,18 @@
     });
     v.addEventListener("error", () => v.remove(), { once: true });
     v.addEventListener("canplay", tocar, { once: true });
-    caixa.insertBefore(v, capa.nextSibling);
+    // o vídeo só entra depois da página carregar (a capa parada aparece primeiro e é ela
+    // que conta como "maior pintura"; o vídeo surge esmaecendo por cima quando começa a tocar)
+    const pendurar = () => {
+      v.src = celular ? "img/platina-capa-cel.mp4" : "img/platina-capa-pc.mp4";
+      caixa.insertBefore(v, capa.nextSibling);
+    };
+    const depois = () =>
+      "requestIdleCallback" in window
+        ? requestIdleCallback(pendurar, { timeout: 1500 })
+        : setTimeout(pendurar, 300);
+    if (document.readyState === "complete") depois();
+    else addEventListener("load", depois, { once: true });
     if ("IntersectionObserver" in window) {
       new IntersectionObserver((ent) => {
         naTela = ent[0].isIntersecting;
@@ -95,7 +105,7 @@
   })();
 
   // filtros grudam embaixo do topo (no PC): altura real do topo
-  const topo = document.querySelector(".topo");
+  const topo = document.querySelector(".cab-site, .topo");
   const platina = document.querySelector(".platina");
   if (topo && platina && "ResizeObserver" in window)
     new ResizeObserver(() =>
@@ -719,7 +729,7 @@
       class: "btn btn-fantasma btn-peq pl-ver-mapa",
       text: "Ver no mapa",
     });
-    a.setAttribute("href", "index.html?" + q.toString()); // montado aqui, nunca vem de fora
+    a.setAttribute("href", "mapa.html?" + q.toString()); // montado aqui, nunca vem de fora
     return a;
   }
 

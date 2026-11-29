@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <!-- Segurança: só carrega coisas do próprio site e do Supabase configurado.
+       O id do projeto é gravado aqui por ferramentas/configurar-dominio.js. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://klqsnsdhavjslghxeovw.supabase.co https://cdn.discordapp.com; connect-src 'self' https://klqsnsdhavjslghxeovw.supabase.co wss://klqsnsdhavjslghxeovw.supabase.co; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>Mapa de Leonida (GTA 6): armas, grana, cartas e segredos</title>
+    <meta
+      name="description"
+      content="Procura arma, lugar ou grana no mapa do GTA 6. Cada ponto com o caminho pra pegar, feito na live e conferido pela gurizada."
+    />
+    <link
+      rel="canonical"
+      href="https://nauapietro1997-ai.github.io/mapa-leonida/mapa.html"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Mapa de Leonida" />
+    <meta property="og:title" content="Mapa de Leonida (GTA 6)" />
+    <meta
+      property="og:description"
+      content="Os lugares do GTA 6 marcados no mapa, com o caminho pra pegar cada um."
+    />
+    <meta
+      property="og:image"
+      content="https://nauapietro1997-ai.github.io/mapa-leonida/img/og-leonida.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:url"
+      content="https://nauapietro1997-ai.github.io/mapa-leonida/mapa.html"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:image"
+      content="https://nauapietro1997-ai.github.io/mapa-leonida/img/og-leonida.jpg"
+    />
+    <meta name="theme-color" content="#12072a" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="view-transition" content="same-origin" />
+    <link rel="icon" type="image/png" href="assets/marca/logo-np-96.png" />
+    <link
+      rel="preload"
+      href="fonts/overpass-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/anybody-italic-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="css/base.css?v=202611290239" />
+    <link rel="stylesheet" href="css/mapa.css?v=202611290239" />
+    <script src="js/config.js?v=202611290239"></script>
+    <script src="js/chegada.js?v=202611290239"></script>
+  </head>
+  <body class="pagina-mapa">
+    <a class="pular" href="#busca-campo">Pular pra busca</a>
+
+    <main id="conteudo">
+      <h1 class="so-leitor">Mapa de Leonida</h1>
+
+      <!-- Ações do canto: Platina, sugerir lugar e conta do Discord (conta.js) -->
+      <div class="acoes-mapa" id="acoes-mapa">
+        <span class="selo-demo" title="Dados de mentira, só para testar"
+          >Demonstração</span
+        >
+        <a class="acao acao-link" href="platina.html">Platina</a>
+        <button
+          type="button"
+          class="acao acao-sugerir"
+          id="btn-sugerir"
+          aria-label="Sugerir lugar"
+        >
+          <span class="acao-mais" aria-hidden="true">+</span
+          ><span class="acao-txt" aria-hidden="true">Sugerir lugar</span>
+        </button>
+        <div class="conta" id="conta">
+          <button
+            type="button"
+            class="acao acao-entrar"
+            id="btn-entrar"
+            aria-label="Entrar com Discord"
+          >
+            <span class="txt-longo" aria-hidden="true">Entrar com Discord</span
+            ><span class="txt-curto" aria-hidden="true">Entrar</span>
+          </button>
+          <div class="conta-logado" id="conta-logado" hidden>
+            <button
+              type="button"
+              class="acao conta-botao"
+              id="btn-conta"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="menu-conta"
+            >
+              <span class="avatar" id="conta-avatar" aria-hidden="true"></span>
+              <span class="so-leitor">Minha conta: </span>
+              <span class="conta-nome" id="conta-nome"></span>
+            </button>
+            <div class="menu" id="menu-conta" role="menu" hidden>
+              <button
+                type="button"
+                role="menuitem"
+                class="menu-item"
+                id="menu-minhas"
+              >
+                Minhas sugestões
+              </button>
+              <a
+                role="menuitem"
+                class="menu-item"
+                id="menu-moderacao"
+                href="moderacao.html"
+                hidden
+                >Moderação</a
+              >
+              <a
+                role="menuitem"
+                class="menu-item"
+                href="politica-de-privacidade.html#apagar"
+                >Apagar minha conta</a
+              >
+              <button
+                type="button"
+                role="menuitem"
+                class="menu-item"
+                id="menu-sair"
+              >
+                Sair
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sugerir lugar: escolher o ponto no mapa -->
+      <div class="escolher" id="escolher" hidden>
+        <p><strong>Toca no mapa</strong> onde fica o lugar.</p>
+        <button type="button" class="btn btn-calmo" id="escolher-cancelar">
+          Cancelar
+        </button>
+      </div>
+
+      <!-- Busca: no PC um cartão flutuante; no celular a folha de baixo (peek, meia, cheia) -->
+      <section class="busca" id="busca" aria-label="Buscar no mapa">
+        <div class="alca" aria-hidden="true"><span></span></div>
+        <div class="busca-topo">
+          <a
+            class="busca-marca"
+            href="index.html"
+            aria-label="Voltar pra abertura do mapa"
+          >
+            <img
+              src="assets/marca/logo-np-96.png"
+              width="40"
+              height="37"
+              alt=""
+            />
+          </a>
+          <form class="busca-form" role="search" action="#" autocomplete="off">
+            <label class="so-leitor" for="busca-campo">Procurar no mapa</label>
+            <input
+              id="busca-campo"
+              type="search"
+              aria-label="Procurar no mapa"
+              placeholder="Procura arma, lugar ou grana…"
+              enterkeyhint="search"
+              spellcheck="false"
+              maxlength="80"
+              aria-controls="lista"
+            />
+            <button
+              type="button"
+              class="busca-limpar"
+              id="busca-limpar"
+              hidden
+              aria-label="Limpar a busca"
+            >
+              <span aria-hidden="true">×</span>
+            </button>
+          </form>
+        </div>
+        <div class="chips-moldura">
+          <div
+            class="chips"
+            id="chips"
+            role="group"
+            aria-label="Mostrar só um tipo"
+          ></div>
+        </div>
+        <div class="lista-area" id="lista-area">
+          <p class="aviso-banido" id="aviso-banido" hidden>
+            Tua conta está suspensa: dá pra ver o mapa, mas não enviar
+            sugestões.
+          </p>
+          <div class="lista-cab">
+            <h2 class="lista-titulo" id="lista-titulo">Nesta área</h2>
+            <span class="lista-conta" id="lista-conta" aria-live="polite"
+              >Carregando…</span
+            >
+          </div>
+          <ul class="lista" id="lista" aria-labelledby="lista-titulo"></ul>
+          <div class="vazio" id="vazio" hidden>
+            <p>Não achei nada com isso. Tenta outro nome.</p>
+            <button type="button" class="btn btn-calmo" id="vazio-limpar">
+              Limpar a busca
+            </button>
+          </div>
+          <div class="sem-lugar" id="sem-lugar"></div>
+
+          <section
+            class="bloco"
+            id="bloco-minhas"
+            hidden
+            aria-labelledby="t-minhas"
+          >
+            <h2 class="bloco-titulo" id="t-minhas">
+              Minhas sugestões
+              <span class="lista-conta" id="conta-minhas">0</span>
+            </h2>
+            <ul class="lista lista-minhas" id="lista-minhas"></ul>
+          </section>
+
+          <section
+            class="bloco"
+            id="bloco-ofertas"
+            hidden
+            aria-labelledby="t-ofertas"
+          >
+            <h2 class="bloco-titulo" id="t-ofertas">Ofertas e equipamento</h2>
+            <p class="bloco-nota">
+              Links de afiliado: o canal pode ganhar uma comissão, sem custo a
+              mais pra ti.
+            </p>
+            <ul class="ofertas" id="lista-ofertas"></ul>
+          </section>
+          <aside
+            class="patrocinio"
+            id="patrocinio"
+            aria-label="Patrocínio"
+            hidden
+          ></aside>
+
+          <footer class="pe">
+            <nav class="pe-links" aria-label="Páginas do site">
+              <span class="pe-paginas" data-paginas></span>
+              <a href="politica-de-privacidade.html">Privacidade</a>
+            </nav>
+            <nav
+              class="pe-links"
+              data-canais
+              aria-label="Canais do Nauã Pietro"
+            ></nav>
+            <p class="legal">
+              Site de fã, não oficial. GTA e Leonida são marcas da Rockstar
+              Games.
+            </p>
+          </footer>
+        </div>
+      </section>
+
+      <!-- Ponto aberto (e o formulário "Sugerir lugar"): no PC um cartão preso ao pino; no celular uma folha própria -->
+      <article
+        class="ponto"
+        id="ponto"
+        hidden
+        role="dialog"
+        aria-modal="false"
+        aria-labelledby="ponto-nome"
+      >
+        <div class="alca" aria-hidden="true"><span></span></div>
+        <button
+          type="button"
+          class="ponto-fechar"
+          id="ponto-fechar"
+          aria-label="Fechar"
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+        <div class="ponto-rolagem" id="ponto-rolagem"></div>
+      </article>
+
+      <!-- o mapa vem depois da busca no código: o Tab chega primeiro na busca (na tela ele fica atrás de tudo) -->
+      <div
+        id="mapa"
+        class="mapa"
+        role="region"
+        aria-label="Mapa de Leonida. Use as setas pra mover e + ou - pra aproximar."
+      ></div>
+    </main>
+
+    <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+    <noscript
+      ><p class="sem-js">
+        O mapa precisa de JavaScript ligado pra funcionar.
+      </p></noscript
+    >
+
+    <script src="js/util.js?v=202611290239" defer></script>
+    <script src="vendor/leaflet/leaflet.js" defer></script>
+    <script src="js/api-demo.js?v=202611290239" defer></script>
+    <script src="js/api-supabase.js?v=202611290239" defer></script>
+    <script src="js/api.js?v=202611290239" defer></script>
+    <script src="js/imagem.js?v=202611290239" defer></script>
+    <script src="js/mapa.js?v=202611290239" defer></script>
+    <script src="js/camadas-gta.js?v=202611290239" defer></script>
+    <script src="js/conta.js?v=202611290239" defer></script>
+    <script src="js/comum.js?v=202611290239" defer></script>
+    <script src="js/folha.js?v=202611290239" defer></script>
+    <script src="js/app.js?v=202611290239" defer></script>
+  </body>
+</html>

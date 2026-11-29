@@ -12,18 +12,44 @@
     />
     <meta name="referrer" content="no-referrer" />
     <title>Como platinar GTA 6 · mapa de Leonida</title>
+    <link rel="canonical" href="https://nauapietro1997-ai.github.io/mapa-leonida/platina.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mapa de Leonida" />
+    <meta property="og:title" content="Como platinar GTA 6 · Mapa de Leonida" />
+    <meta property="og:description" content="Os 55 troféus do GTA 6, os perdíveis, o roteiro sem volta e o seu progresso guardado no navegador." />
+    <meta property="og:url" content="https://nauapietro1997-ai.github.io/mapa-leonida/platina.html" />
+    <meta property="og:image" content="https://nauapietro1997-ai.github.io/mapa-leonida/img/og-leonida.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="description"
       content="Os 55 troféus do GTA 6 com guia, perdíveis, roteiro da platina e seu progresso salvo no navegador."
     />
+    <meta name="theme-color" content="#12072a" />
     <meta name="color-scheme" content="dark" />
-    <link rel="icon" type="image/png" href="assets/marca/np-monograma.png" />
+    <link rel="icon" type="image/png" href="assets/marca/logo-np-96.png" />
     <!-- abertura "trailer": decide antes da 1ª pintura (sem defer de propósito) -->
-    <script src="js/abertura-platina.js?v=202611282215"></script>
-    <link rel="stylesheet" href="css/publico.css?v=202611282215" />
-    <link rel="stylesheet" href="css/platina.css?v=202611282215" />
+    <script src="js/abertura-platina.js?v=202611290239"></script>
+    <link
+      rel="preload"
+      href="fonts/overpass-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/anybody-italic-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="css/base.css?v=202611290239" />
+    <link rel="stylesheet" href="css/platina.css?v=202611290239" />
+    <link rel="stylesheet" href="css/paginas.css?v=202611290239" />
   </head>
-  <body class="pagina-texto pagina-platina">
+  <body class="pg pagina-platina">
     <!-- ABERTURA "trailer": cartões de título em tela cheia, 1 vez por visita.
          Só aparece com html.pl-abrindo (js/abertura-platina.js); some sozinha pelo CSS.
          Os números são trocados pelos do dados/trofeus.json (js/platina.js). -->
@@ -46,32 +72,25 @@
       </div>
       <button type="button" class="pl-pular">Pular abertura</button>
     </div>
-    <header class="topo">
-      <a class="marca" href="index.html">
-        <img
-          class="marca-logo"
-          src="assets/marca/logo-np-96.png"
-          width="104"
-          height="96"
-          alt="Nauã Pietro"
-        />
-        <span class="marca-texto"
-          ><span class="marca-titulo">Mapa de Leonida</span
-          ><span class="marca-sub">por Nauã Pietro</span></span
-        >
+    <a class="pular" href="#main">Pular para o conteúdo</a>
+    <header class="cab-site">
+      <a
+        class="cab-marca"
+        href="index.html"
+        aria-label="Mapa de Leonida, página inicial"
+      >
+        <img src="assets/marca/logo-np-96.png" width="52" height="48" alt="" />
       </a>
-      <nav class="nav-site" data-paginas aria-label="Páginas do site"></nav>
-      <nav
-        class="canais canais-topo"
-        data-canais
-        aria-label="Canais do Nauã Pietro"
-      ></nav>
-      <div class="topo-acoes">
-        <a class="btn btn-fantasma" href="index.html">Voltar ao mapa</a>
-      </div>
+      <nav class="cab-links" data-paginas aria-label="Páginas do site"></nav>
+      <a class="btn btn-principal" href="mapa.html" aria-label="Abrir o mapa">
+        <span class="btn-rolo" aria-hidden="true"
+          ><span>Abrir o mapa</span><span>Abrir o mapa</span></span
+        >
+        <span class="so-leitor">Abrir o mapa</span>
+      </a>
     </header>
 
-    <main class="platina">
+    <main class="platina" id="main">
       <!-- CAPA: arte em img/platina-capa.webp (16:9, terço esquerdo escuro para o título).
            Capa viva: js/platina.js põe por cima img/platina-capa-pc.mp4 (celular: -cel.mp4),
            sem som, em loop; com "menos movimento" ou economia de dados fica só a imagem.
@@ -310,23 +329,21 @@
       </section>
     </main>
 
-    <footer class="rodape-pagina">
-      <nav
-        class="canais canais-rodape"
-        data-canais
-        aria-label="Canais do Nauã Pietro"
-      ></nav>
+    <footer class="rodape-site">
       <p>
-        Fan site não oficial; GTA e Leonida são marcas da Rockstar Games.
-        Troféus: nomes originais do jogo.
+        Site de fã, não oficial. GTA e Leonida são marcas da Rockstar Games. Troféus com os nomes originais do jogo.
       </p>
-      <p>
-        <a href="index.html">Mapa</a> · <a href="regras.html">Regras</a> ·
+      <nav class="rodape-links" aria-label="Mais do site">
+        <a href="mapa.html">Mapa</a>
+        <a href="platina.html">Platina</a>
+        <a href="regras.html">Regras</a>
         <a href="politica-de-privacidade.html">Privacidade</a>
-      </p>
+        <span class="canais" data-canais></span>
+      </nav>
     </footer>
-    <script src="js/config.js?v=202611282215"></script>
-    <script src="js/util.js?v=202611282215"></script>
-    <script src="js/platina.js?v=202611282215"></script>
+    <script src="js/config.js?v=202611290239"></script>
+    <script src="js/util.js?v=202611290239"></script>
+    <script src="js/paginas.js?v=202611290239"></script>
+    <script src="js/platina.js?v=202611290239"></script>
   </body>
 </html>

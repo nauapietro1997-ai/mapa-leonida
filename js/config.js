@@ -48,9 +48,9 @@ window.CONFIG = Object.freeze({
     { nome: "Discord", url: "" },
   ],
 
-  // Páginas do menu do topo (para criar uma página nova, só acrescentar uma linha aqui).
+  // Páginas do menu do topo das páginas de dentro (para criar uma página nova, só acrescentar uma
+  // linha aqui). O mapa não entra: o topo já tem o botão "Abrir o mapa".
   PAGINAS: [
-    { nome: "Mapa", url: "index.html" },
     { nome: "Platina", url: "platina.html" },
     { nome: "Regras", url: "regras.html" },
   ],

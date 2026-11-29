@@ -97,7 +97,10 @@
         ouvintes.add(f);
       },
       async entrar() {
-        const volta = location.origin + location.pathname;
+        // Do mapa (mapa.html, desde 29/11/2026) a volta é a raiz do site, o endereço que já está
+        // liberado no Supabase; a raiz (js/redirecionar.js) leva o ?code= de volta para o mapa.
+        const volta =
+          location.origin + location.pathname.replace(/mapa\.html$/, "");
         // Supabase sempre pede "identify" + "email" ao Discord; o site não guarda o e-mail no perfil.
         checar(
           await sb.auth.signInWithOAuth({

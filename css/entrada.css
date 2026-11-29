@@ -1,0 +1,581 @@
+/* Entrada de cinema: a câmera sobrevoa o próprio mapa de Leonida.
+   Sem JavaScript: as seções aparecem uma embaixo da outra sobre a noite (tudo legível).
+   Com JavaScript (html.cinema): o palco fica fixo, a rolagem move a câmera e o texto chega nas paradas. */
+
+body.entrada {
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+/* ---------- Topo ---------- */
+.topo {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: max(16px, env(safe-area-inset-top)) clamp(16px, 3vw, 36px) 16px;
+  pointer-events: none;
+}
+.topo > * {
+  pointer-events: auto;
+}
+.marca {
+  display: inline-flex;
+  padding: 6px;
+  margin: -6px;
+  border-radius: 10px;
+}
+.marca img {
+  width: 52px;
+  height: auto;
+  transition: transform var(--d-ui) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .marca:hover img {
+    transform: rotate(-4deg) scale(1.04);
+  }
+}
+.topo-links {
+  display: flex;
+  align-items: center;
+  gap: var(--e-5);
+}
+.link-texto {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  font-size: var(--t-2);
+  text-decoration: none;
+  color: var(--tinta);
+}
+.link-texto::after,
+.link-seta span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 320ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .link-texto:hover::after,
+  .link-seta:hover span::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+/* ---------- Palco (câmera sobre o mapa) ---------- */
+.palco {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  perspective: 1100px;
+  perspective-origin: 50% 40%;
+  background: var(--noite);
+  contain: strict;
+}
+.camera {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.chao {
+  position: relative;
+  width: 1536px;
+  height: 2048px;
+  transform-style: preserve-3d;
+}
+.ladrilhos,
+.detalhe {
+  position: absolute;
+  inset: 0;
+  /* o mar do mapa se dissolve na noite: máscara (nada desenhado) */
+  -webkit-mask-image: radial-gradient(
+    ellipse 49% 49% at 47% 48%,
+    #000 70%,
+    transparent 98%
+  );
+  mask-image: radial-gradient(
+    ellipse 49% 49% at 47% 48%,
+    #000 70%,
+    transparent 98%
+  );
+}
+.ladrilhos img,
+.detalhe img {
+  position: absolute;
+  width: 256px;
+  height: 256px;
+  max-width: none;
+  user-select: none;
+}
+.detalhe img {
+  width: 64px;
+  height: 64px;
+}
+.detalhe {
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+.detalhe.ligado {
+  opacity: 1;
+}
+
+/* Pinos em pé: cada ícone é um cartãozinho que levanta do chão (dobra como um pop-up).
+   --up 0 = deitado (igual ao pino do mapa visto de cima), 1 = em pé. */
+.p3 {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  transform-origin: 50% 100%;
+  transform: translate3d(var(--x), var(--y), 0) translate(-50%, -100%)
+    rotateX(calc(-90deg * clamp(0, var(--sobe, 0) * 1.7 - var(--d, 0), 1)))
+    scale(var(--esc, 1));
+  opacity: clamp(0, var(--ver, 0) * 1.7 - var(--d, 0) * 0.5, 1);
+  backface-visibility: hidden;
+}
+.p3 img {
+  width: 100%;
+  height: 100%;
+}
+.chao {
+  --esc: 1;
+}
+.cartas-3d .p3 {
+  width: 14px;
+  height: 14px;
+}
+
+/* A capa da Platina como um outdoor de verdade na praia de Vice City */
+.outdoor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 260px;
+  aspect-ratio: 16 / 9;
+  transform-origin: 50% 100%;
+  transform: translate3d(var(--x), var(--y), 0) translate(-50%, -100%)
+    rotateX(calc(-90deg * var(--levanta, 0)));
+  opacity: var(--levanta, 0);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 30px 50px -20px rgb(0 0 0 / 0.8);
+}
+.outdoor img,
+.outdoor video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.outdoor video {
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+.outdoor video.tocando {
+  opacity: 1;
+}
+
+/* Véu: escurece só onde o texto fica (à esquerda no PC, embaixo no celular) */
+.veu {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgb(18 7 42 / 0.94) 0%,
+    rgb(18 7 42 / 0.82) 32%,
+    rgb(18 7 42 / 0.35) 52%,
+    rgb(18 7 42 / 0) 66%
+  );
+  opacity: var(--veu, 1);
+}
+.ceu {
+  display: none;
+}
+html:not(.cinema) .topo {
+  background: linear-gradient(rgb(18 7 42 / 0.94) 60%, rgb(18 7 42 / 0));
+  padding-bottom: 28px;
+}
+html:not(.cinema) .parada {
+  scroll-margin-top: 88px;
+}
+/* menos movimento / sem JS: seções em fluxo normal; o véu cobre mais para o texto ler em qualquer pose */
+html:not(.cinema) .veu {
+  background: linear-gradient(
+    90deg,
+    rgb(18 7 42 / 0.94) 0%,
+    rgb(18 7 42 / 0.8) 40%,
+    rgb(18 7 42 / 0.2) 70%
+  );
+}
+
+/* ---------- Texto das paradas ---------- */
+.trilha {
+  position: relative;
+  z-index: 2;
+}
+.parada {
+  padding: 120px clamp(20px, 6vw, 96px) 72px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 720px;
+}
+.parada p {
+  max-width: 36ch;
+  margin: 0;
+  color: var(--tinta-2);
+  font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.letreiro {
+  margin: 0 0 var(--e-5);
+  max-width: none;
+  white-space: nowrap;
+  font-family: var(--f-letreiro);
+  font-style: italic;
+  font-weight: 900;
+  font-stretch: 128%;
+  font-size: clamp(3.4rem, 8.2vw, 6rem);
+  line-height: 0.86;
+  letter-spacing: -0.035em;
+  margin-left: -0.04em; /* alinhamento ótico do itálico */
+  text-wrap: balance;
+}
+.titulo {
+  margin: 0 0 var(--e-4);
+  font-family: var(--f-letreiro);
+  font-style: italic;
+  font-weight: 850;
+  font-stretch: 112%;
+  font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+  line-height: 0.96;
+  letter-spacing: -0.028em;
+  margin-left: -0.03em;
+  text-wrap: balance;
+}
+.numero {
+  font-variant-numeric: tabular-nums;
+}
+.linha-fina {
+  font-size: clamp(1.125rem, 1.4vw, 1.3125rem) !important;
+  color: var(--tinta) !important;
+  max-width: 30ch !important;
+}
+.acoes {
+  display: flex;
+  align-items: center;
+  gap: var(--e-5);
+  margin-top: var(--e-6);
+  flex-wrap: wrap;
+}
+.dica {
+  color: var(--tinta-3);
+  font-size: var(--t-2);
+}
+.btn-grande {
+  --altura: 56px;
+  font-size: 1.125rem;
+  padding: 0 28px;
+  margin-top: var(--e-6);
+  align-self: flex-start;
+}
+
+.tipos {
+  list-style: none;
+  margin: var(--e-5) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2) var(--e-4);
+  max-width: 30rem;
+}
+.tipos li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--t-2);
+  font-weight: 600;
+  color: var(--tinta-2);
+  font-variant-numeric: tabular-nums;
+}
+.tipos img {
+  width: 26px;
+  height: 26px;
+}
+
+.link-seta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: var(--e-5);
+  align-self: flex-start;
+  font-weight: 800;
+  font-size: var(--t-3);
+  text-decoration: none;
+  color: var(--tinta);
+}
+.link-seta span {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.link-seta span::after {
+  bottom: 8px;
+  transform: scaleX(1);
+  opacity: 0.35;
+  transform-origin: left;
+}
+@media (hover: hover) and (pointer: fine) {
+  .link-seta:hover span::after {
+    opacity: 1;
+  }
+}
+
+/* Rota: a navegação é o próprio caminho da câmera */
+.rota {
+  position: fixed;
+  left: clamp(20px, 6vw, 96px);
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 10;
+  display: none;
+}
+.rota ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 2px 22px;
+  flex-wrap: wrap;
+}
+.rota a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-top: 6px;
+  font-size: var(--t-1);
+  font-weight: 700;
+  color: var(--tinta-3);
+  text-decoration: none;
+  transition: color var(--d-ui) ease;
+}
+.rota a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--rosa);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--d-ui) var(--ease-out);
+}
+.rota a[aria-current="step"] {
+  color: var(--tinta);
+}
+.rota a[aria-current="step"]::before {
+  transform: scaleX(1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .rota a:hover {
+    color: var(--tinta);
+  }
+  .rota a:not([aria-current="step"]):hover::before {
+    transform: scaleX(0.4);
+  }
+}
+
+.rodape {
+  position: relative;
+  z-index: 2;
+  padding: 32px clamp(20px, 6vw, 96px) 40px;
+  color: var(--tinta-3);
+  font-size: var(--t-1);
+}
+.rodape p {
+  margin: 0 0 4px;
+}
+.rodape a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  margin-right: 16px;
+  color: var(--tinta-2);
+}
+
+/* ---------- Modo cinema (com JS) ---------- */
+html.cinema .trilha {
+  height: calc(var(--trilha-vh, 900) * 1vh);
+}
+html.cinema .parada {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: min(680px, 56vw);
+  min-height: 0;
+  padding-top: 96px;
+  visibility: hidden;
+  opacity: 0;
+}
+html.cinema .parada-heroi {
+  visibility: visible;
+  opacity: 1;
+}
+html.cinema .rota {
+  display: block;
+}
+html.cinema .rodape {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 0 clamp(20px, 3vw, 36px) max(14px, env(safe-area-inset-bottom));
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  left: auto;
+  max-width: 46vw;
+  text-align: right;
+  visibility: hidden;
+  opacity: 0;
+}
+html.cinema .rodape p {
+  margin: 0;
+}
+html.cinema .palavra {
+  display: inline-block;
+}
+html.cinema .linha-mascara {
+  display: inline-block;
+  overflow: clip;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  vertical-align: top;
+}
+
+/* ---------- Celular: composição própria (texto embaixo, mapa em cima) ---------- */
+@media (max-width: 760px) {
+  .marca img {
+    width: 44px;
+  }
+  .topo-links .link-texto {
+    display: none;
+  }
+  .topo .btn {
+    --altura: 44px;
+    padding: 0 16px;
+    font-size: var(--t-2);
+  }
+  .veu {
+    background: linear-gradient(
+      0deg,
+      rgb(18 7 42 / 0.97) 0%,
+      rgb(18 7 42 / 0.9) 40%,
+      rgb(18 7 42 / 0.5) 52%,
+      rgb(18 7 42 / 0) 66%
+    );
+  }
+  html.cinema .parada {
+    top: auto;
+    width: 100%;
+    padding: 0 20px max(28px, env(safe-area-inset-bottom));
+    justify-content: flex-end;
+  }
+  html.cinema .parada-chegada {
+    padding-bottom: max(132px, calc(env(safe-area-inset-bottom) + 112px));
+  }
+  .letreiro {
+    font-size: clamp(2.7rem, 13.4vw, 3.8rem);
+    font-stretch: 116%;
+  }
+  .titulo {
+    font-size: clamp(2rem, 9.6vw, 2.6rem);
+  }
+  .parada p {
+    font-size: 1.0625rem;
+  }
+  .acoes {
+    margin-top: var(--e-5);
+    gap: var(--e-4);
+  }
+  .tipos {
+    gap: 6px 14px;
+    margin-top: var(--e-4);
+  }
+  .tipos li:nth-child(n + 4) {
+    display: none;
+  }
+  html.cinema .rota {
+    display: none;
+  }
+  html:not(.cinema) .veu {
+    background: rgb(18 7 42 / 0.74);
+  }
+  html:not(.cinema) .parada {
+    justify-content: flex-end;
+    min-height: 92vh;
+  }
+  html.cinema .rodape {
+    left: 0;
+    max-width: none;
+    text-align: left;
+    justify-content: flex-start;
+    padding: 0 20px max(12px, env(safe-area-inset-bottom));
+    gap: 0 16px;
+  }
+  html.cinema .rodape p:first-child {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detalhe,
+  .outdoor video {
+    transition: none;
+  }
+}
+
+/* ---------- 404 (página que o GitHub Pages mostra quando o endereço não existe) ---------- */
+.pagina-404 .parada-404 {
+  min-height: calc(100vh - 120px);
+}
+.erro-codigo {
+  margin: 0 0 var(--e-3) !important;
+  color: var(--sol) !important;
+  font-weight: 800;
+  font-size: var(--t-2) !important;
+  font-variant-numeric: tabular-nums;
+}
+.pagina-404 .acoes {
+  margin-top: var(--e-6);
+}

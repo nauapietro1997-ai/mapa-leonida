@@ -1,0 +1,2300 @@
+/* Mapa estilo Apple Maps: o mapa é a página inteira; a interface é UMA busca flutuante e o
+   cartão do ponto. Vidro (material translúcido) só nessas duas superfícies.
+   PC (>= 761 px): cartão de busca flutuante no canto + cartão do ponto preso ao pino.
+   Celular: folha de baixo com detentes (peek / meia / cheia) + folha do ponto (meia / cheia). */
+
+html,
+body.pagina-mapa {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+body.pagina-mapa {
+  position: fixed;
+  inset: 0;
+}
+
+/* ---------- Mapa ---------- */
+/* o mar do pôster é liso (rgb 29 65 101): o fundo continua o mar, sem o retângulo do pôster aparecendo */
+.mapa {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: var(--mar);
+  outline: none;
+}
+.mapa:focus-visible {
+  outline: 2px solid var(--rosa);
+  outline-offset: -4px;
+}
+.leaflet-container {
+  font-family: var(--f-texto);
+  background: var(--mar);
+}
+:root {
+  --mar: #1d4165;
+}
+#ponto-nome:focus {
+  outline: none;
+}
+/* a sobra de 1 px entre ladrilhos somava luz com o blend do leaflet.css (fio claro em cruz) */
+.leaflet-tile {
+  mix-blend-mode: normal;
+}
+.leaflet-tile-container img {
+  image-rendering: auto;
+}
+
+/* Créditos: 12 px legíveis, discretos, no canto */
+.leaflet-control-attribution.leaflet-control {
+  margin: 0 12px 10px 0;
+  padding: 6px 10px;
+  border-radius: var(--r-pilula);
+  background: rgb(18 7 42 / 0.62);
+  color: var(--tinta-2);
+  font: 600 12px/1.3 var(--f-texto);
+  letter-spacing: 0.01em;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.leaflet-control-attribution a {
+  color: var(--tinta);
+}
+.leaflet-left .leaflet-control-attribution.leaflet-control {
+  margin: 0 0 10px 12px;
+}
+
+/* Zoom (só no PC; no celular é o pinçar) */
+.leaflet-control-zoom.leaflet-bar {
+  margin: 0 16px 52px 0;
+  border: 0;
+  border-radius: var(--r-ctl);
+  overflow: hidden;
+  background: var(--vidro);
+  box-shadow: var(--sombra-ctl);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+}
+.leaflet-control-zoom.leaflet-bar a {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--tinta);
+  font: 500 22px/44px var(--f-texto);
+  transition: background-color var(--d-toque) ease;
+}
+.leaflet-control-zoom.leaflet-bar a + a {
+  box-shadow: inset 0 1px 0 var(--vidro-linha);
+}
+.leaflet-control-zoom.leaflet-bar a.leaflet-disabled {
+  color: var(--tinta-3);
+  opacity: 0.5;
+  background: transparent;
+}
+@media (hover: hover) and (pointer: fine) {
+  .leaflet-control-zoom.leaflet-bar a:hover {
+    background: rgb(255 255 255 / 0.1);
+    box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.22);
+  }
+  .busca-marca:hover {
+    background: rgb(255 255 255 / 0.08);
+  }
+}
+.leaflet-control-zoom.leaflet-bar a:active {
+  background: rgb(255 255 255 / 0.12);
+}
+
+/* ---------- Pinos (silhuetas da arte do Flow; nada desenhado) ---------- */
+.pino-wrap {
+  background: none;
+  border: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.pino-wrap:focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: 0;
+}
+.pino {
+  --cor: var(--rosa);
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  transition:
+    transform 220ms var(--ease-out),
+    opacity 220ms ease,
+    filter 220ms ease;
+  cursor: pointer;
+}
+.pino img {
+  width: 30px;
+  height: 30px;
+  max-width: none;
+  filter: drop-shadow(0 2px 3px rgb(5 0 15 / 0.7));
+}
+@media (hover: hover) and (pointer: fine) {
+  .pino-wrap:hover .pino {
+    transform: translateY(-3px) scale(1.18);
+  }
+  .pino-wrap:hover .pino img {
+    filter: drop-shadow(0 0 6px var(--cor))
+      drop-shadow(0 4px 4px rgb(5 0 15 / 0.7));
+  }
+}
+.pino-wrap:active .pino {
+  transform: scale(0.94);
+}
+.pino.sel {
+  transform: scale(1.45);
+}
+.pino.sel img {
+  filter: drop-shadow(0.75px 0 0 #fff) drop-shadow(-0.75px 0 0 #fff)
+    drop-shadow(0 0.75px 0 #fff) drop-shadow(0 -0.75px 0 #fff)
+    drop-shadow(0 0 6px var(--cor)) drop-shadow(0 3px 4px rgb(5 0 15 / 0.75));
+}
+.mapa-longe .pino,
+.mapa-longe .pino img {
+  width: 24px;
+  height: 24px;
+}
+.tem-selecionado .pino:not(.sel) {
+  opacity: 0.38;
+  filter: saturate(0.5);
+}
+.tem-selecionado .grupo-gta-wrap {
+  opacity: 0.45;
+}
+.tem-selecionado .pino.pino-carta {
+  opacity: 1;
+  filter: none;
+}
+.leaflet-marker-icon.gta-entra > .pino:not(.sel) {
+  animation: pino-entra 240ms var(--ease-out) both;
+}
+@keyframes pino-entra {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+
+/* Cartas do conjunto aberto: menores, na camada de cima */
+.pino-carta,
+.pino-carta img,
+.mapa-longe .pino-carta,
+.mapa-longe .pino-carta img {
+  width: 20px;
+  height: 20px;
+}
+.pino-carta.conferir::after {
+  content: "?";
+  position: absolute;
+  transform: translate(9px, -9px);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--noite);
+  color: var(--tinta);
+  font: 800 10px/1 var(--f-texto);
+  box-shadow: 0 0 0 1.5px var(--tinta-3);
+}
+.pino-carta.carta-sel {
+  transform: scale(1.6);
+}
+.pino-carta.carta-sel img {
+  filter: drop-shadow(0 0 0.75px #fff) drop-shadow(0 0 6px var(--ouro));
+}
+
+/* Grupos: disco escuro com anel da cor do tipo que mais aparece; número sempre legível */
+.grupo-gta-wrap {
+  background: none;
+  border: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  animation: grupo-entra 220ms var(--ease-out);
+  transition: opacity 220ms ease;
+}
+.grupo-gta-wrap:focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: 3px;
+}
+.grupo-gta {
+  --cor: var(--rosa);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgb(18 7 42 / 0.86);
+  box-shadow:
+    inset 0 0 0 2.5px var(--cor),
+    0 4px 12px rgb(5 0 15 / 0.55);
+  color: var(--tinta);
+  font: 800 14px/1 var(--f-texto);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    transform 200ms var(--ease-out),
+    background-color 200ms ease;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.grupo-gta.pequeno {
+  font-size: 12.5px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .grupo-gta-wrap:hover .grupo-gta {
+    transform: scale(1.14);
+    background: color-mix(in srgb, var(--cor) 30%, rgb(18 7 42 / 0.92));
+  }
+}
+.grupo-gta-wrap.gta-saindo {
+  opacity: 0 !important;
+  transition: opacity 180ms ease-out;
+  pointer-events: none;
+}
+@keyframes grupo-entra {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Nomes de Leonida (camadas-gta.js troca as classes) ----------
+   Região no mesmo letreiro da abertura (Anybody itálica); o resto em Overpass.
+   Troca curta: 220 ms, desfoque de no máximo 2 px (nomes aparecem dezenas de vezes por visita). */
+.nome-gta-wrap {
+  background: none;
+  border: 0;
+  pointer-events: none;
+}
+.nome-gta {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(
+    calc(-50% + var(--dx, 0px)),
+    calc(-50% + var(--dy, 0px))
+  );
+  opacity: 0;
+  visibility: hidden;
+  filter: blur(2px);
+  white-space: nowrap;
+  user-select: none;
+  color: #fff;
+  font-family: var(--f-texto);
+  text-shadow:
+    0 0 2px rgb(10 4 26 / 0.95),
+    0 1px 3px rgb(10 4 26 / 0.8),
+    0 0 10px rgb(10 4 26 / 0.45);
+  transition:
+    opacity 220ms var(--ease-out),
+    filter 220ms var(--ease-out),
+    transform 220ms var(--ease-out),
+    visibility 0s linear 220ms;
+}
+.nome-gta.visivel {
+  opacity: 1;
+  visibility: visible;
+  filter: none;
+  transition:
+    opacity 220ms var(--ease-out),
+    filter 220ms var(--ease-out),
+    transform 220ms var(--ease-out),
+    visibility 0s;
+}
+.nome-gta.sem-lugar {
+  filter: none;
+  transition:
+    opacity 150ms ease-out,
+    visibility 0s linear 150ms;
+}
+.nome-gta.por-cima {
+  text-shadow:
+    0 0 2px rgb(8 4 26 / 1),
+    0 0 4px rgb(8 4 26 / 0.95),
+    0 1px 8px rgb(8 4 26 / 0.85);
+}
+.nome-n1.nome-regiao {
+  font-family: var(--f-letreiro);
+  font-style: italic;
+  font-weight: 850;
+  font-stretch: 112%;
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+.nome-n1.nome-condado {
+  font-family: var(--f-letreiro);
+  font-style: italic;
+  font-weight: 750;
+  font-stretch: 108%;
+  font-size: 19px;
+  color: rgb(255 255 255 / 0.94);
+}
+.nome-n1.nome-agua,
+.nome-agua {
+  font-style: italic;
+  font-weight: 500;
+  font-size: 14px;
+  color: #cfe3ff;
+  letter-spacing: 0.02em;
+}
+.nome-n2 {
+  font-weight: 750;
+  font-size: 16px;
+  letter-spacing: 0;
+}
+.nome-n2.nome-condado {
+  font-family: var(--f-letreiro);
+  font-style: italic;
+  font-weight: 750;
+  font-size: 16px;
+}
+.nome-n3 {
+  font-weight: 600;
+  font-size: 13px;
+  color: rgb(255 255 255 / 0.88);
+  letter-spacing: 0.01em;
+}
+@media (max-width: 760px) {
+  .nome-n1.nome-regiao {
+    font-size: 22px;
+  }
+  .nome-n1.nome-condado {
+    font-size: 15px;
+  }
+  .nome-n2 {
+    font-size: 14px;
+  }
+  .nome-n3 {
+    font-size: 12px;
+  }
+}
+
+/* ---------- Vidro: as duas únicas superfícies translúcidas ---------- */
+.busca,
+.ponto {
+  background: var(--vidro);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+  color: var(--tinta);
+}
+
+/* ---------- Busca ---------- */
+.busca img,
+.ponto img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+.busca {
+  position: fixed;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+}
+.busca-topo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px 8px 12px;
+}
+.busca-marca {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-ctl);
+  transition: background-color var(--d-ui) ease;
+}
+.busca-marca img {
+  width: 40px;
+  height: auto;
+  transition: transform var(--d-toque) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .busca-marca:hover img {
+    transform: rotate(-4deg) scale(1.05);
+  }
+}
+.busca-marca:active img {
+  transform: scale(0.94);
+}
+.busca-form {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.busca-form input {
+  width: 100%;
+  height: 44px;
+  padding: 0 44px 0 14px;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: rgb(255 255 255 / 0.09);
+  color: var(--tinta);
+  font: 600 var(--t-3) / 1 var(--f-texto);
+  letter-spacing: 0.005em;
+  transition: background-color var(--d-ui) ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.busca-form input::-webkit-search-cancel-button {
+  display: none;
+}
+.busca-form input:focus {
+  background: rgb(255 255 255 / 0.13);
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--rosa);
+}
+.busca-limpar {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: transparent;
+  color: var(--tinta-2);
+  font: 400 24px/1 var(--f-texto);
+  cursor: pointer;
+}
+.busca-limpar:active {
+  transform: scale(0.92);
+}
+
+/* Carrossel de tipos: pílulas discretas, rolam de lado; as pontas somem na máscara */
+.chips-moldura {
+  position: relative;
+}
+.chips-mais {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .chips-mais {
+    position: absolute;
+    right: 8px;
+    top: 2px;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    background: var(--tinta);
+    color: var(--noite);
+    font: 800 24px/1 var(--f-texto);
+    box-shadow: 0 4px 14px rgb(5 0 15 / 0.5);
+    transition:
+      opacity var(--d-ui) ease,
+      transform var(--d-toque) var(--ease-out);
+  }
+  .chips-mais span {
+    transform: translate(1px, -2px);
+  }
+  .chips-mais:hover {
+    transform: translateX(2px);
+  }
+  .chips-mais:active {
+    transform: scale(0.94);
+  }
+  .no-fim .chips-mais {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+.chip:focus-visible {
+  outline-offset: -3px;
+}
+.com-cartas .nome-gta,
+.com-cartas .nome-gta.visivel {
+  opacity: 0;
+  visibility: hidden;
+}
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 2px 12px 12px;
+  scroll-padding-inline: 12px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 12px,
+    #000 calc(100% - 56px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 12px,
+    #000 calc(100% - 56px),
+    transparent 100%
+  );
+}
+.chips::-webkit-scrollbar {
+  display: none;
+}
+.chip {
+  flex: none;
+  scroll-snap-align: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 14px 0 8px;
+  border: 0;
+  border-radius: var(--r-pilula);
+  cursor: pointer;
+  background: rgb(255 255 255 / 0.07);
+  color: var(--tinta-2);
+  font: 700 var(--t-2) / 1 var(--f-texto);
+  white-space: nowrap;
+  transition:
+    background-color var(--d-ui) ease,
+    color var(--d-ui) ease,
+    transform var(--d-toque) var(--ease-out);
+  position: relative;
+}
+.chip[hidden] {
+  display: none;
+}
+.chip::before {
+  content: "";
+  position: absolute;
+  inset: -2px 0;
+} /* alvo de toque 44 px */
+.chip img {
+  width: 24px;
+  height: 24px;
+}
+.chip .chip-n {
+  color: var(--tinta-3);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.chip[aria-pressed="true"] {
+  background: var(--tinta);
+  color: var(--noite);
+}
+.chip[aria-pressed="true"] .chip-n {
+  color: rgb(18 7 42 / 0.66);
+}
+.chip:active {
+  transform: scale(0.96);
+}
+.chip-limpar {
+  padding: 0 14px;
+  color: var(--tinta);
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.18);
+}
+@media (hover: hover) and (pointer: fine) {
+  .chip:not([aria-pressed="true"]):hover {
+    background: color-mix(
+      in srgb,
+      var(--cor-chip, #fff) 22%,
+      rgb(255 255 255 / 0.06)
+    );
+    color: var(--tinta);
+    transform: translateY(-1px);
+  }
+}
+
+/* Lista */
+.lista-area {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+  box-shadow: inset 0 1px 0 var(--vidro-linha);
+}
+.lista-cab {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px 6px;
+}
+.lista-titulo {
+  margin: 0;
+  font: 800 var(--t-4) / 1.1 var(--f-texto);
+  letter-spacing: -0.012em;
+}
+.lista-conta {
+  color: var(--tinta-3);
+  font-size: var(--t-1);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0 8px 8px;
+}
+.item {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  align-items: center;
+  gap: 4px 12px;
+  width: 100%;
+  min-height: 60px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  transition: background-color var(--d-toque) ease;
+}
+.item img {
+  width: 32px;
+  height: 32px;
+  grid-row: span 2;
+}
+.item-nome {
+  font-weight: 700;
+  font-size: var(--t-3);
+  line-height: 1.25;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.item-sub {
+  color: var(--tinta-3);
+  font-size: var(--t-1);
+  line-height: 1.35;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+}
+.item.ativo {
+  background: rgb(255 255 255 / 0.1);
+}
+.item:active {
+  background: rgb(255 255 255 / 0.12);
+}
+@media (hover: hover) and (pointer: fine) {
+  .item:hover {
+    background: rgb(255 255 255 / 0.07);
+  }
+}
+.item-quadrante .item-nome {
+  color: var(--tinta);
+}
+.vazio {
+  padding: 8px 20px 20px;
+  color: var(--tinta-2);
+}
+.vazio p {
+  margin: 0 0 12px;
+  max-width: 32ch;
+}
+.sem-lugar {
+  padding: 0 8px 16px;
+}
+.sem-lugar-botao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: transparent;
+  color: var(--tinta-2);
+  font: 700 var(--t-2) / 1 var(--f-texto);
+  cursor: pointer;
+}
+.sem-lugar-botao span:last-child {
+  color: var(--tinta-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Ponto ---------- */
+.ponto {
+  position: fixed;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+}
+.ponto[hidden] {
+  display: none;
+}
+.ponto-fechar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgb(18 7 42 / 0.55);
+  color: var(--tinta);
+  font: 400 26px/1 var(--f-texto);
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition:
+    transform var(--d-toque) var(--ease-out),
+    background-color var(--d-ui) ease;
+}
+.ponto-fechar:active {
+  transform: scale(0.92);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ponto-fechar:hover {
+    background: rgb(18 7 42 / 0.8);
+  }
+}
+.ponto-rolagem {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  flex: 1;
+  min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.2) transparent;
+}
+
+.ponto-foto {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--noite-2);
+}
+.ponto-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ponto-foto figcaption {
+  position: absolute;
+  left: 10px;
+  bottom: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgb(255 255 255 / 0.9);
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.9);
+}
+.ponto-foto figcaption a {
+  color: inherit;
+  display: inline-flex;
+  min-height: 32px;
+  align-items: flex-end;
+}
+.ponto-corpo {
+  padding: 18px 20px 24px;
+}
+.ponto-tipo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  color: var(--tinta-2);
+  font-weight: 700;
+  font-size: var(--t-2);
+}
+.ponto-tipo img {
+  width: 24px;
+  height: 24px;
+}
+.ponto h2 {
+  margin: 0;
+  font: 800 1.5rem/1.12 var(--f-texto);
+  letter-spacing: -0.016em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  padding-right: 36px;
+}
+.ponto-sem-foto h2 {
+  padding-right: 48px;
+}
+.ponto-regiao {
+  margin: 6px 0 0;
+  color: var(--tinta-3);
+  font-size: var(--t-2);
+  line-height: 1.4;
+}
+.ponto-recompensa {
+  margin: 16px 0 0;
+  color: var(--sol);
+  font-weight: 700;
+  font-size: var(--t-3);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.ponto-acoes {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+.ponto-acoes .btn {
+  --altura: 44px;
+  font-size: var(--t-2);
+  padding: 0 16px;
+}
+.ponto-secao {
+  margin-top: 22px;
+}
+.ponto-secao h3 {
+  margin: 0 0 6px;
+  font: 800 var(--t-2) / 1.2 var(--f-texto);
+  color: var(--tinta);
+  letter-spacing: 0;
+}
+.ponto-secao p {
+  margin: 0;
+  color: var(--tinta-2);
+  font-size: var(--t-2);
+  line-height: 1.55;
+  max-width: 62ch;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.ponto-secao ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.codigos li {
+  color: var(--tinta-2);
+  font-size: var(--t-2);
+  line-height: 1.5;
+  padding: 2px 0;
+  font-variant-numeric: tabular-nums;
+}
+.fontes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+.fontes a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--tinta-2);
+  font-size: var(--t-1);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .fontes a:hover {
+    color: var(--tinta);
+  }
+}
+.ponto-aviso {
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  border-radius: var(--r-ctl);
+  background: rgb(255 154 77 / 0.1);
+  color: #ffd2ad;
+  font-size: var(--t-2);
+  line-height: 1.45;
+}
+.ponto-aviso strong {
+  color: var(--sol);
+}
+
+/* Cartas do conjunto (dentro do ponto) */
+.cartas-cab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+.cartas-cab h3 {
+  margin: 0;
+}
+.alternar {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--tinta-2);
+  font-size: var(--t-1);
+  font-weight: 700;
+}
+.alternar input {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  width: 40px;
+  height: 24px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.16);
+  position: relative;
+  cursor: pointer;
+  transition: background-color var(--d-ui) ease;
+}
+.alternar input::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform var(--d-ui) var(--ease-out);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
+}
+.alternar input:checked {
+  background: var(--rosa);
+}
+.alternar input:checked::after {
+  transform: translateX(16px);
+}
+.cartas-area {
+  margin-top: 14px;
+}
+.cartas-area h4 {
+  margin: 0 0 4px;
+  font: 700 var(--t-1) / 1.3 var(--f-texto);
+  color: var(--tinta-3);
+}
+.carta {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 2px 10px;
+  align-items: start;
+  width: 100%;
+  padding: 10px 10px;
+  margin: 0 -10px;
+  min-height: 52px;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color var(--d-toque) ease;
+}
+.carta img {
+  width: 22px;
+  height: 22px;
+  grid-row: span 2;
+  margin-top: 1px;
+}
+.carta-nome {
+  font-weight: 700;
+  font-size: var(--t-2);
+}
+.carta-nome .carta-cor {
+  color: var(--tinta-3);
+  font-weight: 600;
+}
+.carta-local {
+  color: var(--tinta-2);
+  font-size: var(--t-1);
+  line-height: 1.45;
+}
+.carta-local em {
+  font-style: normal;
+  color: #ffd2ad;
+}
+.carta.ativa {
+  background: rgb(255 211 106 / 0.12);
+}
+@media (hover: hover) and (pointer: fine) {
+  .carta:hover {
+    background: rgb(255 255 255 / 0.07);
+  }
+}
+
+/* Aviso rápido (copiar link) */
+.aviso {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 60;
+  translate: -50% 12px;
+  opacity: 0;
+  pointer-events: none;
+  padding: 12px 18px;
+  border-radius: var(--r-pilula);
+  max-width: calc(100vw - 32px);
+  background: var(--vidro-forte);
+  color: var(--tinta);
+  font-weight: 700;
+  font-size: var(--t-2);
+  box-shadow: var(--sombra-ctl);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  transition:
+    opacity 200ms var(--ease-out),
+    translate 200ms var(--ease-out);
+}
+.aviso.mostrar {
+  opacity: 1;
+  translate: -50% 0;
+}
+.legal {
+  display: none;
+  margin: 0;
+  padding: 4px 20px 0;
+  color: var(--tinta-3);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.sem-js {
+  position: fixed;
+  inset: auto 16px 16px;
+  z-index: 50;
+  padding: 16px;
+  border-radius: var(--r-ctl);
+  background: var(--noite-2);
+}
+
+/* =================== PC =================== */
+@media (min-width: 761px) {
+  .alca {
+    display: none;
+  }
+  .busca {
+    left: 16px;
+    top: 16px;
+    width: 384px;
+    max-height: calc(100dvh - 32px);
+    border-radius: var(--r-sup);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+    /* fechado: só a barra + os tipos. Abrir revela a lista recortando (clip-path), sem mexer no layout */
+    clip-path: inset(
+      0 0 calc(100% - var(--h-fechado, 120px)) 0 round var(--r-sup)
+    );
+    transition: clip-path 260ms var(--ease-out);
+  }
+  .busca.aberta {
+    clip-path: inset(0 0 0 0 round var(--r-sup));
+  }
+  .busca:not(.aberta) .lista-area {
+    visibility: hidden;
+    transition: visibility 0s linear 260ms;
+  }
+  .busca:not(.aberta) .lista-area {
+    visibility: hidden;
+    transition: visibility 0s linear 260ms;
+  }
+  .lista-area {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255 255 255 / 0.2) transparent;
+  }
+
+  /* cartão do ponto preso ao pino: --x/--y vêm do js; cresce a partir do lado do pino */
+  .ponto {
+    left: 0;
+    top: 0;
+    width: 368px;
+    max-height: min(680px, calc(100dvh - 32px));
+    border-radius: var(--r-sup);
+    overflow: hidden;
+    box-shadow:
+      var(--sombra-sup),
+      inset 0 0 0 1px rgb(255 255 255 / 0.06);
+    translate: var(--x, 0px) var(--y, 0px);
+    transform-origin: var(--origem, left center);
+    scale: 0.96;
+    opacity: 0;
+    transition:
+      scale 220ms var(--ease-out),
+      opacity 180ms var(--ease-out);
+  }
+  .ponto.aberto {
+    scale: 1;
+    opacity: 1;
+  }
+  .ponto.seguindo {
+    transition:
+      scale 220ms var(--ease-out),
+      opacity 180ms var(--ease-out),
+      translate 250ms cubic-bezier(0, 0, 0.25, 1);
+  }
+  .aviso {
+    bottom: 28px;
+  }
+}
+
+/* =================== Celular =================== */
+@media (max-width: 760px) {
+  .leaflet-control-zoom {
+    display: none;
+  }
+  .leaflet-control-attribution.leaflet-control {
+    display: none;
+  }
+  .legal {
+    display: block;
+  }
+
+  .busca,
+  .ponto {
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 100dvh;
+    border-radius: var(--r-sup) var(--r-sup) 0 0;
+    box-shadow:
+      0 -10px 30px -12px rgb(4 1 14 / 0.6),
+      inset 0 1px 0 rgb(255 255 255 / 0.08);
+    transform: translate3d(0, 100dvh, 0);
+    will-change: transform;
+  }
+  .alca {
+    display: flex;
+    justify-content: center;
+    padding: 8px 0 2px;
+    flex: none;
+  }
+  .alca span {
+    width: 38px;
+    height: 5px;
+    border-radius: 3px;
+    background: rgb(255 255 255 / 0.32);
+  }
+  .busca-topo {
+    padding: 4px 12px 8px;
+  }
+  .busca .lista-area {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: calc(env(safe-area-inset-bottom) + 24px);
+  }
+
+  /* a folha só se move pelo js; dentro dela, a lista só rola quando a folha está no alto */
+  .folha-ativa {
+    touch-action: none;
+  }
+  .folha-ativa.no-topo .lista-area,
+  .folha-ativa.no-topo .ponto-rolagem {
+    touch-action: pan-y;
+  }
+  .folha-ativa:not(.no-topo) .lista-area,
+  .folha-ativa:not(.no-topo) .ponto-rolagem {
+    overflow: hidden;
+  }
+  .folha-ativa .chips {
+    touch-action: pan-x;
+  }
+
+  .ponto {
+    z-index: 40;
+  }
+  .ponto .alca {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .ponto .alca span {
+    background: rgb(255 255 255 / 0.55);
+    box-shadow: 0 1px 4px rgb(0 0 0 / 0.5);
+  }
+  .ponto-fechar {
+    top: 12px;
+    right: 12px;
+  }
+  .ponto-rolagem {
+    padding-bottom: calc(env(safe-area-inset-bottom) + 32px);
+  }
+  .ponto-sem-foto .ponto-corpo {
+    padding-top: 30px;
+  }
+  .ponto-foto {
+    border-radius: var(--r-sup) var(--r-sup) 0 0;
+  }
+  .ponto h2 {
+    font-size: 1.375rem;
+  }
+  .aviso {
+    bottom: auto;
+    top: max(16px, env(safe-area-inset-top));
+    translate: -50% -12px;
+  }
+  .aviso.mostrar {
+    translate: -50% 0;
+  }
+}
+
+/* ---------- Chegada vinda da abertura: a interface materializa sobre o mapa ---------- */
+.busca,
+.leaflet-control-container {
+  transition-property: clip-path, opacity, filter;
+}
+html.chegando .busca,
+html.chegando .leaflet-control-container {
+  opacity: 0;
+  filter: blur(8px);
+}
+html.chegou .busca,
+html.chegou .leaflet-control-container {
+  transition:
+    clip-path 260ms var(--ease-out),
+    opacity 320ms var(--ease-out) 120ms,
+    filter 320ms var(--ease-out) 120ms;
+}
+html.chegando .pinos-entrando .pino {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+/* Sem @view-transition (29/11): só o mapa pedia a transição entre páginas e as outras não,
+   então o navegador nunca a fazia e ainda deixava um erro no console ao sair do mapa.
+   A chegada vinda da entrada é a classe html.chegando (acima). */
+
+/* ---------- Preferências ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .busca,
+  .ponto,
+  .pino,
+  .nome-gta,
+  .grupo-gta-wrap,
+  .aviso {
+    transition-duration: 1ms !important;
+    animation: none !important;
+  }
+  .ponto {
+    transition: opacity 160ms ease !important;
+    scale: 1 !important;
+  }
+  .nome-gta {
+    filter: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .busca,
+  .ponto,
+  .aviso,
+  .leaflet-control-zoom.leaflet-bar {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-contrast: more) {
+  .busca,
+  .ponto {
+    box-shadow: inset 0 0 0 2px var(--tinta-2);
+  }
+  .chip {
+    box-shadow: inset 0 0 0 1.5px var(--tinta-3);
+  }
+}
+
+/* PC: o painel tem espaço; os 11 tipos aparecem todos (quebram linha), sem seta */
+@media (min-width: 761px) {
+  .chips {
+    flex-wrap: wrap;
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+    padding-bottom: 14px;
+    row-gap: 6px;
+  }
+  .chips-mais {
+    display: none !important;
+  }
+}
+
+/* =====================================================================
+   Site público (29/11/2026): funções do site de antes com o visual do protótipo.
+   Conta do Discord, sugerir lugar, minhas sugestões, ofertas, denunciar, diálogos.
+   Vidro grande continua só na busca e no ponto; as ações do canto são controles.
+   ===================================================================== */
+html.emoldurado body {
+  display: none !important;
+}
+
+/* ---------- Ações do canto (Platina, sugerir, conta) ---------- */
+.acoes-mapa {
+  position: fixed;
+  z-index: 25;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.acao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--r-pilula);
+  background: rgb(18 7 42 / 0.78);
+  color: var(--tinta);
+  font: 700 var(--t-2) / 1 var(--f-texto);
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow:
+    var(--sombra-ctl),
+    inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  transition:
+    transform var(--d-toque) var(--ease-out),
+    background-color var(--d-ui) ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.acao:active {
+  transform: scale(0.97);
+}
+.acao-sugerir {
+  background: var(--rosa);
+  color: var(--na-rosa);
+  font-weight: 800;
+  padding-left: 14px;
+}
+.acao-mais {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  margin-top: -2px;
+}
+.acao-entrar .txt-curto {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .acao:hover {
+    background: rgb(18 7 42 / 0.92);
+    transform: translateY(-1px);
+  }
+  .acao-sugerir:hover {
+    background: var(--rosa);
+    box-shadow:
+      0 10px 24px rgb(255 46 136 / 0.3),
+      var(--sombra-ctl);
+  }
+}
+.conta {
+  position: relative;
+}
+.conta-logado[hidden],
+.acao[hidden] {
+  display: none;
+}
+.conta-botao {
+  padding: 0 14px 0 6px;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.12);
+  font-weight: 800;
+  font-size: var(--t-1);
+}
+.avatar img {
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+}
+.conta-nome {
+  max-width: 14ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  min-width: 220px;
+  padding: 6px;
+  border-radius: var(--r-ctl);
+  background: var(--vidro-forte);
+  box-shadow: var(--sombra-sup);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  backdrop-filter: blur(24px) saturate(170%);
+  display: flex;
+  flex-direction: column;
+}
+.menu[hidden] {
+  display: none;
+}
+.menu-item {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--tinta);
+  font: 600 var(--t-2) / 1.2 var(--f-texto);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.menu-item[hidden] {
+  display: none;
+}
+.menu-item:hover,
+.menu-item:focus-visible {
+  background: rgb(255 255 255 / 0.1);
+}
+.selo-demo {
+  display: none;
+}
+.modo-demo .selo-demo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: var(--r-pilula);
+  background: var(--sol);
+  color: var(--noite);
+  font: 800 var(--t-1) / 1 var(--f-texto);
+}
+
+/* ---------- Sugerir lugar: escolher no mapa ---------- */
+.escolher {
+  position: fixed;
+  z-index: 35;
+  left: 50%;
+  top: 16px;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 6px 6px 18px;
+  border-radius: var(--r-pilula);
+  background: var(--vidro-forte);
+  box-shadow: var(--sombra-sup);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  max-width: calc(100vw - 32px);
+}
+.escolher[hidden] {
+  display: none;
+}
+.escolher p {
+  margin: 0;
+  font-size: var(--t-2);
+  color: var(--tinta-2);
+}
+.escolher strong {
+  color: var(--tinta);
+}
+.escolher .btn {
+  --altura: 44px;
+  padding: 0 16px;
+  font-size: var(--t-2);
+}
+.mapa.escolhendo,
+.mapa.escolhendo .leaflet-interactive {
+  cursor: crosshair;
+}
+.pino-novo {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--rosa);
+  color: var(--na-rosa);
+  font: 800 24px/1 var(--f-texto);
+  box-shadow:
+    0 0 0 3px rgb(255 255 255 / 0.9),
+    var(--sombra-ctl);
+}
+.pino-novo .pino-ic {
+  margin-top: -2px;
+}
+
+/* ---------- Blocos da lista (minhas sugestões, ofertas, rodapé) ---------- */
+.aviso-banido {
+  margin: 12px 16px 0;
+  padding: 12px 14px;
+  border-radius: var(--r-ctl);
+  background: rgb(255 77 94 / 0.14);
+  color: #ffc7cd;
+  font-size: var(--t-2);
+}
+.aviso-banido[hidden],
+.bloco[hidden],
+.patrocinio[hidden] {
+  display: none;
+}
+.bloco {
+  padding: 8px 0 4px;
+  box-shadow: inset 0 1px 0 var(--vidro-linha);
+}
+.bloco-titulo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 14px 20px 6px;
+  font: 800 var(--t-3) / 1.2 var(--f-texto);
+}
+.bloco-nota {
+  margin: 0;
+  padding: 0 20px 8px;
+  color: var(--tinta-3);
+  font-size: var(--t-1);
+  line-height: 1.45;
+}
+.minha {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+}
+.minha img {
+  width: 28px;
+  height: 28px;
+}
+.minha-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.minha-motivo {
+  color: var(--tinta-2);
+  font-size: var(--t-1);
+}
+.status {
+  font-weight: 800;
+}
+.status-pendente {
+  color: var(--sol);
+}
+.status-aprovada {
+  color: #7ef0b5;
+}
+.status-recusada {
+  color: #ff9aa4;
+}
+.btn-peq {
+  --altura: 36px;
+  padding: 0 14px;
+  font-size: var(--t-1);
+}
+.ofertas {
+  list-style: none;
+  margin: 0;
+  padding: 0 8px 8px;
+}
+.oferta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: var(--r-ctl);
+  text-decoration: none;
+  color: inherit;
+}
+.oferta img {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex: none;
+}
+.oferta-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--t-2);
+}
+.oferta-loja {
+  color: var(--tinta-3);
+  font-size: var(--t-1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .oferta:hover {
+    background: rgb(255 255 255 / 0.07);
+  }
+}
+.patrocinio {
+  margin: 4px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.patrocinio-rotulo {
+  color: var(--tinta-3);
+  font-size: 12px;
+  font-weight: 700;
+}
+.patrocinio-link {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: var(--tinta);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: var(--t-2);
+}
+.patrocinio-link img {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.pe {
+  padding: 12px 20px 8px;
+  box-shadow: inset 0 1px 0 var(--vidro-linha);
+}
+.pe-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+.pe-links[hidden] {
+  display: none;
+}
+.pe-paginas {
+  display: contents;
+}
+.pe-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--tinta-2);
+  font-size: var(--t-2);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+.pe-links a[aria-current="page"] {
+  color: var(--tinta);
+  text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pe-links a:hover {
+    color: var(--tinta);
+  }
+}
+.pe .legal {
+  padding: 4px 0 0;
+}
+
+/* ---------- Ponto: o que voltou do site de antes ---------- */
+.ponto-foto-ampliar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.ponto-autor {
+  margin: 6px 0 0;
+  color: var(--tinta-3);
+  font-size: var(--t-1);
+}
+.ponto-autor strong {
+  color: var(--tinta-2);
+}
+.ponto-valor {
+  margin-top: 4px;
+}
+.ponto-precisao {
+  margin: 14px 0 0;
+  color: var(--tinta-3);
+  font-size: var(--t-1);
+}
+.ponto-atencao {
+  padding: 12px 14px;
+  border-radius: var(--r-ctl);
+  background: rgb(255 255 255 / 0.05);
+}
+.ponto-rodape {
+  margin: 24px 0 0;
+}
+.link-discreto {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tinta-3);
+  font: 600 var(--t-1) / 1 var(--f-texto);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  .link-discreto:hover {
+    color: var(--tinta);
+  }
+}
+.carta-fonte {
+  margin: -6px 0 6px 32px;
+  color: var(--tinta-3);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.carta-fonte a {
+  color: var(--tinta-2);
+  text-underline-offset: 2px;
+}
+.cartas-nota {
+  margin: 14px 0 0;
+  color: var(--tinta-3);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.alternar input:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---------- Formulário "Sugerir lugar" (no cartão do ponto) ---------- */
+.form-sugestao {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.campo label {
+  font-weight: 800;
+  font-size: var(--t-2);
+}
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: rgb(255 255 255 / 0.09);
+  color: var(--tinta);
+  font: 500 var(--t-3) / 1.4 var(--f-texto);
+}
+.campo select option {
+  background: var(--noite-2);
+  color: var(--tinta);
+}
+.campo textarea {
+  resize: vertical;
+}
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--rosa);
+  background: rgb(255 255 255 / 0.13);
+}
+.campo input[type="file"] {
+  padding: 10px;
+  font-size: var(--t-2);
+}
+.campo-ajuda {
+  margin: 0;
+  color: var(--tinta-3);
+  font-size: var(--t-1);
+  line-height: 1.45;
+}
+.campo-ajuda a {
+  color: var(--tinta-2);
+}
+.form-erro,
+.campo-erro {
+  margin: 0;
+  color: #ffb3bb;
+  font-weight: 700;
+  font-size: var(--t-2);
+}
+.form-erro[hidden],
+.campo-erro[hidden],
+.print-preview[hidden] {
+  display: none;
+}
+.print-preview img {
+  max-height: 200px;
+  width: auto;
+  border-radius: var(--r-ctl);
+}
+.btn-largo {
+  width: 100%;
+}
+.btn-principal:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* ---------- Aviso do util.js (U.aviso: conta, erros), no mesmo jeito do aviso do mapa ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 70;
+  translate: -50% 12px;
+  opacity: 0;
+  pointer-events: none;
+  padding: 12px 18px;
+  border-radius: var(--r-pilula);
+  max-width: calc(100vw - 32px);
+  background: var(--vidro-forte);
+  color: var(--tinta);
+  font: 700 var(--t-2) / 1.35 var(--f-texto);
+  box-shadow: var(--sombra-ctl);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  transition:
+    opacity 200ms var(--ease-out),
+    translate 200ms var(--ease-out);
+}
+.toast.visivel {
+  opacity: 1;
+  translate: -50% 0;
+}
+.toast-erro {
+  background: #5a1023;
+}
+
+/* ---------- Diálogos (perguntar, entrar na demonstração, foto ampliada) ---------- */
+.dialogo {
+  width: min(460px, calc(100vw - 32px));
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-sup);
+  background: var(--noite-2);
+  color: var(--tinta);
+  box-shadow: var(--sombra-sup);
+}
+.dialogo::backdrop {
+  background: rgb(8 3 20 / 0.66);
+}
+.dialogo-corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+}
+.dialogo-titulo {
+  margin: 0;
+  font: 800 var(--t-4) / 1.15 var(--f-texto);
+  letter-spacing: -0.012em;
+}
+.dialogo-texto {
+  margin: 0;
+  color: var(--tinta-2);
+  font-size: var(--t-2);
+  line-height: 1.5;
+}
+.dialogo .campo span {
+  font-weight: 800;
+  font-size: var(--t-2);
+}
+.dialogo textarea {
+  width: 100%;
+  min-height: 88px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: rgb(255 255 255 / 0.09);
+  color: var(--tinta);
+  font: 500 var(--t-3) / 1.4 var(--f-texto);
+}
+.dialogo textarea:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--rosa);
+}
+.dialogo-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.dialogo .btn {
+  --altura: 44px;
+  font-size: var(--t-2);
+  padding: 0 18px;
+}
+.btn-fantasma {
+  background: rgb(255 255 255 / 0.08);
+  color: var(--tinta);
+}
+.btn-primario {
+  background: var(--rosa);
+  color: var(--na-rosa);
+}
+.btn-perigo {
+  background: #ff4d5e;
+  color: var(--noite);
+}
+.opcoes-papel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.opcao-papel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: rgb(255 255 255 / 0.07);
+  color: var(--tinta);
+  text-align: left;
+  cursor: pointer;
+}
+.opcao-papel span {
+  color: var(--tinta-3);
+  font-size: var(--t-1);
+}
+.opcao-papel:hover,
+.opcao-papel:focus-visible {
+  background: rgb(255 255 255 / 0.13);
+}
+.dialogo-foto {
+  width: min(1100px, calc(100vw - 24px));
+  background: #000;
+}
+.dialogo-foto img {
+  width: 100%;
+  max-height: calc(100dvh - 120px);
+  object-fit: contain;
+}
+.dialogo-foto-rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px 10px 16px;
+  background: var(--noite-2);
+  font-size: var(--t-1);
+}
+.dialogo-foto-rodape a {
+  color: var(--tinta-2);
+}
+
+/* ---------- PC: formulário no canto direito, abaixo das ações ---------- */
+@media (min-width: 761px) {
+  .ponto.ponto-form {
+    width: 400px;
+    max-height: calc(100dvh - 88px);
+  }
+}
+
+/* ---------- Celular: ações compactas no canto de cima ---------- */
+@media (max-width: 760px) {
+  .acoes-mapa {
+    top: max(12px, env(safe-area-inset-top));
+    right: 12px;
+    gap: 6px;
+  }
+  .acao {
+    min-height: 44px;
+    padding: 0 14px;
+  }
+  .acao-link {
+    display: none;
+  }
+  .acao-sugerir {
+    width: 44px;
+    padding: 0;
+  }
+  .acao-sugerir .acao-txt {
+    display: none;
+  }
+  .acao-entrar .txt-longo {
+    display: none;
+  }
+  .acao-entrar .txt-curto {
+    display: inline;
+  }
+  .conta-botao {
+    padding: 0 6px;
+    width: 44px;
+  }
+  .conta-nome {
+    display: none;
+  }
+  .modo-demo .selo-demo {
+    min-height: 28px;
+    padding: 0 10px;
+  }
+  .escolher {
+    top: auto;
+    bottom: calc(env(safe-area-inset-bottom) + 160px);
+  }
+  .toast {
+    bottom: auto;
+    top: max(16px, env(safe-area-inset-top));
+    translate: -50% -12px;
+  }
+  .toast.visivel {
+    translate: -50% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast,
+  .acao {
+    transition-duration: 1ms !important;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .acao,
+  .menu,
+  .escolher,
+  .toast {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--noite-2);
+  }
+  .acao-sugerir {
+    background: var(--rosa);
+  }
+}
+
+/* ---------- Passo a passo (easter eggs e mistérios), 29/11/2026 ----------
+   Pinos com o número da etapa na cor do tipo (--cor), contorno escuro; só com o ponto aberto.
+   Linha fina na ordem (tracejada se uma ponta é "a conferir"); etapas no mesmo lugar = "7·8·9". */
+.pino-passo-wrap {
+  background: none;
+  border: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-pilula);
+  cursor: pointer;
+}
+.pino-passo-wrap:focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: -4px;
+}
+.pino-passo {
+  --cor: var(--rosa);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: var(--r-pilula);
+  background: var(--cor);
+  color: var(--noite);
+  font: 800 13px/1 var(--f-texto);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  white-space: nowrap;
+  box-shadow:
+    0 0 0 2px var(--noite),
+    0 3px 8px rgb(5 0 15 / 0.6);
+  transition: transform 220ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pino-passo-wrap:hover .pino-passo {
+    transform: translateY(-2px) scale(1.1);
+  }
+}
+.pino-passo-wrap:active .pino-passo {
+  transform: scale(0.94);
+}
+.pino-passo .sep {
+  font-family: system-ui, sans-serif;
+  font-weight: 900;
+  margin: 0 1px;
+  transform: translateY(-0.22em);
+}
+.pino-passo.passo-sel {
+  transform: scale(1.3);
+  box-shadow:
+    0 0 0 2px var(--noite),
+    0 0 0 3.5px var(--tinta),
+    0 4px 12px rgb(5 0 15 / 0.7);
+}
+/* "?" = posição de uma fonte só (mesmo selo das cartas) */
+.pino-passo.conferir::after {
+  content: "?";
+  position: absolute;
+  top: -8px;
+  right: -9px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--noite);
+  color: var(--tinta);
+  font: 800 10px/1 var(--f-texto);
+  box-shadow: 0 0 0 1.5px var(--tinta-3);
+}
+.linha-passo-fundo,
+.linha-passo {
+  pointer-events: none;
+}
+
+/* Dentro do cartão */
+.passos {
+  --cor: var(--rosa);
+}
+.passos-cab {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.passos-cab h3 {
+  margin: 0;
+}
+.ponto-secao .passos-conta {
+  margin: 0;
+  color: var(--tinta-3);
+  font-size: var(--t-1);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ponto-secao .passos-resumo {
+  margin-bottom: 8px;
+}
+.ponto-secao ol.passos-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.passo {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 0 12px;
+  align-items: start;
+  margin: 0 -10px;
+  padding: 10px;
+  border-radius: var(--r-ctl);
+  transition: background-color var(--d-ui) ease;
+}
+.passo + .passo {
+  margin-top: 2px;
+}
+.passo-num {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font: 800 13px/1 var(--f-texto);
+  font-variant-numeric: tabular-nums;
+}
+/* número cheio = tem lugar no mapa; só contorno = sem lugar */
+.com-lugar .passo-num {
+  background: var(--cor);
+  color: var(--noite);
+}
+.sem-lugar .passo-num {
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.32);
+  color: var(--tinta-2);
+}
+.passo.ativo {
+  background: color-mix(in srgb, var(--cor) 14%, transparent);
+}
+.passo-corpo {
+  min-width: 0;
+  padding-top: 3px;
+}
+.ponto-secao .passo-texto {
+  color: var(--tinta);
+}
+.ponto-secao .passo-lugar {
+  margin-top: 4px;
+  color: var(--tinta-3);
+  font-size: var(--t-1);
+  line-height: 1.4;
+}
+.passo-mapa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 4px;
+}
+.passo-ver {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  margin-left: -2px;
+  border: 0;
+  border-radius: var(--r-pilula);
+  background: rgb(255 255 255 / 0.08);
+  color: var(--tinta);
+  font: 700 var(--t-1) / 1 var(--f-texto);
+  cursor: pointer;
+  transition:
+    background-color var(--d-toque) ease,
+    transform var(--d-toque) var(--ease-out);
+}
+.passo-ver:active {
+  transform: scale(0.96);
+}
+@media (hover: hover) and (pointer: fine) {
+  .passo-ver:hover {
+    background: rgb(255 255 255 / 0.14);
+  }
+}
+.passo-conferir {
+  color: #ffd2ad;
+  font-size: var(--t-1);
+  font-weight: 600;
+}
+.ponto-secao .passo-fonte {
+  margin-top: 2px;
+  color: var(--tinta-3);
+  font-size: var(--t-1);
+  line-height: 1.4;
+}
+.passo-fonte a {
+  color: var(--tinta-2);
+  text-underline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .passo-fonte a:hover {
+    color: var(--tinta);
+  }
+}
+.ponto-secao .passos-nota {
+  margin-top: 10px;
+  color: var(--tinta-3);
+  font-size: var(--t-1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pino-passo,
+  .passo,
+  .passo-ver {
+    transition: none;
+  }
+}

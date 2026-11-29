@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /mapa-leonida/moderacao.html
+
+Sitemap: https://nauapietro1997-ai.github.io/mapa-leonida/sitemap.xml

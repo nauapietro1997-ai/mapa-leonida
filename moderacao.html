@@ -10,23 +10,66 @@
     <meta name="referrer" content="no-referrer" />
     <meta name="robots" content="noindex, nofollow" />
     <title>Moderação · mapa de Leonida</title>
+    <meta name="description" content="Área da moderação do Mapa de Leonida (só para moderadores)." />
+    <link rel="canonical" href="https://nauapietro1997-ai.github.io/mapa-leonida/moderacao.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Mapa de Leonida" />
+    <meta property="og:title" content="Moderação · Mapa de Leonida" />
+    <meta property="og:description" content="Área da moderação do Mapa de Leonida (só para moderadores)." />
+    <meta property="og:url" content="https://nauapietro1997-ai.github.io/mapa-leonida/moderacao.html" />
+    <meta property="og:image" content="https://nauapietro1997-ai.github.io/mapa-leonida/img/og-leonida.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#12072a" />
     <meta name="color-scheme" content="dark" />
-    <link rel="icon" type="image/png" href="assets/marca/np-monograma.png" />
+    <link rel="icon" type="image/png" href="assets/marca/logo-np-96.png" />
     <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="css/publico.css?v=202611282215" />
-    <link rel="stylesheet" href="css/moderacao.css?v=202611282215" />
+    <link
+      rel="preload"
+      href="fonts/overpass-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/anybody-italic-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="css/base.css?v=202611290239" />
+    <link rel="stylesheet" href="css/publico.css?v=202611290239" />
+    <link rel="stylesheet" href="css/moderacao.css?v=202611290239" />
+    <link rel="stylesheet" href="css/paginas.css?v=202611290239" />
   </head>
-  <body class="pagina-mod">
-    <header class="topo">
-      <a class="marca" href="index.html">
-        <img class="marca-logo" src="assets/marca/logo-np-96.png" width="104" height="96" alt="Nauã Pietro" />
-        <span class="marca-texto"><span class="marca-titulo">Moderação</span><span class="marca-sub">por Nauã Pietro</span></span>
+  <body class="pg pagina-mod">
+    <a class="pular" href="#main">Pular para o conteúdo</a>
+    <header class="cab-site">
+      <a
+        class="cab-marca"
+        href="index.html"
+        aria-label="Mapa de Leonida, página inicial"
+      >
+        <img src="assets/marca/logo-np-96.png" width="52" height="48" alt="" />
       </a>
-      <nav class="nav-site" data-paginas aria-label="Páginas do site"></nav>
-      <nav class="canais canais-topo" data-canais aria-label="Canais do Nauã Pietro"></nav>
-      <span class="selo-demo" title="Dados de mentira, só para testar"><span class="selo-longo">Demonstração</span><span class="selo-curto">Demo</span></span>
-      <div class="topo-acoes">
-        <a class="btn btn-fantasma" href="index.html">Voltar ao mapa</a>
+      <nav class="cab-links" data-paginas aria-label="Páginas do site"></nav>
+      <a class="btn btn-principal" href="mapa.html" aria-label="Abrir o mapa">
+        <span class="btn-rolo" aria-hidden="true"
+          ><span>Abrir o mapa</span><span>Abrir o mapa</span></span
+        >
+        <span class="so-leitor">Abrir o mapa</span>
+      </a>
+    </header>
+
+    <main class="mod" id="main">
+      <div class="mod-barra">
+        <p class="mod-nome">Moderação</p>
+        <span class="selo-demo" title="Dados de mentira, só para testar"
+          >Demonstração</span
+        >
         <div class="conta" id="conta">
           <button type="button" class="btn btn-discord" id="btn-entrar">
             Entrar com Discord
@@ -41,10 +84,11 @@
               aria-controls="menu-conta"
             >
               <span class="avatar" id="conta-avatar" aria-hidden="true"></span>
+              <span class="sr">Minha conta: </span>
               <span class="conta-nome" id="conta-nome"></span>
             </button>
             <div class="menu" id="menu-conta" role="menu" hidden>
-              <a role="menuitem" class="menu-item" href="index.html">Mapa</a>
+              <a role="menuitem" class="menu-item" href="mapa.html">Mapa</a>
               <button
                 type="button"
                 role="menuitem"
@@ -57,9 +101,6 @@
           </div>
         </div>
       </div>
-    </header>
-
-    <main class="mod">
       <section class="sem-acesso" id="sem-acesso" hidden>
         <h1>Área da moderação</h1>
         <p id="sem-acesso-texto">
@@ -279,23 +320,28 @@
       </div>
     </main>
 
-    <footer class="rodape-pagina">
-      <nav class="canais canais-rodape" data-canais aria-label="Canais do Nauã Pietro"></nav>
-      <p>Fan site não oficial; GTA e Leonida são marcas da Rockstar Games.</p>
+    <footer class="rodape-site">
       <p>
-        <a href="regras.html">Regras</a> ·
-        <a href="politica-de-privacidade.html">Privacidade</a>
+        Site de fã, não oficial. GTA e Leonida são marcas da Rockstar Games.
       </p>
+      <nav class="rodape-links" aria-label="Mais do site">
+        <a href="mapa.html">Mapa</a>
+        <a href="platina.html">Platina</a>
+        <a href="regras.html">Regras</a>
+        <a href="politica-de-privacidade.html">Privacidade</a>
+        <span class="canais" data-canais></span>
+      </nav>
     </footer>
 
-    <script src="js/config.js?v=202611282215"></script>
-    <script src="js/util.js?v=202611282215"></script>
+    <script src="js/config.js?v=202611290239"></script>
+    <script src="js/util.js?v=202611290239"></script>
+    <script src="js/paginas.js?v=202611290239"></script>
     <script src="vendor/leaflet/leaflet.js"></script>
-    <script src="js/api-demo.js?v=202611282215"></script>
-    <script src="js/api-supabase.js?v=202611282215"></script>
-    <script src="js/api.js?v=202611282215"></script>
-    <script src="js/mapa.js?v=202611282215"></script>
-    <script src="js/conta.js?v=202611282215"></script>
-    <script src="js/moderacao.js?v=202611282215"></script>
+    <script src="js/api-demo.js?v=202611290239"></script>
+    <script src="js/api-supabase.js?v=202611290239"></script>
+    <script src="js/api.js?v=202611290239"></script>
+    <script src="js/mapa.js?v=202611290239"></script>
+    <script src="js/conta.js?v=202611290239"></script>
+    <script src="js/moderacao.js?v=202611290239"></script>
   </body>
 </html>

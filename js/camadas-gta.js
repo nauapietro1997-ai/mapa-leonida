@@ -93,6 +93,9 @@
         pane: "nomesGTA",
         obstaculos: null,
         tamanho: { w: 4000, h: 5472 }, // pôster (mesmo espaço dos x,y de lugares.json)
+        // true (site público novo, 29/11/2026): nem o nome grande de região fica em cima de pino
+        // ou grupo; sem lugar livre, some. false (mapa da live): comportamento de antes.
+        nuncaPorCima: false,
       },
       opcoes,
     );
@@ -296,7 +299,7 @@
               // nome grande de região (nível 1, só de longe): pode ficar em cima de pino solto
               // e, sem saída, vai por cima com tarja. Cidade/bairro (de perto): NUNCA em cima de
               // pino nem de grupo; sem lugar livre, some (esmaece).
-              const grande = it.l.nivel === 1;
+              const grande = it.l.nivel === 1 && !op.nuncaPorCima;
               const escolha =
                 perto.find(([a, b]) => livre(caixa(a, b), obst)) ||
                 (grande
@@ -357,6 +360,9 @@
         zoomSemGrupos: ZOOM_SEM_GRUPOS,
         celula: CELULA_GRUPO,
         corMarca: "#ff2e88",
+        // true (site público novo, 29/11/2026): a bolinha ganha a cor do tipo que mais aparece no
+        // grupo (itens com "cor"); false (mapa da live): sempre corMarca.
+        corPorTipo: false,
       },
       opcoes,
     );
@@ -390,7 +396,16 @@
         "span",
         "grupo-gta" + (todosPegos ? " pego" : "") + (pequena ? " pequeno" : ""),
       );
-      bola.style.setProperty("--cor", op.corMarca);
+      let corBola = op.corMarca;
+      if (op.corPorTipo) {
+        const conta = {};
+        membros.forEach((x) => {
+          if (x.cor) conta[x.cor] = (conta[x.cor] || 0) + 1;
+        });
+        corBola =
+          Object.keys(conta).sort((p, q) => conta[q] - conta[p])[0] || corBola;
+      }
+      bola.style.setProperty("--cor", corBola);
       bola.style.width = tam + "px";
       bola.style.height = tam + "px";
       bola.append(criarEl("span", "grupo-gta-n", n));

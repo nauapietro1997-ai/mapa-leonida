@@ -1,0 +1,762 @@
+/* Páginas de dentro (Platina, Regras, Privacidade, Moderação, 404) no visual do site novo.
+   Carregado DEPOIS do base.css (tokens, fontes Anybody + Overpass, .btn) e do CSS da página.
+   Topo e rodapé iguais em todas: os mesmos da entrada (logo, links em texto, botão rosa).
+   Regras do site novo (entregas/site-premium/DESIGN.md): noite + rosa (ação) + sol (recompensa)
+   + ouro (conquista); raio 20 nas superfícies, 12 nos controles; movimento só com transform e
+   opacity; espaços em px (o publico.css da moderação usa --e-4/--e-8 com outro sentido); passar o mouse só reage com mouse de verdade; toque responde com scale(0.97). */
+
+/* ---------- Ponte: nomes antigos (platina.css, publico.css, moderacao.css) → tokens novos ---------- */
+:root {
+  --cab-h: 76px; /* altura do topo fixo (o JS da Platina mede a real) */
+  --noite: #12072a; /* o publico.css (moderação) troca por um quase preto: volta a noite do site */
+  --perigo: #ff3b5c;
+
+  --texto: var(--tinta);
+  --texto-2: var(--tinta-2);
+  --texto-3: var(--tinta-3);
+  --fundo: var(--noite-2);
+  --painel: var(--noite-2);
+  --painel-2: #24123f;
+  --hud: var(--vidro-forte);
+  --linha: rgb(255 255 255 / 0.1);
+  --linha-forte: rgb(255 255 255 / 0.18);
+  --valor: var(--tinta);
+  --recompensa: var(--sol);
+  --laranja: var(--sol);
+  --sol: #ff9a4d;
+  --ciano: var(--tinta);
+  --f-titulo: var(--f-letreiro);
+  --f-texto: "Overpass", system-ui, sans-serif;
+  --f-rotulo: var(--f-texto);
+  --f-nome: var(--f-texto);
+  --f-ui: var(--f-texto);
+  --f-faixa: var(--f-texto);
+  --rotulo-esp: 0;
+  --raio: var(--r-ctl);
+  --raio-cartao: var(--r-sup);
+  --chanfro: 0px;
+  --sombra: var(--sombra-sup);
+  --entra: var(--ease-out);
+  --t-entra: 220ms;
+  --t-sai: 160ms;
+  --topo-h: var(--cab-h);
+}
+
+body.pg {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+  background: var(--noite);
+  color: var(--tinta);
+  font: 400 var(--t-3) / 1.55 var(--f-texto);
+}
+body.pg > main {
+  flex: 1 0 auto;
+}
+.sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+[hidden] {
+  display: none !important;
+}
+body.pg main a:not([class]) {
+  color: var(--tinta);
+  text-decoration-color: rgb(255 46 136 / 0.6);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--d-ui) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  body.pg main a:not([class]):hover {
+    text-decoration-color: var(--rosa);
+  }
+}
+
+/* ---------- Topo (igual ao da entrada) ---------- */
+.cab-site {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: var(--cab-h);
+  padding: max(12px, env(safe-area-inset-top)) clamp(16px, 3vw, 36px) 12px;
+  isolation: isolate;
+}
+/* duas camadas que trocam só a opacidade: no alto, um véu suave (lê em cima da capa);
+   depois de rolar, o vidro com o fio de baixo */
+.cab-site::before,
+.cab-site::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  transition: opacity var(--d-ui) var(--ease-out);
+}
+.cab-site::before {
+  bottom: -24px;
+  background: linear-gradient(rgb(18 7 42 / 0.72), rgb(18 7 42 / 0));
+}
+.cab-site::after {
+  opacity: 0;
+  background: var(--vidro);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+  box-shadow: inset 0 -1px 0 var(--vidro-linha);
+}
+html.rolou .cab-site::before {
+  opacity: 0;
+}
+html.rolou .cab-site::after {
+  opacity: 1;
+}
+.cab-marca {
+  display: inline-flex;
+  flex: none;
+  padding: 6px;
+  margin: -6px;
+  border-radius: 10px;
+}
+.cab-marca img {
+  width: 52px;
+  height: auto;
+  transition: transform var(--d-ui) var(--ease-out);
+}
+.cab-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-left: auto;
+}
+.cab-links .nav-pagina {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  color: var(--tinta-2);
+  font: 700 var(--t-2) / 1 var(--f-texto);
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--d-ui) ease;
+}
+.cab-links .nav-pagina::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 9px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 320ms var(--ease-out);
+}
+.cab-links .nav-pagina[aria-current="page"] {
+  color: var(--tinta);
+}
+.cab-links .nav-pagina[aria-current="page"]::after {
+  background: var(--rosa);
+  transform: scaleX(1);
+}
+.cab-site .btn {
+  flex: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .cab-marca:hover img {
+    transform: rotate(-4deg) scale(1.04);
+  }
+  .cab-links .nav-pagina:hover {
+    color: var(--tinta);
+  }
+  .cab-links .nav-pagina:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+/* ---------- Rodapé (igual ao da entrada) ---------- */
+.rodape-site {
+  position: relative;
+  margin-top: 32px;
+  padding: 32px clamp(20px, 6vw, 96px)
+    max(32px, env(safe-area-inset-bottom));
+  color: var(--tinta-3);
+  font-size: var(--t-1);
+  box-shadow: inset 0 1px 0 var(--vidro-linha);
+}
+.rodape-site p {
+  margin: 0 0 4px;
+  max-width: 62ch;
+}
+.rodape-site .rodape-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin: 8px 0 0;
+}
+.rodape-site .rodape-links a,
+.rodape-site .canal {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  color: var(--tinta-2);
+  font: 700 var(--t-1) / 1 var(--f-texto);
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+}
+.rodape-site .rodape-links a::after,
+.rodape-site .canal::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  height: 1.5px;
+  background: currentColor;
+  opacity: 0.35;
+  transform-origin: left;
+  transition: opacity var(--d-ui) ease;
+}
+.rodape-site .canais {
+  display: contents;
+}
+@media (hover: hover) and (pointer: fine) {
+  .rodape-site .rodape-links a:hover,
+  .rodape-site .canal:hover {
+    color: var(--tinta);
+  }
+  .rodape-site .rodape-links a:hover::after,
+  .rodape-site .canal:hover::after {
+    opacity: 1;
+  }
+}
+
+/* ---------- Botões (o .btn base vem do base.css; aqui repetido para vencer o publico.css da moderação) ---------- */
+body.pg .btn {
+  --altura: 48px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: var(--altura);
+  padding: 0 22px;
+  border: 0;
+  border-radius: var(--r-ctl);
+  clip-path: none;
+  font: 800 var(--t-3) / 1.2 var(--f-texto);
+  letter-spacing: 0.005em;
+  text-transform: none;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform var(--d-toque) var(--ease-out),
+    background-color var(--d-ui) ease,
+    box-shadow var(--d-ui) ease,
+    color var(--d-ui) ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+body.pg .btn:active {
+  transform: scale(0.97);
+}
+body.pg .btn:disabled {
+  opacity: 0.55;
+  cursor: progress;
+  transform: none;
+}
+body.pg .btn-principal,
+body.pg .btn-primario {
+  background: var(--rosa);
+  color: var(--na-rosa);
+  box-shadow: var(--sombra-ctl);
+}
+body.pg .btn-primario:focus-visible {
+  outline: 2px solid var(--rosa);
+  outline-offset: 3px;
+}
+body.pg .btn-calmo,
+body.pg .btn-fantasma,
+body.pg .btn-discord,
+body.pg .btn:not([class*="btn-"]) {
+  background: rgb(255 255 255 / 0.08);
+  color: var(--tinta);
+}
+body.pg .btn-perigo {
+  background: #c41d5f;
+  color: #fff;
+}
+body.pg .btn-ok {
+  background: var(--ouro);
+  color: var(--noite);
+}
+body.pg .btn-peq {
+  --altura: 40px;
+  padding: 0 16px;
+  font-size: var(--t-2);
+}
+body.pg .btn-largo {
+  width: 100%;
+}
+@media (hover: hover) and (pointer: fine) {
+  body.pg .btn-principal:hover,
+  body.pg .btn-primario:hover {
+    background: var(--rosa);
+    transform: translateY(-2px);
+    box-shadow:
+      0 10px 28px rgb(255 46 136 / 0.32),
+      var(--sombra-ctl);
+  }
+  body.pg .btn-calmo:hover,
+  body.pg .btn-fantasma:hover,
+  body.pg .btn-discord:hover,
+  body.pg .btn:not([class*="btn-"]):hover {
+    background: rgb(255 255 255 / 0.15);
+    transform: translateY(-1px);
+  }
+  body.pg .btn-perigo:hover {
+    background: #dc2a72;
+    transform: translateY(-1px);
+  }
+  body.pg .btn-ok:hover {
+    transform: translateY(-1px);
+  }
+  body.pg .btn:hover:active {
+    transform: scale(0.97);
+  }
+}
+
+/* ---------- Páginas de texto (Regras, Privacidade) ---------- */
+.texto {
+  width: min(680px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: calc(var(--cab-h) + clamp(40px, 8vh, 88px)) 0 48px;
+}
+.texto h1 {
+  margin: 0 0 16px;
+  font-family: var(--f-letreiro);
+  font-style: italic;
+  font-weight: 850;
+  font-stretch: 112%;
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.028em;
+  margin-left: -0.03em;
+  text-wrap: balance;
+}
+.texto h2 {
+  margin: 48px 0 12px;
+  font: 800 var(--t-4) / 1.2 var(--f-texto);
+  letter-spacing: -0.005em;
+  color: var(--tinta);
+  text-wrap: balance;
+  scroll-margin-top: calc(var(--cab-h) + 16px);
+}
+.texto p,
+.texto li {
+  max-width: 62ch;
+  color: var(--tinta-2);
+  text-wrap: pretty;
+}
+.texto p {
+  margin: 0 0 16px;
+}
+.texto ul {
+  margin: 0 0 16px;
+  padding-left: 1.2em;
+}
+.texto li {
+  margin-bottom: 8px;
+  padding-left: 4px;
+}
+.texto li::marker {
+  color: var(--rosa);
+}
+.texto strong {
+  color: var(--tinta);
+  font-weight: 700;
+}
+.texto .atualizado {
+  margin: 0 0 32px;
+  color: var(--tinta-3);
+  font-size: var(--t-2);
+}
+.texto .lead {
+  font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
+  color: var(--tinta);
+}
+.caixa-perigo {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  margin-top: 16px;
+  padding: 24px;
+  border-radius: var(--r-sup);
+  background: var(--noite-2);
+  box-shadow: inset 0 0 0 1px rgb(255 46 136 / 0.32);
+}
+.caixa-perigo p {
+  margin: 0;
+}
+.campo-ajuda {
+  color: var(--tinta-3);
+  font-size: var(--t-2);
+}
+
+/* ---------- Conta do Discord (Privacidade e Moderação) ---------- */
+.conta {
+  position: relative;
+}
+.conta-logado {
+  position: relative;
+}
+body.pg .conta-botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  max-width: 240px;
+  padding: 0 16px 0 6px;
+  border: 0;
+  border-radius: var(--r-pilula);
+  background: rgb(255 255 255 / 0.08);
+  color: var(--tinta);
+  font: 700 var(--t-2) / 1 var(--f-texto);
+  transition:
+    background-color var(--d-ui) ease,
+    transform var(--d-toque) var(--ease-out);
+}
+body.pg .conta-botao:active {
+  transform: scale(0.97);
+}
+body.pg .avatar {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--rosa);
+  color: var(--na-rosa);
+  font-weight: 800;
+}
+body.pg .avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+body.pg .conta-nome {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.pg .menu {
+  position: absolute;
+  z-index: 50;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 180px;
+  padding: 6px;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: var(--vidro-forte);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+  box-shadow: var(--sombra-sup);
+}
+body.pg .menu-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--tinta);
+  font: 700 var(--t-2) / 1 var(--f-texto);
+  text-decoration: none;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  body.pg .conta-botao:hover {
+    background: rgb(255 255 255 / 0.15);
+  }
+  body.pg .menu-item:hover {
+    background: rgb(255 255 255 / 0.08);
+  }
+}
+.selo-demo {
+  display: none;
+}
+.modo-demo .selo-demo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 12px;
+  border-radius: var(--r-pilula);
+  background: var(--sol);
+  color: var(--noite);
+  font: 800 var(--t-1) / 1 var(--f-texto);
+}
+.selo-curto {
+  display: none;
+}
+
+/* ---------- Diálogo (perguntar, entrar na demonstração) e aviso (toast) ---------- */
+body.pg .dialogo {
+  width: min(440px, calc(100% - 32px));
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-sup);
+  background: var(--noite-2);
+  color: var(--tinta);
+  box-shadow:
+    var(--sombra-sup),
+    inset 0 1px 0 var(--vidro-linha);
+}
+body.pg .dialogo[open] {
+  transition:
+    opacity var(--d-ui) var(--ease-out),
+    transform var(--d-ui) var(--ease-out);
+}
+@starting-style {
+  body.pg .dialogo[open] {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+body.pg .dialogo::backdrop {
+  background: rgb(8 3 20 / 0.72);
+}
+body.pg .dialogo-corpo {
+  display: grid;
+  gap: 12px;
+  padding: 24px;
+}
+body.pg .dialogo-titulo {
+  margin: 0;
+  font-family: var(--f-letreiro);
+  font-style: italic;
+  font-weight: 850;
+  font-stretch: 112%;
+  font-size: var(--t-5);
+  line-height: 1;
+  letter-spacing: -0.028em;
+  text-transform: none;
+}
+body.pg .dialogo-texto {
+  margin: 0;
+  color: var(--tinta-2);
+  font-size: var(--t-2);
+}
+body.pg .dialogo-acoes {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+body.pg .opcoes-papel {
+  display: grid;
+  gap: 8px;
+}
+body.pg .opcao-papel {
+  display: grid;
+  gap: 2px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: rgb(255 255 255 / 0.06);
+  color: var(--tinta);
+  text-align: left;
+  transition:
+    background-color var(--d-ui) ease,
+    transform var(--d-toque) var(--ease-out);
+}
+body.pg .opcao-papel:active {
+  transform: scale(0.98);
+}
+body.pg .opcao-papel span {
+  color: var(--tinta-3);
+  font-size: var(--t-1);
+}
+@media (hover: hover) and (pointer: fine) {
+  body.pg .opcao-papel:hover {
+    background: rgb(255 255 255 / 0.12);
+  }
+}
+body.pg .toast {
+  position: fixed;
+  z-index: 3000;
+  left: 50%;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  max-width: calc(100% - 32px);
+  padding: 12px 18px;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: var(--vidro-forte);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+  box-shadow: var(--sombra-sup);
+  color: var(--tinta);
+  font: 700 var(--t-2) / 1.4 var(--f-texto);
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  pointer-events: none;
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+body.pg .toast.visivel {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition:
+    opacity var(--d-ui) var(--ease-out),
+    transform var(--d-ui) var(--ease-out);
+}
+body.pg .toast-erro {
+  box-shadow:
+    var(--sombra-sup),
+    inset 0 0 0 1px rgb(255 46 136 / 0.6);
+}
+
+/* ---------- Moderação (ferramenta de trabalho: só o topo, as letras e os controles do site novo) ---------- */
+.pagina-mod .mod {
+  max-width: none;
+  padding: calc(var(--cab-h) + 24px) clamp(16px, 3vw, 36px) 32px;
+}
+/* sem acesso, o título grande já diz "Área da moderação" */
+.mod-barra:has(~ .sem-acesso:not([hidden])) .mod-nome {
+  visibility: hidden;
+}
+.mod-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-bottom: 24px;
+}
+.mod-nome {
+  margin: 0 auto 0 0;
+  font-family: var(--f-letreiro);
+  font-style: italic;
+  font-weight: 850;
+  font-stretch: 112%;
+  font-size: var(--t-5);
+  line-height: 1;
+  letter-spacing: -0.028em;
+}
+.pagina-mod .sem-acesso h1 {
+  font-family: var(--f-letreiro);
+  font-style: italic;
+  font-weight: 850;
+  font-stretch: 112%;
+  font-size: clamp(2.2rem, 5vw, 3rem);
+  letter-spacing: -0.028em;
+  text-transform: none;
+}
+.pagina-mod :is(.aba, .tabela th, .cartao-titulo, .tem-print, .status, .bloco-titulo) {
+  font-family: var(--f-texto);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.pagina-mod .cartao-titulo {
+  font-weight: 800;
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 760px) {
+  :root {
+    --cab-h: 68px;
+  }
+  .cab-site {
+    gap: 16px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .cab-marca img {
+    width: 44px;
+  }
+  .cab-links {
+    gap: 16px;
+  }
+  .cab-site .btn {
+    --altura: 44px;
+    padding: 0 16px;
+    font-size: var(--t-2);
+  }
+  .texto {
+    width: calc(100% - 40px);
+  }
+}
+@media (max-width: 359px) {
+  .cab-links {
+    gap: 12px;
+  }
+  .cab-site .btn {
+    padding: 0 12px;
+  }
+}
+
+/* ---------- Preferências ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .cab-site::before,
+  .cab-site::after,
+  .cab-marca img,
+  .cab-links .nav-pagina::after,
+  .rodape-site a::after,
+  body.pg .btn,
+  body.pg .conta-botao,
+  body.pg .opcao-papel {
+    transition: none;
+  }
+  body.pg .btn:hover,
+  body.pg .btn:active,
+  body.pg .conta-botao:active {
+    transform: none;
+  }
+  body.pg .dialogo[open] {
+    transition: none;
+  }
+  body.pg .toast,
+  body.pg .toast.visivel {
+    transform: translate(-50%, 0);
+    transition: opacity 150ms ease;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .cab-site::after,
+  body.pg .menu,
+  body.pg .toast {
+    background: var(--noite-2);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* o link "Pular para o conteúdo" fica por cima do topo fixo (o logo cobria) */
+body.pg .pular {
+  z-index: 1200;
+}
