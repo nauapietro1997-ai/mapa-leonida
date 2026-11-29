@@ -2548,3 +2548,252 @@ html.emoldurado body {
     line-height: 1.35;
   }
 }
+
+/* ---------- 29/11/2026: tipos em grupos, acampamentos, flamingos/meteoritos/dobrões ----------
+   Tipos: 4 grupos que abrem e fecham no topo da lista (sem busca), cada um com o total de pontos e
+   "Mostrar/Esconder"; dentro, os tipos (toque liga/desliga). Chip "Tipos" abre a lista nele.
+   Tipo escondido: chip apagado e riscado. Sem "peguei": números = pontos no mapa. */
+.bloco-grupos {
+  padding: 10px 0 6px;
+  box-shadow: inset 0 -1px 0 var(--vidro-linha);
+}
+.bloco-grupos[hidden] {
+  display: none;
+}
+.grupos-cab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 2px 20px 6px;
+}
+.grupos-total {
+  margin: 0;
+  color: var(--tinta-2);
+  font-size: var(--t-1);
+}
+.grupos-total strong {
+  color: var(--tinta);
+  font-variant-numeric: tabular-nums;
+}
+.grupos-acoes {
+  display: flex;
+  gap: 6px;
+}
+.grupos-botao,
+.grupo-alternar {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--r-pilula);
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.18);
+  color: var(--tinta);
+  font: 700 var(--t-1) / 1 var(--f-texto);
+  cursor: pointer;
+  position: relative;
+  transition:
+    background-color var(--d-ui) ease,
+    transform var(--d-toque) var(--ease-out);
+}
+.grupos-botao::before,
+.grupo-alternar::before {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+} /* alvo de toque 44 px */
+.grupos-botao:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.grupos-botao:not(:disabled):active,
+.grupo-alternar:active {
+  transform: scale(0.96);
+}
+.grupos-lista {
+  padding: 0 8px;
+}
+.grupo + .grupo {
+  box-shadow: inset 0 1px 0 var(--vidro-linha);
+}
+.grupo-linha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 12px;
+}
+.grupo-abrir {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 18px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 6px 4px 6px 12px;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.grupo-seta {
+  color: var(--tinta-3);
+  font-size: 20px;
+  line-height: 1;
+  transition: transform var(--d-ui) var(--ease-out);
+}
+.grupo-abrir[aria-expanded="true"] .grupo-seta {
+  transform: rotate(90deg);
+}
+.grupo-nome {
+  font-weight: 700;
+  font-size: var(--t-2);
+}
+.grupo-n {
+  color: var(--tinta-3);
+  font-size: var(--t-1);
+  font-variant-numeric: tabular-nums;
+}
+.grupo-escondido .grupo-nome {
+  color: var(--tinta-3);
+}
+.grupo-tipos {
+  list-style: none;
+  margin: 0 0 6px;
+  padding: 0 0 0 26px;
+}
+.grupo-tipos[hidden] {
+  display: none;
+}
+.grupo-tipo {
+  display: grid;
+  grid-template-columns: 28px 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 12px 4px 8px;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: transparent;
+  color: var(--tinta);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background-color var(--d-toque) ease,
+    opacity var(--d-ui) ease;
+}
+.grupo-tipo img {
+  width: 24px;
+  height: 24px;
+}
+.grupo-tipo-nome {
+  font-size: var(--t-2);
+  font-weight: 600;
+}
+.grupo-tipo-n {
+  color: var(--tinta-2);
+  font-size: var(--t-1);
+  font-variant-numeric: tabular-nums;
+}
+.grupo-tipo-estado {
+  min-width: 64px;
+  text-align: right;
+  color: color-mix(in srgb, var(--cor-chip, #fff) 80%, #fff);
+  font-size: var(--t-1);
+  font-weight: 700;
+}
+.grupo-tipo[aria-pressed="false"] {
+  opacity: 0.5;
+}
+.grupo-tipo[aria-pressed="false"] .grupo-tipo-nome {
+  text-decoration: line-through;
+}
+.grupo-tipo[aria-pressed="false"] .grupo-tipo-estado {
+  color: var(--tinta-3);
+}
+.grupo-abrir:focus-visible,
+.grupo-tipo:focus-visible,
+.grupo-alternar:focus-visible,
+.grupos-botao:focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .grupo-abrir:hover,
+  .grupo-tipo:hover {
+    background: rgb(255 255 255 / 0.06);
+  }
+  .grupos-botao:not(:disabled):hover,
+  .grupo-alternar:hover {
+    background: rgb(255 255 255 / 0.08);
+  }
+}
+/* chip de tipo escondido e o chip "Tipos" */
+.chip.oculta {
+  opacity: 0.45;
+}
+.chip.oculta > span:first-of-type {
+  text-decoration: line-through;
+}
+.chip-tipos {
+  padding: 0 14px 0 12px;
+  color: var(--tinta);
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.18);
+}
+.chip-tipos-ic {
+  font-size: 15px;
+  line-height: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .grupo-seta,
+  .grupo-tipo {
+    transition: none;
+  }
+}
+
+/* Acampamentos: itens no cartão (reaproveita o visual dos carros do Randy) */
+.ponto-secao .acamp-como {
+  margin: 8px 0 0;
+  color: var(--tinta-2);
+  font-size: var(--t-1);
+  line-height: 1.5;
+}
+.acamp .randy-carro.ativo {
+  background: color-mix(in srgb, #f7c600 14%, transparent);
+}
+
+/* Conjuntos com pinos: quantidade no pino ("x2") e na linha, foto do item com crédito */
+.pino-carta.com-qtd::before {
+  content: attr(data-qtd);
+  position: absolute;
+  transform: translate(-12px, 10px);
+  padding: 0 3px;
+  min-width: 16px;
+  height: 13px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  background: var(--noite);
+  color: var(--tinta);
+  font: 800 9px/1 var(--f-texto);
+  box-shadow: 0 0 0 1.5px var(--tinta-3);
+}
+.carta-nome .carta-qtd {
+  color: var(--sol);
+  font-weight: 800;
+}
+.carta-foto {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 6px 32px;
+}
+.carta-foto .carta-fonte {
+  margin: 0;
+}

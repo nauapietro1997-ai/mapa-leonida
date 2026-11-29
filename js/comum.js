@@ -29,11 +29,14 @@
     missoes: { nome: "Missões opcionais", cor: "#c6f432" },
     veiculos: { nome: "Veículos", cor: "#ffd3ea" },
     lojas: { nome: "Lojas", cor: "#ff7a2f" },
+    // 29/11/2026: Operações Ilegais de gangue (vieram do mapa da live), amarelo forte (escolha do dono)
+    acampamentos: { nome: "Acampamentos", cor: "#f7c600" },
   };
   // ordem do carrossel: o que mais se procura primeiro
   const ORDEM = [
     "armas",
     "dinheiro",
+    "acampamentos",
     "colecionaveis",
     "tesouro-mar",
     "veiculos",
@@ -57,12 +60,56 @@
     missoes: ["missão", "missões"],
     veiculos: ["veículo", "veículos"],
     lojas: ["loja", "lojas"],
+    acampamentos: ["acampamento", "acampamentos"],
+  };
+  // 29/11/2026: GRUPOS da lista de tipos (igual ao mapa da live). Categoria nova: ponha o id em
+  // "categorias" do grupo certo; categoria fora de todos os grupos cai em "Outros" sozinha.
+  const GRUPOS = [
+    {
+      id: "colecionaveis",
+      nome: "Colecionáveis",
+      categorias: ["colecionaveis", "tesouro-mar"],
+    },
+    {
+      id: "armas-dinheiro",
+      nome: "Armas e dinheiro",
+      categorias: ["armas", "dinheiro", "acampamentos"],
+    },
+    {
+      id: "veiculos-lojas",
+      nome: "Veículos e lojas",
+      categorias: ["veiculos", "lojas"],
+    },
+    {
+      id: "atividades",
+      nome: "Atividades e segredos",
+      categorias: ["missoes", "eventos", "estranhos", "easter-eggs", "misterios"],
+    },
+  ];
+  // gangues dos acampamentos com ícone próprio (assets/icones/acamp-<gangue>.png, 29/11/2026)
+  const GANGUES = {
+    kingfishers: 1,
+    kolt: 1,
+    m7: 1,
+    "la-polilla-negra": 1,
+    "final-chapter": 1,
+    san4san: 1,
+    "ptt-youngins": 1,
+    "guardia-brothers": 1,
+    independente: 1,
   };
 
   // Ícones em silhueta (arte do Flow). ?v= troca o cache quando os ícones mudam (igual ao util.js).
   const SUBTIPOS = { moto: 1, barco: 1, aviao: 1, helicoptero: 1 };
+  // acampamento: subtipo = gangue (ícone da gangue; sem ele, o da categoria)
   function iconeSrc(categoria, ehConjunto, subtipo) {
     if (ehConjunto) return "assets/icones/carta.png?v=20261128b";
+    if (categoria === "acampamentos")
+      return (
+        "assets/icones/" +
+        (GANGUES[subtipo] ? "acamp-" + subtipo : "acampamentos") +
+        ".png?v=20261129"
+      );
     const nome =
       categoria === "veiculos" && SUBTIPOS[subtipo]
         ? subtipo
@@ -140,6 +187,7 @@
     CATEGORIAS,
     ORDEM,
     PLURAL,
+    GRUPOS,
     iconeSrc,
     zoomEncaixe,
     reduzMovimento,

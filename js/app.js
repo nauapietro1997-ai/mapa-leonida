@@ -71,6 +71,12 @@
   let pontoRandy = null; // o ponto do Randy (Balsero)
   let randyNaTela = null; // {pinos: Map(chave do lugar -> {m, pino, c, l, pos})}
   let randyDestacado = null; // chave do carro destacado no cartão
+  let conjTipo = {}; // slug do conjunto -> "carta" | "flamingo" | "meteorito" | "dobrao"
+  let acamps = {}; // slug do acampamento -> {gangue, gangue_nome, itens} (dados/acampamentos.json)
+  let soNoAcamp = new Map(); // slug do ponto antigo -> slug do acampamento onde ele virou item
+  let acampDestacado = null; // chave do item destacado no cartão do acampamento
+  let slugsDoBanco = new Set(); // slugs que vieram do banco (para não esconder sem o acampamento)
+  const ocultas = new Set(); // tipos escondidos na lista de grupos ("Esconder")
   let perfil = null;
   let formAberto = false; // cartão/folha mostra o formulário "Sugerir lugar"
 
@@ -256,6 +262,53 @@
     /* endereço sem filtro */
   }
 
+  // ---------- Conjuntos com pinos (29/11/2026) ----------
+  // Cartas (cartas.json) e flamingos/meteoritos/dobrões (conjuntos.json): o cartão do conjunto lista os
+  // itens, e com o interruptor ligado cada item com lugar vira um pino (camada própria, só com o
+  // cartão aberto). "x2" no pino = o lugar vale 2. Sem "peguei": o site não guarda nada do visitante.
+  const TIPOS_CONJ = {
+    carta: {
+      sing: "carta",
+      plu: "cartas",
+      de: "Carta de ",
+      agrupar: true,
+      nota: "Cada cor conta como carta separada. Pino com “?” = posição de uma fonte só: confere no jogo.",
+    },
+    flamingo: {
+      sing: "flamingo",
+      plu: "flamingos",
+      de: "Flamingo · ",
+      agrupar: true,
+      nota: "Pino com “x2” ou “x3” = mais de um flamingo no mesmo lugar. Pino com “?” = posição de uma fonte só: confere no jogo.",
+    },
+    meteorito: {
+      sing: "meteorito",
+      plu: "meteoritos",
+      de: "Meteorito · ",
+      agrupar: true,
+      nota: "Pino com “x2” ou “x5” = mais de um meteorito no mesmo lugar. Pino com “?” = posição de uma fonte só: confere no jogo. O total de meteoritos do jogo ainda não é conhecido.",
+    },
+    dobrao: {
+      sing: "dobrão",
+      plu: "dobrões",
+      de: "Dobrões · ",
+      agrupar: false,
+      nota: "Use o detector de metais. Os grupos sem pino só têm a descrição do lugar (nenhuma fonte com marcador ainda). Pino com “?” = posição de uma fonte só: confere no jogo.",
+    },
+  };
+  const tipoConj = (p) => (p && conjTipo[p.slug]) || "carta";
+  const cfgConj = (p) => TIPOS_CONJ[tipoConj(p)] || TIPOS_CONJ.carta;
+  // ícone do ponto: cartinha nos conjuntos de cartas, gangue nos acampamentos, tipo de veículo
+  const iconePonto = (p) =>
+    iconeSrc(
+      p.cat,
+      p.ehConjunto && tipoConj(p) === "carta",
+      p.cat === "acampamentos" ? p.gangue : p.subtipo,
+    );
+  // ícone dos itens de um conjunto (pinos e linhas): cartinha nas cartas, o do tipo nos outros
+  const iconeItemConj = (p) => iconeSrc(p.cat, tipoConj(p) === "carta");
+  const qtdItem = (c) => Math.max(1, Number(c && c.quantidade) || 1);
+
   // ---------- Dados ----------
   const lerJson = (url) =>
     fetch(url)
@@ -264,12 +317,81 @@
   const pedidoCartas = lerJson("dados/cartas.json").then((j) => {
     const c =
       j && j.conjuntos && typeof j.conjuntos === "object" ? j.conjuntos : {};
-    const m = {};
     for (const [slug, lista] of Object.entries(c)) {
       if (!/^[a-z0-9-]{1,80}$/.test(slug) || !Array.isArray(lista)) continue;
-      m[slug] = lista.filter((x) => x && typeof x.nome === "string");
+      conjuntos[slug] = lista.filter((x) => x && typeof x.nome === "string");
+      conjTipo[slug] = "carta";
     }
-    conjuntos = m;
+  });
+  // 29/11/2026: flamingos, meteoritos e dobrões (dados/conjuntos.json, gerado por
+  // ferramentas/exportar-conjuntos.js): mesmo jeito das cartas, com quantidade e foto por item.
+  const pedidoConjuntos = lerJson("dados/conjuntos.json").then((j) => {
+    const c =
+      j && j.conjuntos && typeof j.conjuntos === "object" ? j.conjuntos : {};
+    const slugOk = (v) => typeof v === "string" && /^[a-z0-9-]{1,80}$/.test(v);
+    const txt = (v) => (typeof v === "string" ? v : "");
+    for (const [slug, v] of Object.entries(c)) {
+      if (!slugOk(slug) || !v || !TIPOS_CONJ[v.tipo] || !Array.isArray(v.itens))
+        continue;
+      conjuntos[slug] = v.itens
+        .filter((x) => x && slugOk(x.chave) && txt(x.nome))
+        .map((x) => {
+          const tem = Number.isFinite(x.x) && Number.isFinite(x.y);
+          return {
+            chave: x.chave,
+            nome: x.nome,
+            cor: "",
+            area: txt(x.area),
+            local: txt(x.local),
+            quantidade: Math.max(1, Math.min(50, Number(x.quantidade) || 1)),
+            x: tem ? x.x : null,
+            y: tem ? x.y : null,
+            conferir: tem && x.conferir === true,
+            fontes: Array.isArray(x.fontes) ? x.fontes : [],
+            foto: slugOk(x.foto) ? x.foto : null,
+          };
+        });
+      conjTipo[slug] = v.tipo;
+    }
+  });
+  // 29/11/2026: acampamentos (dados/acampamentos.json, gerado por ferramentas/exportar-acampamentos.js):
+  // a gangue (ícone) e os itens de cada um; "esconder" = pontos antigos que viraram item.
+  const pedidoAcamp = lerJson("dados/acampamentos.json").then((j) => {
+    const slugOk = (v) => typeof v === "string" && /^[a-z0-9-]{1,80}$/.test(v);
+    const txt = (v) => (typeof v === "string" ? v : "");
+    const fontesOk = (l) =>
+      (Array.isArray(l) ? l : [])
+        .map((x) => ({
+          site: txt(x && x.site).slice(0, 50),
+          url: linkSeguro(x && x.url),
+        }))
+        .filter((x) => x.url);
+    const a =
+      j && j.acampamentos && typeof j.acampamentos === "object"
+        ? j.acampamentos
+        : {};
+    for (const [slug, v] of Object.entries(a)) {
+      if (!slugOk(slug) || !v) continue;
+      acamps[slug] = {
+        gangue: slugOk(v.gangue) ? v.gangue : null,
+        gangue_nome: txt(v.gangue_nome),
+        itens: (Array.isArray(v.itens) ? v.itens : [])
+          .filter((x) => x && slugOk(x.chave) && txt(x.nome))
+          .map((x) => ({
+            chave: x.chave,
+            nome: x.nome,
+            tipo: txt(x.tipo),
+            como_pegar: txt(x.como_pegar),
+            confianca: txt(x.confianca),
+            fontes: fontesOk(x.fontes),
+            ponto: slugOk(x.ponto) ? x.ponto : null,
+            foto: slugOk(x.foto) ? x.foto : null,
+          })),
+      };
+    }
+    for (const e of j && Array.isArray(j.esconder) ? j.esconder : [])
+      if (e && slugOk(e.slug) && slugOk(e.acampamento))
+        soNoAcamp.set(e.slug, e.acampamento);
   });
   // Fotos dos sites de guia (decisão do dono, 22/11): img/guias/<id>.webp + creditos.json, casadas
   // pelo "slug". Print de seguidor aprovado tem prioridade.
@@ -401,11 +523,26 @@
       porChave.set(String(p.id), p);
       return p;
     }
+    // ponto antigo que virou item de acampamento (só se o acampamento veio do banco): sem pino nem
+    // item; abrir leva ao acampamento com o item marcado (ver abrir())
+    if (
+      p.slug &&
+      soNoAcamp.has(p.slug) &&
+      slugsDoBanco.has(soNoAcamp.get(p.slug))
+    ) {
+      p.soNoAcamp = soNoAcamp.get(p.slug);
+      porChave.set(p.chave, p);
+      porChave.set(String(p.id), p);
+      return p;
+    }
     p.ehConjunto = !!(p.slug && conjuntos[p.slug] && conjuntos[p.slug].length);
     p.conferir = /conferir/i.test(p.precisao || "");
     const pp = p.slug ? passosPorSlug[p.slug] : null;
     p.passos = pp ? pp.passos : null;
     p.passosResumo = pp ? pp.resumo : "";
+    const ac = p.cat === "acampamentos" && p.slug ? acamps[p.slug] : null;
+    p.acamp = ac || null;
+    p.gangue = ac ? ac.gangue : null;
     p.busca = semAcento(
       [
         p.nome,
@@ -415,6 +552,9 @@
         p.o_que_tem,
         // a busca geral também acha o texto e o lugar das etapas
         ...(p.passos || []).map((s) => s.texto + " " + s.lugar),
+        // e a gangue e os itens do acampamento
+        ac ? ac.gangue_nome : "",
+        ...(ac ? ac.itens.map((i) => i.nome) : []),
       ].join(" "),
     );
     p.buscaNome = semAcento(p.nome);
@@ -443,7 +583,7 @@
       "span",
       { class: "pino", cor: cat.cor },
       el("img", {
-        src: iconeSrc(p.cat, p.ehConjunto, p.subtipo),
+        src: iconePonto(p),
         alt: "",
         width: 30,
         height: 30,
@@ -487,8 +627,11 @@
     return termos.every((t) => p.busca.includes(t));
   }
   const termos = () => semAcento(consulta).split(/\s+/).filter(Boolean);
+  // tipo à mostra: não escondido na lista de grupos e (com chip ligado) é um dos chips
+  const tipoAMostra = (cat) =>
+    !ocultas.has(cat) && (!filtros.size || filtros.has(cat));
   function visivel(p) {
-    if (filtros.size && !filtros.has(p.cat)) return false;
+    if (!tipoAMostra(p.cat)) return false;
     const t = termos();
     return !t.length || combina(p, t) || !!ehQuadrante(consulta);
   }
@@ -529,9 +672,35 @@
         el("span", { class: "chip-n", text: String(conta[cat]) }),
       );
       b.style.setProperty("--cor-chip", CATEGORIAS[cat].cor);
+      b.classList.toggle("oculta", ocultas.has(cat));
       b.addEventListener("click", () => alternarFiltro(cat, b));
       $chips.append(b);
     }
+    // "Tipos": abre a lista de grupos (mostrar/esconder grupos e tipos)
+    const tipos = el(
+      "button",
+      {
+        type: "button",
+        class: "chip chip-tipos",
+        id: "chip-tipos",
+        "aria-controls": "bloco-grupos",
+      },
+      el("span", { "aria-hidden": "true", class: "chip-tipos-ic", text: "☰" }),
+      el("span", { text: "Tipos" }),
+    );
+    tipos.addEventListener("click", () => {
+      if (consulta) limparBusca();
+      if (ehPC()) abrirLista(true);
+      else folhaBusca.irPara("cheia");
+      const bg = $("bloco-grupos");
+      if (bg)
+        requestAnimationFrame(() => {
+          $listaArea.scrollTop = 0;
+          const prim = bg.querySelector(".grupo-abrir");
+          if (prim) prim.focus({ preventScroll: true });
+        });
+    });
+    $chips.prepend(tipos);
     const limpar = el("button", {
       type: "button",
       class: "chip chip-limpar",
@@ -576,7 +745,11 @@
   }
   function alternarFiltro(cat, b) {
     if (filtros.has(cat)) filtros.delete(cat);
-    else filtros.add(cat);
+    else {
+      filtros.add(cat);
+      // chip de um tipo escondido: mostrar só ele também o traz de volta
+      if (ocultas.delete(cat)) b.classList.remove("oculta");
+    }
     b.setAttribute("aria-pressed", String(filtros.has(cat)));
     depoisDoFiltro();
   }
@@ -678,21 +851,21 @@
     const foraDaLista = (p) => nRandy > 0 && p === pontoRandy;
     let semLugar = pontos.filter(
       (p) =>
-        !p._ll &&
-        !p.ehConjunto &&
-        !foraDaLista(p) &&
-        (!filtros.size || filtros.has(p.cat)),
+        !p._ll && !p.ehConjunto && !foraDaLista(p) && tipoAMostra(p.cat),
     );
+    // grupos de tipos: só sem busca
+    const bg = $("bloco-grupos");
+    if (bg) {
+      bg.hidden = !!q;
+      if (!q) desenharGrupos();
+    }
 
     if (q) {
       $titulo.textContent = "Resultados";
       if (quad) frag.append(el("li", {}, itemQuadrante(quad)));
       const achados = pontos
         .filter(
-          (p) =>
-            (!filtros.size || filtros.has(p.cat)) &&
-            combina(p, t) &&
-            !foraDaLista(p),
+          (p) => tipoAMostra(p.cat) && combina(p, t) && !foraDaLista(p),
         )
         .map((p) => ({
           p,
@@ -715,27 +888,45 @@
       const cartas = [];
       for (const [slug, lista] of Object.entries(conjuntos)) {
         const dono = porChave.get(slug);
-        if (!dono || (filtros.size && !filtros.has(dono.cat))) continue;
+        if (!dono || dono.soNoAcamp || !tipoAMostra(dono.cat)) continue;
         for (const c of lista) {
           const txt = semAcento([c.nome, c.cor, c.local, c.area].join(" "));
           if (t.every((x) => txt.includes(x))) cartas.push({ dono, c });
         }
       }
+      // itens de acampamento que combinam (nome do item)
+      const itensAc = [];
+      for (const dono of pontos) {
+        if (!dono.acamp || !tipoAMostra(dono.cat)) continue;
+        for (const it of dono.acamp.itens)
+          if (t.every((x) => semAcento(it.nome + " " + it.tipo).includes(x)))
+            itensAc.push({ dono, it });
+      }
       itensPontos
         .slice(0, 80)
         .forEach((p) => frag.append(el("li", {}, itemPonto(p))));
+      itensAc
+        .slice(0, 24)
+        .forEach(({ dono, it }) =>
+          frag.append(el("li", {}, itemAcamp(dono, it))),
+        );
       cartas
         .slice(0, 24)
         .forEach(({ dono, c }) =>
           frag.append(el("li", {}, itemCarta(dono, c))),
         );
-      total = achados.length + cartas.length + (quad ? 1 : 0) + nRandy;
+      total =
+        achados.length +
+        itensAc.length +
+        cartas.length +
+        (quad ? 1 : 0) +
+        nRandy;
       $conta.textContent = total
         ? total + (total === 1 ? " achado" : " achados")
         : "";
     } else {
       const base = pontos.filter(
-        (p) => (!filtros.size || filtros.has(p.cat)) && !foraDaLista(p),
+        (p) => tipoAMostra(p.cat) && !foraDaLista(p),
       );
       if (filtros.size === 1)
         $titulo.textContent = CATEGORIAS[[...filtros][0]].nome;
@@ -765,7 +956,9 @@
             "li",
             { class: "vazio" },
             el("p", {
-              text: "Nada marcado nesta parte do mapa. Afasta um pouco.",
+              text: ocultas.size
+                ? "Nada à mostra aqui. Os tipos escondidos voltam em “Mostrar tudo”."
+                : "Nada marcado nesta parte do mapa. Afasta um pouco.",
             }),
           ),
         );
@@ -807,19 +1000,28 @@
 
   function itemPonto(p) {
     const n = (conjuntos[p.slug] || []).filter(temLugar).length;
+    const cc = cfgConj(p);
     const sub = p.ehConjunto
       ? CATEGORIAS[p.cat].nome +
         ", " +
         n +
-        (n === 1 ? " carta no mapa" : " cartas no mapa")
-      : !p._ll
-        ? CATEGORIAS[p.cat].nome + ". Ainda sem lugar no mapa"
-        : CATEGORIAS[p.cat].nome + (p.regiao ? ", " + p.regiao : "");
+        " " +
+        (n === 1 ? cc.sing : cc.plu) +
+        " no mapa"
+      : p.acamp
+        ? CATEGORIAS[p.cat].nome +
+          (p.acamp.gangue_nome ? " · " + p.acamp.gangue_nome : "") +
+          ", " +
+          p.acamp.itens.length +
+          (p.acamp.itens.length === 1 ? " item" : " itens")
+        : !p._ll
+          ? CATEGORIAS[p.cat].nome + ". Ainda sem lugar no mapa"
+          : CATEGORIAS[p.cat].nome + (p.regiao ? ", " + p.regiao : "");
     const b = el(
       "button",
       { type: "button", class: "item", "data-chave": p.chave },
       el("img", {
-        src: iconeSrc(p.cat, p.ehConjunto, p.subtipo),
+        src: iconePonto(p),
         alt: "",
         width: 32,
         height: 32,
@@ -836,7 +1038,7 @@
       "button",
       { type: "button", class: "item" },
       el("img", {
-        src: iconeSrc(dono.cat, true),
+        src: iconeItemConj(dono),
         alt: "",
         width: 32,
         height: 32,
@@ -844,11 +1046,17 @@
       }),
       el("span", {
         class: "item-nome",
-        text: c.nome + (c.cor ? " (" + c.cor + ")" : ""),
+        text:
+          c.nome +
+          (c.cor ? " (" + c.cor + ")" : "") +
+          (qtdItem(c) > 1 ? " x" + qtdItem(c) : ""),
       }),
       el("span", {
         class: "item-sub",
-        text: "Carta de " + dono.nome.replace(/^Conjunto de cartas:?\s*/i, ""),
+        text:
+          tipoConj(dono) === "carta"
+            ? "Carta de " + dono.nome.replace(/^Conjunto de cartas:?\s*/i, "")
+            : dono.nome,
       }),
     );
     b.addEventListener("click", () =>
@@ -964,11 +1172,21 @@
         return;
       }
     }
+    // ponto antigo que virou item de acampamento: abre o acampamento com o item marcado
+    if (p && p.soNoAcamp) {
+      const dono = porChave.get(p.soNoAcamp);
+      if (dono && !dono.soNoAcamp && dono.acamp) {
+        const it = dono.acamp.itens.find((i) => i.ponto === p.slug);
+        abrir(dono, Object.assign({}, op, { acampItem: it ? it.chave : null }));
+        return;
+      }
+    }
     cancelarEscolha();
     if (formAberto)
       fecharFormulario({ semHistorico: true, manterCartao: true });
     if (aberto && aberto !== p) limparSelecao();
     const jaEra = aberto === p;
+    acampDestacado = op.acampItem || (jaEra ? acampDestacado : null);
     aberto = p;
     if (!jaEra) abridor = op.botao || document.activeElement;
     $ponto.classList.remove("ponto-form");
@@ -1020,6 +1238,14 @@
     $rolagem.scrollTop = 0;
     const nome = $("ponto-nome");
     if (nome && !op.semFoco) nome.focus({ preventScroll: true });
+    // item do acampamento escolhido (busca, link antigo): rola até ele
+    if (acampDestacado) {
+      const li = $rolagem.querySelector(
+        `.acamp-item[data-chave="${CSS.escape(acampDestacado)}"]`,
+      );
+      // espera a folha/cartão chegar no lugar antes de medir
+      if (li) setTimeout(() => rolarAtePasso(li), reduz() ? 0 : 380);
+    }
   }
   function limparSelecao() {
     if (aberto && aberto._pino) aberto._pino.classList.remove("sel");
@@ -1302,7 +1528,7 @@
         "p",
         { class: "ponto-tipo" },
         el("img", {
-          src: iconeSrc(p.cat, p.ehConjunto, p.subtipo),
+          src: iconePonto(p),
           alt: "",
           width: 24,
           height: 24,
@@ -1392,6 +1618,7 @@
     if (p.ehConjunto) corpo.append(montarCartas(p));
     if (p.passos) corpo.append(montarPassos(p));
     if (p === pontoRandy) corpo.append(montarRandy());
+    if (p.acamp) corpo.append(montarAcamp(p));
     if (p.observacoes)
       corpo.append(
         el(
@@ -1490,7 +1717,27 @@
   function montarCartas(p) {
     const lista = conjuntos[p.slug] || [];
     const noMapa = lista.filter(temLugar).length;
-    const sec = el("section", { class: "ponto-secao cartas" });
+    const cc = cfgConj(p);
+    const soma = lista.reduce((n, c) => n + qtdItem(c), 0);
+    const titulo =
+      soma !== lista.length
+        ? soma +
+          " " +
+          cc.plu +
+          " em " +
+          lista.length +
+          " lugares, " +
+          noMapa +
+          " no mapa"
+        : lista.length +
+          " " +
+          (lista.length === 1 ? cc.sing : cc.plu) +
+          ", " +
+          noMapa +
+          " no mapa";
+    const sec = el("section", {
+      class: "ponto-secao cartas cartas-" + tipoConj(p),
+    });
     const chave = el("input", {
       type: "checkbox",
       role: "switch",
@@ -1506,18 +1753,19 @@
       el(
         "div",
         { class: "cartas-cab" },
-        el("h3", { text: lista.length + " cartas, " + noMapa + " no mapa" }),
+        el("h3", { text: titulo }),
         el(
           "label",
           { class: "alternar", for: "cartas-ligadas" },
-          "Mostrar no mapa",
+          tipoConj(p) === "carta" ? "Mostrar no mapa" : "Mostrar " + cc.plu + " no mapa",
           chave,
         ),
       ),
     );
     const porArea = new Map();
     for (const c of lista) {
-      const a = c.area || "Outros lugares";
+      // dobrões: lista corrida (cada grupo já é uma área)
+      const a = cc.agrupar ? c.area || "Outros lugares" : "";
       if (!porArea.has(a)) porArea.set(a, []);
       porArea.get(a).push(c);
     }
@@ -1542,7 +1790,7 @@
               : null,
           },
           el("img", {
-            src: iconeSrc(p.cat, true),
+            src: iconeItemConj(p),
             alt: "",
             width: 22,
             height: 22,
@@ -1554,18 +1802,56 @@
             c.cor
               ? el("span", { class: "carta-cor", text: " " + c.cor })
               : null,
+            qtdItem(c) > 1
+              ? el("span", { class: "carta-qtd", text: " x" + qtdItem(c) })
+              : null,
           ),
           el(
             "span",
             { class: "carta-local" },
             c.local || "Sem descrição do lugar.",
             c.conferir ? el("em", { text: " Falta conferir no jogo." }) : null,
+            !temLugar(c) && tipoConj(p) !== "carta"
+              ? el("em", { text: " Ainda sem pino no mapa." })
+              : null,
           ),
         );
         b.addEventListener("click", () =>
           selecionarCarta(c.chave, { daLista: true }),
         );
         const li = el("li", {}, b);
+        // foto do item (flamingos, meteoritos, dobrões) com crédito e link
+        const ft = c.foto ? fotosGuia[c.foto] : null;
+        if (ft)
+          li.append(
+            el(
+              "div",
+              { class: "carta-foto" },
+              el(
+                "button",
+                {
+                  type: "button",
+                  class: "randy-foto",
+                  "aria-label": "Ampliar a foto: " + c.nome,
+                  onclick: () =>
+                    ampliarFoto(ft.src, "Foto de " + c.nome, credito(ft)),
+                },
+                el("img", {
+                  src: ft.src,
+                  alt: "",
+                  width: 88,
+                  height: 56,
+                  loading: "lazy",
+                  decoding: "async",
+                  onerror: (ev) => {
+                    const x = ev.target.closest(".carta-foto");
+                    if (x) x.remove();
+                  },
+                }),
+              ),
+              el("p", { class: "carta-fonte" }, credito(ft)),
+            ),
+          );
         const fs = temLugar(c)
           ? (c.fontes || [])
               .map((x) => ({
@@ -1595,13 +1881,28 @@
         ul.append(li);
       }
       sec.append(
-        el("div", { class: "cartas-area" }, el("h4", { text: area }), ul),
+        el(
+          "div",
+          { class: "cartas-area" },
+          area
+            ? el("h4", {
+                text:
+                  area +
+                  (cc.agrupar && tipoConj(p) !== "carta"
+                    ? " (" +
+                      porArea.get(area).reduce((n, c) => n + qtdItem(c), 0) +
+                      ")"
+                    : ""),
+              })
+            : null,
+          ul,
+        ),
       );
     }
     sec.append(
       el("p", {
         class: "cartas-nota",
-        text: "Cada cor conta como carta separada. Pino com “?” = posição de uma fonte só: confere no jogo.",
+        text: cc.nota,
       }),
     );
     return sec;
@@ -1615,9 +1916,16 @@
     for (const c of lista) {
       const pino = el(
         "span",
-        { class: "pino pino-carta" + (c.conferir ? " conferir" : "") },
+        {
+          class:
+            "pino pino-carta pino-conj-" +
+            tipoConj(p) +
+            (c.conferir ? " conferir" : "") +
+            (qtdItem(c) > 1 ? " com-qtd" : ""),
+          "data-qtd": qtdItem(c) > 1 ? "x" + qtdItem(c) : null,
+        },
         el("img", {
-          src: iconeSrc(p.cat, true),
+          src: iconeItemConj(p),
           alt: "",
           width: 20,
           height: 20,
@@ -1626,6 +1934,10 @@
       );
       const pos = L.latLng(paraLatLng(c.x, c.y));
       const nome = c.nome + (c.cor ? " " + c.cor : "");
+      const titulo =
+        nome +
+        (c.local ? ", " + c.local : "") +
+        (c.conferir ? " (a conferir no jogo)" : "");
       const m = L.marker(pos, {
         pane: "cartas",
         icon: L.divIcon({
@@ -1634,18 +1946,19 @@
           iconSize: [36, 36],
           iconAnchor: [18, 18],
         }),
-        title:
-          nome +
-          (c.local ? ", " + c.local : "") +
-          (c.conferir ? " (a conferir no jogo)" : ""),
+        title: titulo.length > 140 ? titulo.slice(0, 139) + "…" : titulo,
         keyboard: true,
       }).addTo(mapa);
       const elm = m.getElement();
       if (elm) {
+        elm.dataset.chave = c.chave;
         elm.setAttribute("role", "button");
         elm.setAttribute(
           "aria-label",
-          "Carta " + nome + (c.local ? ", " + c.local : ""),
+          (tipoConj(p) === "carta" ? "Carta " : "") +
+            nome +
+            (qtdItem(c) > 1 ? " (" + qtdItem(c) + ")" : "") +
+            (c.local ? ", " + c.local : ""),
         );
       }
       m.on("click", () => selecionarCarta(c.chave, { doMapa: true }));
@@ -2105,7 +2418,7 @@
         : [];
     const mostra =
       !!p &&
-      (!filtros.size || filtros.has(p.cat)) &&
+      tipoAMostra(p.cat) &&
       (!termosB.length || achados.length > 0 || combina(p, termosB));
     bloco.hidden = !mostra;
     if (!mostra) {
@@ -2553,6 +2866,345 @@
       if (reduz()) mapa.setView(centro, z, { animate: false });
       else mapa.flyTo(centro, z, { duration: 0.6 });
     }
+  }
+
+  // ---------- Acampamentos (Operações Ilegais de gangue), 29/11/2026 ----------
+  // Igual ao mapa da live, sem "peguei": o cartão do acampamento lista os itens (foto com crédito,
+  // tipo, como pegar, fontes). Os pontos antigos que viraram item não têm pino; abrir um deles (#p=)
+  // abre o acampamento com o item marcado.
+  function montarAcamp(p) {
+    const ac = p.acamp;
+    const sec = el("section", {
+      class: "ponto-secao randy acamp",
+      cor: CATEGORIAS.acampamentos.cor,
+    });
+    sec.append(
+      el(
+        "div",
+        { class: "passos-cab" },
+        el("h3", { text: "Itens do acampamento" }),
+        el("p", {
+          class: "passos-conta",
+          text:
+            (ac.gangue_nome ? "Gangue: " + ac.gangue_nome + " · " : "") +
+            ac.itens.length +
+            (ac.itens.length === 1 ? " item" : " itens"),
+        }),
+      ),
+    );
+    if (!ac.itens.length) {
+      sec.append(
+        el("p", {
+          class: "randy-aviso-sem",
+          text: "Ainda sem a lista de itens deste acampamento.",
+        }),
+      );
+      return sec;
+    }
+    const ul = el("ul", { class: "randy-lista" });
+    for (const it of ac.itens) {
+      const foto = it.foto ? fotosGuia[it.foto] : null;
+      const li = el(
+        "li",
+        {
+          class:
+            "randy-carro acamp-item" +
+            (acampDestacado === it.chave ? " ativo" : ""),
+          "data-chave": it.chave,
+        },
+        el(
+          "div",
+          { class: "randy-cab" },
+          foto
+            ? el(
+                "button",
+                {
+                  type: "button",
+                  class: "randy-foto",
+                  "aria-label": "Ampliar a foto: " + it.nome,
+                  onclick: () =>
+                    ampliarFoto(foto.src, "Foto de " + it.nome, credito(foto)),
+                },
+                el("img", {
+                  src: foto.src,
+                  alt: "",
+                  width: 88,
+                  height: 56,
+                  loading: "lazy",
+                  decoding: "async",
+                  onerror: (ev) => {
+                    const b = ev.target.closest(".randy-foto");
+                    if (b) b.remove();
+                  },
+                }),
+              )
+            : null,
+          el(
+            "div",
+            { class: "randy-txt" },
+            el("p", { class: "randy-nome", text: it.nome }),
+            it.tipo ? el("p", { class: "randy-sub", text: it.tipo }) : null,
+          ),
+        ),
+      );
+      if (it.como_pegar)
+        li.append(el("p", { class: "acamp-como", text: it.como_pegar }));
+      if (foto)
+        li.append(
+          el("p", { class: "passo-fonte randy-credito" }, credito(foto)),
+        );
+      if (it.confianca || it.fontes.length)
+        li.append(
+          el(
+            "details",
+            { class: "randy-mais" },
+            el("summary", { text: "Detalhes" }),
+            it.confianca
+              ? el(
+                  "dl",
+                  { class: "randy-ficha" },
+                  el("dt", { text: "Confiança" }),
+                  el("dd", { text: it.confianca }),
+                )
+              : null,
+            it.fontes.length
+              ? el(
+                  "p",
+                  { class: "passo-fonte" },
+                  "Fontes: ",
+                  linksFonte(it.fontes),
+                )
+              : null,
+          ),
+        );
+      ul.append(li);
+    }
+    sec.append(ul);
+    return sec;
+  }
+  // item de acampamento achado na busca geral
+  function itemAcamp(dono, it) {
+    const b = el(
+      "button",
+      { type: "button", class: "item item-acamp" },
+      el("img", {
+        src: iconePonto(dono),
+        alt: "",
+        width: 32,
+        height: 32,
+        loading: "lazy",
+      }),
+      el("span", { class: "item-nome", text: it.nome }),
+      el("span", {
+        class: "item-sub",
+        text:
+          "Item do acampamento " +
+          dono.nome +
+          (dono.acamp.gangue_nome ? " · " + dono.acamp.gangue_nome : ""),
+      }),
+    );
+    b.addEventListener("click", () =>
+      abrir(dono, { botao: b, acampItem: it.chave }),
+    );
+    return b;
+  }
+
+  // ---------- Grupos de tipos (29/11/2026, igual à lateral do mapa da live) ----------
+  // 4 grupos que abrem e fecham (o aberto/fechado fica no navegador), cada um com o total de pontos e
+  // "Mostrar/Esconder" do grupo; dentro, os tipos (toque liga/desliga). "Mostrar tudo"/"Esconder tudo".
+  // Sem "peguei" no site: os números são de pontos no mapa. "Esconder" é diferente do chip (que
+  // mostra SÓ aquele tipo): o tipo escondido some do mapa e da lista até mostrar de novo.
+  const CHAVE_GRUPOS = "mapa-leonida-grupos-fechados";
+  let gruposAbertos = new Set();
+  try {
+    const salvo = JSON.parse(localStorage.getItem(CHAVE_GRUPOS) || "null");
+    if (Array.isArray(salvo)) gruposAbertos = new Set(salvo);
+  } catch (e) {
+    /* sem localStorage: todos fechados */
+  }
+  function guardarGrupos() {
+    try {
+      localStorage.setItem(CHAVE_GRUPOS, JSON.stringify([...gruposAbertos]));
+    } catch (e) {
+      /* sem localStorage: só nesta visita */
+    }
+  }
+  function gruposComOutros() {
+    const usados = new Set(LD.GRUPOS.flatMap((g) => g.categorias));
+    const outros = ORDEM.filter((c) => !usados.has(c));
+    return outros.length
+      ? LD.GRUPOS.concat([{ id: "outros", nome: "Outros", categorias: outros }])
+      : LD.GRUPOS;
+  }
+  function desenharGrupos() {
+    const bloco = $("bloco-grupos");
+    if (!bloco) return;
+    const conta = {};
+    pontos.forEach((p) => (conta[p.cat] = (conta[p.cat] || 0) + 1));
+    const cats = ORDEM.filter((c) => conta[c]);
+    const tudoMostra = cats.every((c) => !ocultas.has(c));
+    const tudoEsconde = cats.every((c) => ocultas.has(c));
+    const total = cats.reduce((n, c) => n + conta[c], 0);
+    const aMostra = cats
+      .filter((c) => !ocultas.has(c))
+      .reduce((n, c) => n + conta[c], 0);
+    const cab = el(
+      "div",
+      { class: "grupos-cab" },
+      el(
+        "p",
+        { class: "grupos-total" },
+        el("strong", { text: String(aMostra) }),
+        aMostra === total
+          ? " pontos no mapa"
+          : " de " + total + " pontos à mostra",
+      ),
+      el(
+        "div",
+        { class: "grupos-acoes" },
+        el("button", {
+          type: "button",
+          class: "grupos-botao",
+          id: "grupos-mostrar-tudo",
+          disabled: tudoMostra && !filtros.size,
+          text: "Mostrar tudo",
+          onclick: () => {
+            ocultas.clear();
+            filtros.clear();
+            depoisDeOcultar();
+          },
+        }),
+        el("button", {
+          type: "button",
+          class: "grupos-botao",
+          id: "grupos-esconder-tudo",
+          disabled: tudoEsconde,
+          text: "Esconder tudo",
+          onclick: () => {
+            cats.forEach((c) => ocultas.add(c));
+            depoisDeOcultar();
+          },
+        }),
+      ),
+    );
+    const lista = el("div", { class: "grupos-lista" });
+    for (const g of gruposComOutros()) {
+      const gc = g.categorias.filter((c) => conta[c]);
+      if (!gc.length) continue;
+      const n = gc.reduce((s, c) => s + conta[c], 0);
+      const visiveis = gc.filter((c) => !ocultas.has(c));
+      const aberto_ = gruposAbertos.has(g.id);
+      const idCorpo = "grupo-corpo-" + g.id;
+      const cabG = el(
+        "button",
+        {
+          type: "button",
+          class: "grupo-abrir",
+          "aria-expanded": String(aberto_),
+          "aria-controls": idCorpo,
+          "data-grupo": g.id,
+          onclick: () => {
+            if (gruposAbertos.has(g.id)) gruposAbertos.delete(g.id);
+            else gruposAbertos.add(g.id);
+            guardarGrupos();
+            desenharGrupos();
+          },
+        },
+        el("span", { class: "grupo-seta", "aria-hidden": "true", text: "›" }),
+        el("span", { class: "grupo-nome", text: g.nome }),
+        el("span", {
+          class: "grupo-n",
+          text:
+            visiveis.length === gc.length
+              ? n + (n === 1 ? " ponto" : " pontos")
+              : visiveis.length
+                ? visiveis.length + " de " + gc.length + " tipos"
+                : "escondido",
+        }),
+      );
+      const algumVisivel = visiveis.length > 0;
+      const alternarG = el("button", {
+        type: "button",
+        class: "grupo-alternar",
+        "data-grupo": g.id,
+        "aria-label":
+          (algumVisivel ? "Esconder o grupo " : "Mostrar o grupo ") + g.nome,
+        text: algumVisivel ? "Esconder" : "Mostrar",
+        onclick: () => {
+          gc.forEach((c) =>
+            algumVisivel ? ocultas.add(c) : ocultas.delete(c),
+          );
+          depoisDeOcultar();
+        },
+      });
+      const corpo = el("ul", {
+        class: "grupo-tipos",
+        id: idCorpo,
+        hidden: !aberto_,
+      });
+      for (const c of gc) {
+        const mostra = !ocultas.has(c);
+        const b = el(
+          "button",
+          {
+            type: "button",
+            class: "grupo-tipo",
+            "aria-pressed": String(mostra),
+            "data-cat": c,
+            "aria-label":
+              CATEGORIAS[c].nome +
+              ", " +
+              conta[c] +
+              (mostra ? " pontos à mostra" : " pontos escondidos"),
+            onclick: () => {
+              if (ocultas.has(c)) ocultas.delete(c);
+              else ocultas.add(c);
+              depoisDeOcultar();
+            },
+          },
+          el("img", { src: iconeSrc(c), alt: "", width: 24, height: 24 }),
+          el("span", { class: "grupo-tipo-nome", text: CATEGORIAS[c].nome }),
+          el("span", { class: "grupo-tipo-n", text: String(conta[c]) }),
+          el("span", {
+            class: "grupo-tipo-estado",
+            "aria-hidden": "true",
+            text: mostra ? "à mostra" : "escondido",
+          }),
+        );
+        b.style.setProperty("--cor-chip", CATEGORIAS[c].cor);
+        corpo.append(el("li", {}, b));
+      }
+      lista.append(
+        el(
+          "section",
+          {
+            class: "grupo" + (algumVisivel ? "" : " grupo-escondido"),
+            "data-grupo": g.id,
+          },
+          el("div", { class: "grupo-linha" }, cabG, alternarG),
+          corpo,
+        ),
+      );
+    }
+    bloco.replaceChildren(
+      el("h2", { class: "bloco-randy-titulo", text: "Tipos no mapa" }),
+      cab,
+      lista,
+    );
+  }
+  function depoisDeOcultar() {
+    $chips.querySelectorAll(".chip[data-cat]").forEach((b) => {
+      b.classList.toggle("oculta", ocultas.has(b.dataset.cat));
+      b.setAttribute("aria-pressed", String(filtros.has(b.dataset.cat)));
+    });
+    const lim = $chips.querySelector(".chip-limpar");
+    if (lim) lim.hidden = !filtros.size;
+    // o ponto aberto de um tipo escondido fecha
+    if (aberto && ocultas.has(aberto.cat)) fechar();
+    semLugarAberto = false;
+    atualizarPinos();
+    atualizarLista();
+    if (ehPC()) medirBusca();
   }
 
   // ---------- Sugerir lugar (precisa entrar com o Discord) ----------
@@ -3084,9 +3736,14 @@
         pedidoFotos,
         pedidoPassos,
         pedidoRandy,
+        pedidoConjuntos,
+        pedidoAcamp,
       ]);
       // os carros que viraram "só no Randy" ficam fora da lista de pontos (porChave guarda)
-      pontos = (lista || []).map(preparar).filter((p) => !p.soNoRandy);
+      slugsDoBanco = new Set((lista || []).map((p) => p.slug).filter(Boolean));
+      pontos = (lista || [])
+        .map(preparar)
+        .filter((p) => !p.soNoRandy && !p.soNoAcamp);
       prepararRandy();
     } catch (e) {
       erroCarregar(e);

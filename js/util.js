@@ -26,6 +26,8 @@
     missoes: { nome: "Missões opcionais", icone: "🏁", cor: "#c6f432" },
     estranhos: { nome: "Estranhos e Malucos", icone: "🎭", cor: "#18c7a5" },
     eventos: { nome: "Eventos aleatórios", icone: "⚡", cor: "#ff4d5e" },
+    // 29/11/2026: Operações Ilegais de gangue (ícone assets/icones/acampamentos.png)
+    acampamentos: { nome: "Acampamentos", icone: "⛺", cor: "#f7c600" },
   };
 
   // Tipos de veículo com ícone próprio (coluna "subtipo" dos pontos).
