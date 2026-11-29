@@ -103,12 +103,22 @@
       zoomOutTitle: "Afastar",
     })
     .addTo(mapa);
-  L.control
+  const creditos = L.control
     .attribution({ prefix: false, position: "bottomleft" })
     .addAttribution(
       "Site de fã, não oficial. GTA e Leonida são marcas da Rockstar Games.",
     )
     .addTo(mapa);
+  // fundo = mapa de dia do jogo (gtadb.org, CC BY 4.0): crédito obrigatório e visível (também no celular)
+  // No celular os créditos de baixo ficam escondidos (a folha cobre): o do jogo vai para o canto de cima.
+  if (Mapa.usaJogo()) {
+    creditos.addAttribution(Mapa.creditoJogo());
+    const cel = L.control
+      .attribution({ prefix: false, position: "topleft" })
+      .addAttribution(Mapa.creditoJogo())
+      .addTo(mapa);
+    cel.getContainer().classList.add("credito-jogo-cel");
+  }
   // celular: a folha da busca ocupa ~150 px embaixo; o mapa enquadra no que sobra
   mapa.fitBounds(
     limites,

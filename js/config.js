@@ -30,6 +30,30 @@ window.CONFIG = Object.freeze({
   // 28/11/2026: Vice City com a v11 (mapa do jogo de dia), igual à live (img/tiles-decalque-v11 = cópia
   // de assets/baixados/tiles-decalque-v11). Desfazer: "img/tiles-decalque/{z}/{x}/{y}.webp?v=20261124b".
   MAPA_TILES_VETOR: "img/tiles-decalque-v11/{z}/{x}/{y}.webp?v=20261128",
+  // 29/11/2026 (decisão do dono): fundo = MAPA DE DIA DO JOGO, ladrilhos "day" do gtadb.org
+  // (CC BY 4.0, crédito obrigatório em MAPA_CREDITO_JOGO). INTERRUPTOR: MAPA_BASE_JOGO: false = volta
+  // na hora ao decalque v11 (MAPA_TILES_VETOR). img/tiles-jogo = cópia de
+  // ../assets/baixados/gtadb-day/repo/maps/tiles/6/day (fora do git; ../ferramentas/fundo_jogo.py site).
+  // Usados direto: o encaixe pôster -> jogo é só escala + deslocamento (erro mediano 0,29 px do pôster).
+  // Trocar o ?v= se os ladrilhos mudarem.
+  MAPA_BASE_JOGO: true,
+  MAPA_TILES_JOGO: "img/tiles-jogo/{z}/{z},{y},{x}.jpg?v=20261129",
+  // u5 = ax*x + bx ; v5 = ay*y + by (pixel do nível 5 do gtadb, 1 m/px; x,y = pinos 4000x5472)
+  // (../dados/fundo-jogo-encaixe.json). K/tileSize/zoomOffset: zoom 0 = mesma escala do pôster.
+  MAPA_JOGO: Object.freeze({
+    ax: 3.843486705406988,
+    bx: 5085.761911127749,
+    ay: 3.8437117422664833,
+    by: 5068.61911899044,
+    K: 0.375,
+    tileSize: 192,
+    zoomOffset: 4,
+    limites: [
+      [-5574.6, -190.9],
+      [186.4, 4271.7],
+    ],
+  }),
+  MAPA_CREDITO_JOGO: "Mapa: gtadb.org e colaboradores (CC BY 4.0) · arte © Rockstar Games",
   MAPA_TILES_NIVEL_EXTRA: false, // existe img/tiles/6 (pôster 2x, ferramentas/gerar-tiles-nivel6.py)
   MAPA_TILES_LARGURA: 5775,
   MAPA_TILES_ALTURA: 7900,

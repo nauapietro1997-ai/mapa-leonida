@@ -24,8 +24,17 @@
   const EXTRA = () => !!(window.CONFIG && window.CONFIG.MAPA_TILES_NIVEL_EXTRA);
   // Fundo vetorial (MAPA_BASE_VETOR): tem nível 6 nítido, zoom máximo 1 (nível 6 em tamanho real).
   const VETOR = () => !!(window.CONFIG && window.CONFIG.MAPA_BASE_VETOR && window.CONFIG.MAPA_TILES_VETOR);
-  const ZOOM_MAX = EXTRA() || VETOR() ? 1 : 0.5; // zoom 1 = nível 6 em tamanho real (o fundo da IA fica mole se esticar mais)
+  // Mapa do jogo (MAPA_BASE_JOGO, 29/11/2026): zoom 2.4 = nível 6 do gtadb (0,5 m/px) em tamanho real
+  const JOGO = () => !!(window.CONFIG && window.CONFIG.MAPA_BASE_JOGO && window.CONFIG.MAPA_TILES_JOGO && window.CONFIG.MAPA_JOGO);
+  const ZOOM_MAX = JOGO() ? 2.4 : EXTRA() || VETOR() ? 1 : 0.5; // zoom 1 = nível 6 em tamanho real (o fundo da IA fica mole se esticar mais)
   function crsMapa(c) {
+    // mapa do jogo: os ladrilhos do gtadb entram direto; os pinos (4000x5472) vão para o quadro deles
+    if (JOGO()) {
+      const j = c.MAPA_JOGO;
+      return L.extend({}, L.CRS.Simple, {
+        transformation: new L.Transformation(j.K * j.ax, j.K * j.bx, -j.K * j.ay, j.K * j.by),
+      });
+    }
     return L.extend({}, L.CRS.Simple, {
       transformation: new L.Transformation(
         c.MAPA_TILES_LARGURA / c.MAPA_LARGURA,
@@ -53,8 +62,10 @@
       keepBuffer: 4,
     };
     avisos.opcoesTiles = opcoesTiles; // para a camada sem nomes usar as mesmas
-    let vetor = VETOR();
+    const jogo = JOGO();
+    let vetor = VETOR() || jogo; // fundo sem nome pintado (vetor ou jogo)
     avisos.usandoVetor = () => vetor;
+    avisos.usandoJogo = () => jogo;
     let tiles = null,
       erros = 0,
       carregados = 0,
@@ -80,7 +91,30 @@
       }).addTo(mapa);
       img.on("error", () => avisos.fire("error"));
     }
-    if (vetor) {
+    if (jogo) {
+      // mapa do jogo (gtadb day): sistema de coordenadas próprio; se faltar, direto para a imagem única
+      const j = c.MAPA_JOGO;
+      avisos.opcoesTiles = null;
+      ligar(
+        c.MAPA_TILES_JOGO,
+        {
+          tileSize: j.tileSize,
+          zoomOffset: j.zoomOffset,
+          minZoom: -12,
+          minNativeZoom: -j.zoomOffset,
+          maxNativeZoom: 6 - j.zoomOffset,
+          maxZoom: 5,
+          noWrap: true,
+          bounds: L.latLngBounds(j.limites),
+          keepBuffer: 4,
+          className: "fundo-jogo",
+        },
+        () => {
+          vetor = false;
+          usarReserva();
+        },
+      );
+    } else if (vetor) {
       // ladrilhos do vetor faltando: volta para o pôster (MAPA_TILES) e depois para a imagem única
       ligar(c.MAPA_TILES_VETOR, { ...opcoesTiles, maxNativeZoom: 1, className: "fundo-vetor" }, () => {
         if (!vetor) return;
@@ -93,6 +127,11 @@
       ligar(c.MAPA_TILES, opcoesTiles, usarReserva);
     }
     return avisos;
+  }
+
+  // Crédito obrigatório do fundo do jogo (CC BY 4.0): texto com links (map.gtadb.org e a licença)
+  function creditoJogo() {
+    return 'Mapa: <a href="https://map.gtadb.org" target="_blank" rel="noopener noreferrer">gtadb.org</a> e colaboradores (<a href="https://creativecommons.org/licenses/by/4.0/deed.pt_BR" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>) · arte © Rockstar Games';
   }
 
   function criarMapa(elemento, opcoes) {
@@ -123,6 +162,7 @@
         .addAttribution(
           "Fan site não oficial · GTA e Leonida são marcas da Rockstar Games",
         );
+    if (mapa.attributionControl && JOGO()) mapa.attributionControl.addAttribution(creditoJogo());
     const camada = camadaMapa(mapa, c, limites);
     mapa.fitBounds(limites, { padding: [8, 8] });
     const ajustar = () =>
@@ -154,5 +194,5 @@
     });
   }
 
-  window.Mapa = { criarMapa, iconePino, iconeNovo, paraLatLng, deLatLng };
+  window.Mapa = { criarMapa, iconePino, iconeNovo, paraLatLng, deLatLng, creditoJogo, usaJogo: JOGO };
 })();

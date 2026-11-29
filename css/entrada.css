@@ -161,20 +161,27 @@ body.entrada {
   height: 14px;
 }
 
-/* A capa da Platina como um outdoor de verdade na praia de Vice City */
+/* A capa da Platina como um outdoor de verdade na praia de Vice City.
+   Desenhado 5x maior (1300 px) e reduzido com scale3d(0.2) no próprio transform: no chão ele
+   ocupa os mesmos 260 px de antes, mas o navegador monta a camada (com o vídeo) em 1300 px e a
+   capa fica nítida quando a câmera chega perto. Com 260 px a camada saía em 260 px e era
+   ampliada ~3-4,5x na tela = quadradinhos (29/11/2026; o will-change da .camera não era a causa).
+   1300 cobre a capa até ~1200 px na tela (2560x1440, 1280x800 retina) sem serrilhar no 1920.
+   A escala é 3D (x, y e z) para não achatar o "levantar" (rotateX); a origem (base, no meio)
+   não muda, então a posição no chão é a mesma. Canto e sombra também estão 5x. */
 .outdoor {
   position: absolute;
   left: 0;
   top: 0;
-  width: 260px;
+  width: 1300px;
   aspect-ratio: 16 / 9;
   transform-origin: 50% 100%;
   transform: translate3d(var(--x), var(--y), 0) translate(-50%, -100%)
-    rotateX(calc(-90deg * var(--levanta, 0)));
+    scale3d(0.2, 0.2, 0.2) rotateX(calc(-90deg * var(--levanta, 0)));
   opacity: var(--levanta, 0);
-  border-radius: 6px;
+  border-radius: 30px;
   overflow: hidden;
-  box-shadow: 0 30px 50px -20px rgb(0 0 0 / 0.8);
+  box-shadow: 0 150px 250px -100px rgb(0 0 0 / 0.8);
 }
 .outdoor img,
 .outdoor video {

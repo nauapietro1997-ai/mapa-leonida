@@ -2521,3 +2521,30 @@ html.emoldurado body {
     transition: none;
   }
 }
+
+/* ---------- Fundo = mapa de dia do jogo (gtadb.org, CC BY 4.0), 29/11/2026 ----------
+   Ladrilhos de 192 px na tela (MAPA_JOGO.tileSize); 1 px a mais cobre a fresta do zoom quebrado,
+   sem somar cores. Por baixo, a cor do mar do gtadb. NÃO usar a classe fundo-vetor (força 257 px). */
+.fundo-jogo img.leaflet-tile {
+  width: 193px !important;
+  height: 193px !important;
+  mix-blend-mode: normal;
+}
+#mapa:has(.fundo-jogo) {
+  background: rgb(47, 144, 176);
+}
+/* crédito do jogo no celular: canto de cima à esquerda (o "+" e o "Entrar" ficam à direita) */
+.credito-jogo-cel.leaflet-control {
+  display: none;
+}
+@media (max-width: 760px) {
+  .leaflet-control-attribution.credito-jogo-cel.leaflet-control {
+    display: block;
+    max-width: calc(100vw - 180px);
+    margin: calc(env(safe-area-inset-top, 0px) + 12px) 0 0 12px;
+    padding: 4px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+    line-height: 1.35;
+  }
+}
