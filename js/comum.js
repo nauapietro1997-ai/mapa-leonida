@@ -31,16 +31,21 @@
     lojas: { nome: "Lojas", cor: "#ff7a2f" },
     // 29/11/2026: Operações Ilegais de gangue (vieram do mapa da live), amarelo forte (escolha do dono)
     acampamentos: { nome: "Acampamentos", cor: "#f7c600" },
+    // 30/11/2026: vieram do mapa da live; têm TIPOS (coluna subtipo, ver SUBTIPOS_CAT abaixo)
+    assaltos: { nome: "Assaltos e cofres", cor: "#6f7dff" },
+    servicos: { nome: "Serviços da cidade", cor: "#8a97ff" },
   };
   // ordem do carrossel: o que mais se procura primeiro
   const ORDEM = [
     "armas",
     "dinheiro",
     "acampamentos",
+    "assaltos",
     "colecionaveis",
     "tesouro-mar",
     "veiculos",
     "lojas",
+    "servicos",
     "easter-eggs",
     "misterios",
     "eventos",
@@ -61,6 +66,8 @@
     veiculos: ["veículo", "veículos"],
     lojas: ["loja", "lojas"],
     acampamentos: ["acampamento", "acampamentos"],
+    assaltos: ["lugar para assaltar", "lugares para assaltar"],
+    servicos: ["serviço da cidade", "serviços da cidade"],
   };
   // 29/11/2026: GRUPOS da lista de tipos (igual ao mapa da live). Categoria nova: ponha o id em
   // "categorias" do grupo certo; categoria fora de todos os grupos cai em "Outros" sozinha.
@@ -73,17 +80,23 @@
     {
       id: "armas-dinheiro",
       nome: "Armas e dinheiro",
-      categorias: ["armas", "dinheiro", "acampamentos"],
+      categorias: ["armas", "dinheiro", "acampamentos", "assaltos"],
     },
     {
       id: "veiculos-lojas",
-      nome: "Veículos e lojas",
-      categorias: ["veiculos", "lojas"],
+      nome: "Veículos, lojas e serviços",
+      categorias: ["veiculos", "lojas", "servicos"],
     },
     {
       id: "atividades",
       nome: "Atividades e segredos",
-      categorias: ["missoes", "eventos", "estranhos", "easter-eggs", "misterios"],
+      categorias: [
+        "missoes",
+        "eventos",
+        "estranhos",
+        "easter-eggs",
+        "misterios",
+      ],
     },
   ];
   // gangues dos acampamentos com ícone próprio (assets/icones/acamp-<gangue>.png, 29/11/2026)
@@ -99,6 +112,77 @@
     independente: 1,
   };
 
+  // 30/11/2026: TIPOS dentro da categoria (coluna "subtipo" do banco), igual ao mapa da live.
+  // Só as categorias daqui têm tipos (os veículos usam subtipo para o ícone, não viram tipo).
+  // Ordem = ordem na lista; nome = o "subtipo_nome" do mapa da live (o banco não guarda o nome).
+  // Tipo novo nos dados que não estiver aqui aparece depois, com a própria chave como nome.
+  const SUBTIPOS_CAT = {
+    assaltos: [
+      ["banco", "Banco"],
+      ["banco-cofre", "Banco grande (cofre)"],
+      ["loja-emprestimo", "Loja de empréstimo"],
+      ["joalheria-simples", "Joalheria simples"],
+      ["joalheria-luxo", "Joalheria de luxo"],
+      ["casa-de-penhores", "Casa de penhores"],
+      ["cofre", "Cofre"],
+      ["atm-rebocavel", "Caixa eletrônico (rebocável)"],
+      ["conveniencia", "Loja de conveniência"],
+      ["loja-bebidas", "Loja de bebidas"],
+      ["lanchonete", "Lanchonete"],
+      ["contato", "Contato"],
+      ["lab-kitty-litter", "Laboratório Kitty Litter"],
+      ["info", "Informações gerais"],
+    ],
+    servicos: [
+      ["posto", "Posto de gasolina"],
+      ["oficina-pintura", "Oficina de pintura (Pay n Spray)"],
+      ["oficina-tuning", "Oficina de tuning"],
+      ["cabelo", "Cabeleireiro / barbearia"],
+      ["tatuagem", "Estúdio de tatuagem"],
+      ["hospital", "Hospital"],
+      ["delegacia", "Delegacia"],
+      ["banco", "Banco"],
+      ["penhor", "Casa de penhores"],
+    ],
+  };
+  // tipos desligados na 1ª visita (depois vale o que o visitante escolher, guardado no navegador)
+  const SUBTIPOS_ESCONDIDOS_PADRAO = ["assaltos:atm-rebocavel"];
+  // PNG por tipo (assets/icones/<categoria>-<subtipo>.png, arte do Flow de 30/11/2026); "info" não tem
+  const ICONES_SUBTIPO = new Set([
+    "assaltos-banco",
+    "assaltos-banco-cofre",
+    "assaltos-loja-emprestimo",
+    "assaltos-joalheria-simples",
+    "assaltos-joalheria-luxo",
+    "assaltos-casa-de-penhores",
+    "assaltos-cofre",
+    "assaltos-atm-rebocavel",
+    "assaltos-conveniencia",
+    "assaltos-loja-bebidas",
+    "assaltos-lanchonete",
+    "assaltos-contato",
+    "assaltos-lab-kitty-litter",
+    "servicos-posto",
+    "servicos-oficina-pintura",
+    "servicos-oficina-tuning",
+    "servicos-cabelo",
+    "servicos-tatuagem",
+    "servicos-hospital",
+    "servicos-delegacia",
+    "servicos-banco",
+    "servicos-penhor",
+  ]);
+  const temTipos = (cat) => !!SUBTIPOS_CAT[cat];
+  function nomeSubtipo(cat, sub) {
+    if (!sub || !SUBTIPOS_CAT[cat]) return "";
+    const t = SUBTIPOS_CAT[cat].find((x) => x[0] === sub);
+    return t ? t[1] : String(sub).replace(/-/g, " ");
+  }
+  function ordemSubtipo(cat, sub) {
+    const i = (SUBTIPOS_CAT[cat] || []).findIndex((x) => x[0] === sub);
+    return i < 0 ? 999 : i;
+  }
+
   // Ícones em silhueta (arte do Flow). ?v= troca o cache quando os ícones mudam (igual ao util.js).
   const SUBTIPOS = { moto: 1, barco: 1, aviao: 1, helicoptero: 1 };
   // acampamento: subtipo = gangue (ícone da gangue; sem ele, o da categoria)
@@ -109,6 +193,15 @@
         "assets/icones/" +
         (GANGUES[subtipo] ? "acamp-" + subtipo : "acampamentos") +
         ".png?v=20261129"
+      );
+    // 30/11/2026: assaltos e serviços: ícone do tipo; sem ele, o da categoria
+    if (temTipos(categoria))
+      return (
+        "assets/icones/" +
+        (ICONES_SUBTIPO.has(categoria + "-" + subtipo)
+          ? categoria + "-" + subtipo
+          : categoria) +
+        ".png?v=20261130"
       );
     const nome =
       categoria === "veiculos" && SUBTIPOS[subtipo]
@@ -188,6 +281,11 @@
     ORDEM,
     PLURAL,
     GRUPOS,
+    SUBTIPOS_CAT,
+    SUBTIPOS_ESCONDIDOS_PADRAO,
+    temTipos,
+    nomeSubtipo,
+    ordemSubtipo,
     iconeSrc,
     zoomEncaixe,
     reduzMovimento,

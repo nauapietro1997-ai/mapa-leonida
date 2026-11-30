@@ -2797,3 +2797,100 @@ html.emoldurado body {
 .carta-foto .carta-fonte {
   margin: 0;
 }
+
+/* ---------- 30/11/2026: tipos dentro da categoria (assaltos, serviços) ----------
+   Na lista de grupos, a categoria com tipos ganha a setinha "N tipos" ao lado; ela abre a lista dos
+   tipos (cada um liga/desliga). Categoria escondida = tipos apagados. Cartão mostra "Tipo: ...". */
+.grupo-tipo-linha {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.grupo-tipo-linha > .grupo-tipo {
+  flex: 1;
+  min-width: 0;
+}
+.tipos-seta {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: transparent;
+  color: var(--tinta-2);
+  font: 600 var(--t-1) / 1 var(--f-texto);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tipos-seta-ic {
+  color: var(--tinta-3);
+  font-size: 18px;
+  line-height: 1;
+  transition: transform var(--d-ui) var(--ease-out);
+}
+.tipos-seta[aria-expanded="true"] .tipos-seta-ic {
+  transform: rotate(90deg);
+}
+.grupo-subtipos {
+  list-style: none;
+  margin: 0 0 4px;
+  padding: 0 0 0 22px;
+  box-shadow: inset 1px 0 0 var(--vidro-linha);
+  margin-left: 22px;
+}
+.grupo-subtipos[hidden] {
+  display: none;
+}
+.grupo-subtipo {
+  grid-template-columns: 24px 1fr auto auto;
+  min-height: 40px;
+}
+.grupo-subtipo img {
+  width: 22px;
+  height: 22px;
+}
+.grupo-subtipo .grupo-tipo-nome {
+  font-size: var(--t-1);
+}
+.grupo-subtipos.cat-escondida .grupo-subtipo {
+  opacity: 0.35;
+}
+.tipos-seta:focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .tipos-seta:hover {
+    background: rgb(255 255 255 / 0.06);
+    color: var(--tinta);
+  }
+}
+@media (max-width: 440px) {
+  .grupo-subtipos {
+    margin-left: 10px;
+    padding-left: 10px;
+  }
+  .grupo-subtipo .grupo-tipo-estado {
+    min-width: 0;
+  }
+}
+.ponto-subtipo {
+  margin: 6px 0 0;
+  color: var(--tinta-2);
+  font-size: var(--t-2);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.ponto-subtipo-rot {
+  color: var(--tinta-3);
+  font-weight: 400;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tipos-seta-ic {
+    transition: none;
+  }
+}

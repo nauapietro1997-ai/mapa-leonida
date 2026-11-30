@@ -77,6 +77,41 @@
   let acampDestacado = null; // chave do item destacado no cartão do acampamento
   let slugsDoBanco = new Set(); // slugs que vieram do banco (para não esconder sem o acampamento)
   const ocultas = new Set(); // tipos escondidos na lista de grupos ("Esconder")
+  // 30/11/2026: TIPOS dentro da categoria (assaltos, serviços), "categoria:subtipo" escondidos.
+  // 1ª visita: SUBTIPOS_ESCONDIDOS_PADRAO (caixa eletrônico rebocável); depois vale a escolha do
+  // visitante (guardada no navegador). Setinha aberta/fechada por categoria também fica guardada.
+  const CHAVE_TIPOS_OCULTOS = "mapa-leonida-tipos-ocultos";
+  const CHAVE_TIPOS_ABERTOS = "mapa-leonida-tipos-abertos";
+  const tiposOcultos = new Set(LD.SUBTIPOS_ESCONDIDOS_PADRAO || []);
+  let tiposAbertos = {};
+  try {
+    const salvo = JSON.parse(
+      localStorage.getItem(CHAVE_TIPOS_OCULTOS) || "null",
+    );
+    if (Array.isArray(salvo)) {
+      tiposOcultos.clear();
+      salvo
+        .filter((k) => typeof k === "string" && k.length < 80)
+        .forEach((k) => tiposOcultos.add(k));
+    }
+    const ab = JSON.parse(localStorage.getItem(CHAVE_TIPOS_ABERTOS) || "{}");
+    if (ab && typeof ab === "object" && !Array.isArray(ab)) tiposAbertos = ab;
+  } catch (e) {
+    /* sem localStorage: vale o padrão nesta visita */
+  }
+  function lembrarTipos() {
+    try {
+      localStorage.setItem(
+        CHAVE_TIPOS_OCULTOS,
+        JSON.stringify([...tiposOcultos]),
+      );
+      localStorage.setItem(CHAVE_TIPOS_ABERTOS, JSON.stringify(tiposAbertos));
+    } catch (e) {
+      /* sem localStorage: só nesta visita */
+    }
+  }
+  const tipoOculto = (p) =>
+    !!(p.tipo && tiposOcultos.has(p.cat + ":" + p.tipo));
   let perfil = null;
   let formAberto = false; // cartão/folha mostra o formulário "Sugerir lugar"
 
@@ -543,12 +578,16 @@
     const ac = p.cat === "acampamentos" && p.slug ? acamps[p.slug] : null;
     p.acamp = ac || null;
     p.gangue = ac ? ac.gangue : null;
+    // 30/11/2026: tipo dentro da categoria (assaltos, serviços); veículo não vira tipo
+    p.tipo = LD.temTipos(p.cat) && p.subtipo ? p.subtipo : null;
+    p.tipoNome = p.tipo ? LD.nomeSubtipo(p.cat, p.tipo) : "";
     p.busca = semAcento(
       [
         p.nome,
         p.regiao,
         p.referencia,
         CATEGORIAS[p.cat].nome,
+        p.tipoNome,
         p.o_que_tem,
         // a busca geral também acha o texto e o lugar das etapas
         ...(p.passos || []).map((s) => s.texto + " " + s.lugar),
@@ -630,8 +669,10 @@
   // tipo à mostra: não escondido na lista de grupos e (com chip ligado) é um dos chips
   const tipoAMostra = (cat) =>
     !ocultas.has(cat) && (!filtros.size || filtros.has(cat));
+  // ponto à mostra: a categoria (tipoAMostra) e o tipo dentro dela (assaltos/serviços)
+  const pontoAMostra = (p) => tipoAMostra(p.cat) && !tipoOculto(p);
   function visivel(p) {
-    if (!tipoAMostra(p.cat)) return false;
+    if (!pontoAMostra(p)) return false;
     const t = termos();
     return !t.length || combina(p, t) || !!ehQuadrante(consulta);
   }
@@ -850,8 +891,7 @@
     const nRandy = desenharRandyLateral(t);
     const foraDaLista = (p) => nRandy > 0 && p === pontoRandy;
     let semLugar = pontos.filter(
-      (p) =>
-        !p._ll && !p.ehConjunto && !foraDaLista(p) && tipoAMostra(p.cat),
+      (p) => !p._ll && !p.ehConjunto && !foraDaLista(p) && pontoAMostra(p),
     );
     // grupos de tipos: só sem busca
     const bg = $("bloco-grupos");
@@ -864,9 +904,7 @@
       $titulo.textContent = "Resultados";
       if (quad) frag.append(el("li", {}, itemQuadrante(quad)));
       const achados = pontos
-        .filter(
-          (p) => tipoAMostra(p.cat) && combina(p, t) && !foraDaLista(p),
-        )
+        .filter((p) => pontoAMostra(p) && combina(p, t) && !foraDaLista(p))
         .map((p) => ({
           p,
           s: p.buscaNome.startsWith(t[0])
@@ -925,9 +963,7 @@
         ? total + (total === 1 ? " achado" : " achados")
         : "";
     } else {
-      const base = pontos.filter(
-        (p) => tipoAMostra(p.cat) && !foraDaLista(p),
-      );
+      const base = pontos.filter((p) => pontoAMostra(p) && !foraDaLista(p));
       if (filtros.size === 1)
         $titulo.textContent = CATEGORIAS[[...filtros][0]].nome;
       else if (filtros.size > 1)
@@ -1015,8 +1051,9 @@
           p.acamp.itens.length +
           (p.acamp.itens.length === 1 ? " item" : " itens")
         : !p._ll
-          ? CATEGORIAS[p.cat].nome + ". Ainda sem lugar no mapa"
-          : CATEGORIAS[p.cat].nome + (p.regiao ? ", " + p.regiao : "");
+          ? (p.tipoNome || CATEGORIAS[p.cat].nome) + ". Ainda sem lugar no mapa"
+          : (p.tipoNome || CATEGORIAS[p.cat].nome) +
+            (p.regiao ? ", " + p.regiao : "");
     const b = el(
       "button",
       { type: "button", class: "item", "data-chave": p.chave },
@@ -1537,6 +1574,16 @@
       ),
       el("h2", { id: "ponto-nome", tabindex: "-1", text: p.nome }),
     );
+    // 30/11/2026: tipo dentro da categoria (assaltos, serviços)
+    if (p.tipoNome)
+      corpo.append(
+        el(
+          "p",
+          { class: "ponto-subtipo" },
+          el("span", { class: "ponto-subtipo-rot", text: "Tipo: " }),
+          p.tipoNome,
+        ),
+      );
     if (p.regiao)
       corpo.append(el("p", { class: "ponto-regiao", text: p.regiao }));
     if (autor)
@@ -1757,7 +1804,9 @@
         el(
           "label",
           { class: "alternar", for: "cartas-ligadas" },
-          tipoConj(p) === "carta" ? "Mostrar no mapa" : "Mostrar " + cc.plu + " no mapa",
+          tipoConj(p) === "carta"
+            ? "Mostrar no mapa"
+            : "Mostrar " + cc.plu + " no mapa",
           chave,
         ),
       ),
@@ -3045,9 +3094,10 @@
     const tudoMostra = cats.every((c) => !ocultas.has(c));
     const tudoEsconde = cats.every((c) => ocultas.has(c));
     const total = cats.reduce((n, c) => n + conta[c], 0);
-    const aMostra = cats
-      .filter((c) => !ocultas.has(c))
-      .reduce((n, c) => n + conta[c], 0);
+    // tipos escondidos dentro da categoria (assaltos/serviços) também saem da conta
+    const aMostra = pontos.filter(
+      (p) => conta[p.cat] && !ocultas.has(p.cat) && !tipoOculto(p),
+    ).length;
     const cab = el(
       "div",
       { class: "grupos-cab" },
@@ -3066,11 +3116,14 @@
           type: "button",
           class: "grupos-botao",
           id: "grupos-mostrar-tudo",
-          disabled: tudoMostra && !filtros.size,
+          disabled: tudoMostra && !filtros.size && !tiposOcultos.size,
           text: "Mostrar tudo",
           onclick: () => {
             ocultas.clear();
             filtros.clear();
+            // liga também os tipos (inclusive o caixa eletrônico, escondido por padrão)
+            tiposOcultos.clear();
+            lembrarTipos();
             depoisDeOcultar();
           },
         }),
@@ -3134,6 +3187,11 @@
           gc.forEach((c) =>
             algumVisivel ? ocultas.add(c) : ocultas.delete(c),
           );
+          // "Mostrar" do grupo liga também os tipos das categorias dele
+          if (!algumVisivel) {
+            gc.forEach(ligarTiposDe);
+            lembrarTipos();
+          }
           depoisDeOcultar();
         },
       });
@@ -3172,7 +3230,12 @@
           }),
         );
         b.style.setProperty("--cor-chip", CATEGORIAS[c].cor);
-        corpo.append(el("li", {}, b));
+        const tipos = tiposDe(c);
+        if (!tipos.length) {
+          corpo.append(el("li", {}, b));
+          continue;
+        }
+        corpo.append(blocoTipos(c, b, tipos, mostra));
       }
       lista.append(
         el(
@@ -3192,6 +3255,115 @@
       lista,
     );
   }
+  // 30/11/2026: tipos de uma categoria (lidos dos pontos): {chave, nome, total}, na ordem do comum.js
+  function tiposDe(cat) {
+    if (!LD.temTipos(cat)) return [];
+    const m = new Map();
+    for (const p of pontos) {
+      if (p.cat !== cat || !p.tipo || p.soNoRandy || p.soNoAcamp) continue;
+      let t = m.get(p.tipo);
+      if (!t)
+        m.set(p.tipo, (t = { chave: p.tipo, nome: p.tipoNome, total: 0 }));
+      t.total++;
+    }
+    return [...m.values()].sort(
+      (a, b) =>
+        LD.ordemSubtipo(cat, a.chave) - LD.ordemSubtipo(cat, b.chave) ||
+        a.nome.localeCompare(b.nome, "pt-BR"),
+    );
+  }
+  function ligarTiposDe(cat) {
+    [...tiposOcultos]
+      .filter((k) => k.startsWith(cat + ":"))
+      .forEach((k) => tiposOcultos.delete(k));
+  }
+  // linha da categoria + setinha "N tipos" que abre a lista dos tipos (aberta/fechada lembrada).
+  // Cada tipo liga/desliga sozinho; com a categoria escondida, os tipos ficam apagados.
+  function blocoTipos(c, b, tipos, catMostra) {
+    const abertoT = !!tiposAbertos[c];
+    const idT = "tipos-" + c;
+    const escondidosN = tipos.filter((t) =>
+      tiposOcultos.has(c + ":" + t.chave),
+    ).length;
+    const seta = el(
+      "button",
+      {
+        type: "button",
+        class: "tipos-seta",
+        "data-cat": c,
+        "aria-expanded": String(abertoT),
+        "aria-controls": idT,
+        "aria-label":
+          (abertoT ? "Fechar os tipos de " : "Ver os tipos de ") +
+          CATEGORIAS[c].nome,
+        onclick: () => {
+          tiposAbertos[c] = !abertoT;
+          lembrarTipos();
+          desenharGrupos();
+        },
+      },
+      el("span", {
+        class: "tipos-seta-n",
+        text:
+          tipos.length +
+          " tipos" +
+          (escondidosN ? " · " + escondidosN + " escondido" + (escondidosN > 1 ? "s" : "") : ""),
+      }),
+      el("span", { class: "tipos-seta-ic", "aria-hidden": "true", text: "›" }),
+    );
+    const ul = el("ul", {
+      class: "grupo-subtipos" + (catMostra ? "" : " cat-escondida"),
+      id: idT,
+      hidden: !abertoT,
+      "aria-label": "Tipos de " + CATEGORIAS[c].nome,
+    });
+    for (const t of tipos) {
+      const k = c + ":" + t.chave;
+      const ligado = !tiposOcultos.has(k);
+      const tb = el(
+        "button",
+        {
+          type: "button",
+          class: "grupo-tipo grupo-subtipo",
+          "aria-pressed": String(ligado),
+          "data-cat": c,
+          "data-tipo": t.chave,
+          "aria-label":
+            t.nome +
+            ", " +
+            t.total +
+            (ligado ? " pontos à mostra" : " pontos escondidos"),
+          onclick: () => {
+            if (ligado) tiposOcultos.add(k);
+            else tiposOcultos.delete(k);
+            lembrarTipos();
+            depoisDeOcultar();
+          },
+        },
+        el("img", {
+          src: iconeSrc(c, false, t.chave),
+          alt: "",
+          width: 22,
+          height: 22,
+        }),
+        el("span", { class: "grupo-tipo-nome", text: t.nome }),
+        el("span", { class: "grupo-tipo-n", text: String(t.total) }),
+        el("span", {
+          class: "grupo-tipo-estado",
+          "aria-hidden": "true",
+          text: ligado ? "à mostra" : "escondido",
+        }),
+      );
+      tb.style.setProperty("--cor-chip", CATEGORIAS[c].cor);
+      ul.append(el("li", {}, tb));
+    }
+    return el(
+      "li",
+      { class: "grupo-com-tipos" + (abertoT ? " tipos-abertos" : "") },
+      el("div", { class: "grupo-tipo-linha" }, b, seta),
+      ul,
+    );
+  }
   function depoisDeOcultar() {
     $chips.querySelectorAll(".chip[data-cat]").forEach((b) => {
       b.classList.toggle("oculta", ocultas.has(b.dataset.cat));
@@ -3200,7 +3372,7 @@
     const lim = $chips.querySelector(".chip-limpar");
     if (lim) lim.hidden = !filtros.size;
     // o ponto aberto de um tipo escondido fecha
-    if (aberto && ocultas.has(aberto.cat)) fechar();
+    if (aberto && (ocultas.has(aberto.cat) || tipoOculto(aberto))) fechar();
     semLugarAberto = false;
     atualizarPinos();
     atualizarLista();

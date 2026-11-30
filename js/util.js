@@ -28,6 +28,9 @@
     eventos: { nome: "Eventos aleatórios", icone: "⚡", cor: "#ff4d5e" },
     // 29/11/2026: Operações Ilegais de gangue (ícone assets/icones/acampamentos.png)
     acampamentos: { nome: "Acampamentos", icone: "⛺", cor: "#f7c600" },
+    // 30/11/2026: vieram do mapa da live (ícones assets/icones/assaltos.png e servicos.png)
+    assaltos: { nome: "Assaltos e cofres", icone: "💰", cor: "#6f7dff" },
+    servicos: { nome: "Serviços da cidade", icone: "🏙️", cor: "#8a97ff" },
   };
 
   // Tipos de veículo com ícone próprio (coluna "subtipo" dos pontos).
@@ -72,7 +75,11 @@
     }
     const img = el("img", {
       // 28/11/2026: silhuetas (troca o cache); a cartinha tem a sua versão
-      src: "assets/icones/" + nome + ".png?v=" + (carta ? ICONE_CARTA.v : "20261128"),
+      src:
+        "assets/icones/" +
+        nome +
+        ".png?v=" +
+        (carta ? ICONE_CARTA.v : "20261128"),
       alt: "",
       width: 64,
       height: 64,
