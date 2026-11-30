@@ -346,7 +346,7 @@
 
   // ---------- Dados ----------
   const lerJson = (url) =>
-    fetch(url)
+    fetch(url + (C.DADOS_V ? "?v=" + C.DADOS_V : ""))
       .then((r) => (r.ok ? r.json() : null))
       .catch(() => null);
   const pedidoCartas = lerJson("dados/cartas.json").then((j) => {

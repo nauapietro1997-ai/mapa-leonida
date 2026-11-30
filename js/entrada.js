@@ -151,7 +151,7 @@
       .catch(() => null);
   }
   const lerCartas = () =>
-    fetch("dados/cartas.json")
+    fetch("dados/cartas.json" + (C.DADOS_V ? "?v=" + C.DADOS_V : ""))
       .then((r) => (r.ok ? r.json() : null))
       .catch(() => null);
 

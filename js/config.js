@@ -36,6 +36,9 @@ window.CONFIG = Object.freeze({
   // ../assets/baixados/gtadb-day/repo/maps/tiles/6/day (fora do git; ../ferramentas/fundo_jogo.py site).
   // Usados direto: o encaixe pôster -> jogo é só escala + deslocamento (erro mediano 0,29 px do pôster).
   // Trocar o ?v= se os ladrilhos mudarem.
+  // 30/11/2026: versão dos arquivos dados/*.json (cartas, conjuntos, passos, randy, acampamentos). O GitHub Pages
+  // deixa o navegador guardar por ~10 min; trocar a data ao publicar posições/textos novos (vira ?v= no pedido).
+  DADOS_V: "20261130",
   MAPA_BASE_JOGO: true,
   MAPA_TILES_JOGO: "img/tiles-jogo/{z}/{z},{y},{x}.jpg?v=20261129",
   // u5 = ax*x + bx ; v5 = ay*y + by (pixel do nível 5 do gtadb, 1 m/px; x,y = pinos 4000x5472)
