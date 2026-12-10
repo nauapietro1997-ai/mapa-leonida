@@ -715,21 +715,45 @@
   };
   const revelados = new Set();
 
-  function linkMapa(t) {
-    const destino =
+  // Destino do botão "Ver no mapa" (10/12/2026): `mapa_destino_trofeu[n]` manda primeiro.
+  //   {slug}              -> mapa.html#p=<slug> (abre o ponto/coleção já selecionado, com os pinos)
+  //   {categoria, busca}  -> mapa.html?categoria=&busca= (troféu de "vários lugares" sem coleção própria)
+  //   null                -> sem botão (troféu sem lugar no mapa)
+  // Sem entrada nova, vale o antigo (mapa_links_trofeu / mapa_links por categoria).
+  const SLUG_OK = /^[a-z0-9-]{2,80}$/;
+  function destinoMapa(t) {
+    const novos = dados.mapa_destino_trofeu;
+    if (novos && Object.prototype.hasOwnProperty.call(novos, t.n))
+      return novos[t.n];
+    return (
       (dados.mapa_links_trofeu && dados.mapa_links_trofeu[t.n]) ||
-      (t.categoria && dados.mapa_links && dados.mapa_links[t.categoria]);
+      (t.categoria && dados.mapa_links && dados.mapa_links[t.categoria])
+    );
+  }
+  function linkMapa(t) {
+    const destino = destinoMapa(t);
     if (!destino) return null;
-    const q = new URLSearchParams();
-    if (/^[a-z-]{2,20}$/.test(destino.categoria || ""))
-      q.set("categoria", destino.categoria);
-    if (destino.busca) q.set("busca", String(destino.busca).slice(0, 60));
-    if (![...q.keys()].length) return null;
+    let href = "";
+    if (typeof destino.slug === "string") {
+      if (!SLUG_OK.test(destino.slug)) return null;
+      href = "mapa.html#p=" + encodeURIComponent(destino.slug);
+    } else {
+      const q = new URLSearchParams();
+      if (/^[a-z-]{2,20}$/.test(destino.categoria || ""))
+        q.set("categoria", destino.categoria);
+      if (destino.busca) q.set("busca", String(destino.busca).slice(0, 60));
+      if (![...q.keys()].length) return null;
+      href = "mapa.html?" + q.toString();
+    }
+    const rotulo =
+      typeof destino.rotulo === "string" && destino.rotulo.length <= 40
+        ? destino.rotulo
+        : "Ver no mapa";
     const a = el("a", {
       class: "btn btn-fantasma btn-peq pl-ver-mapa",
-      text: "Ver no mapa",
+      text: rotulo,
     });
-    a.setAttribute("href", "mapa.html?" + q.toString()); // montado aqui, nunca vem de fora
+    a.setAttribute("href", href); // montado aqui, nunca vem de fora
     return a;
   }
 

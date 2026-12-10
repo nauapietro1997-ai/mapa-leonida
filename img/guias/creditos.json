@@ -2567,6 +2567,78 @@
   "site": "GTABase",
   "url": "https://www.gtabase.com/vehicles/gta-6/thrax"
  },
+ "carcaca-wy01": {
+  "arquivo": "carcaca-wy01.webp",
+  "slug": "carcaca-wy01",
+  "site": "GTABase (TimePeace 49 Bladetio)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=wyman-car#wyman-car-001"
+ },
+ "carcaca-wy02": {
+  "arquivo": "carcaca-wy02.webp",
+  "slug": "carcaca-wy02",
+  "site": "GTABase (TimePeace 49 Bladetio)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=wyman-car#wyman-car-002"
+ },
+ "carcaca-wy03": {
+  "arquivo": "carcaca-wy03.webp",
+  "slug": "carcaca-wy03",
+  "site": "GTABase (TimePeace 49 Bladetio)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=wyman-car#wyman-car-003"
+ },
+ "carcaca-wy04": {
+  "arquivo": "carcaca-wy04.webp",
+  "slug": "carcaca-wy04",
+  "site": "GTABase (MARCOS FARIA)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=wyman-car#wyman-car-004"
+ },
+ "carcaca-wy06": {
+  "arquivo": "carcaca-wy06.webp",
+  "slug": "carcaca-wy06",
+  "site": "GTABase (n3tshiix)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=wyman-car#wyman-car-006"
+ },
+ "carcaca-wy07": {
+  "arquivo": "carcaca-wy07.webp",
+  "slug": "carcaca-wy07",
+  "site": "GTABase (TimePeace 49 Bladetio)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=wyman-car#wyman-car-007"
+ },
+ "carcaca-wy09": {
+  "arquivo": "carcaca-wy09.webp",
+  "slug": "carcaca-wy09",
+  "site": "GTABase (Israel)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=wyman-car#wyman-car-009"
+ },
+ "carcaca-wy10": {
+  "arquivo": "carcaca-wy10.webp",
+  "slug": "carcaca-wy10",
+  "site": "GTABase (ColdBrewWolf)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=wyman-car#wyman-car-010"
+ },
+ "carcaca-wy11": {
+  "arquivo": "carcaca-wy11.webp",
+  "slug": "carcaca-wy11",
+  "site": "GTABase (kevinercastcupid)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=wyman-car#wyman-car-011"
+ },
+ "carcaca-wy13": {
+  "arquivo": "carcaca-wy13.webp",
+  "slug": "carcaca-wy13",
+  "site": "GTABase (Alexandre Dos Santos)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=wyman-car#wyman-car-013"
+ },
+ "carcaca-wy14": {
+  "arquivo": "carcaca-wy14.webp",
+  "slug": "carcaca-wy14",
+  "site": "GTABase (TimePeace 49 Bladetio)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=wyman-car#wyman-car-014"
+ },
+ "carcaca-wy15": {
+  "arquivo": "carcaca-wy15.webp",
+  "slug": "carcaca-wy15",
+  "site": "GTABase (TimePeace 49 Bladetio)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=wyman-car#wyman-car-015"
+ },
  "flamingo-hp135": {
   "arquivo": "flamingo-hp135.webp",
   "slug": "flamingo-hp135",
@@ -3202,6 +3274,24 @@
   "slug": "flamingo-hp057",
   "site": "GTABase (Jesse Roberson)",
   "url": "https://www.gtabase.com/gta-6/map/?feature=cocaine-flamingos#hidden-package-057"
+ },
+ "flamingo-cf061": {
+  "arquivo": "flamingo-cf061.webp",
+  "slug": "flamingo-cf061",
+  "site": "GTABase (druvelx)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=cocaine-flamingos#cocaine-flamingo-061"
+ },
+ "flamingo-cf062": {
+  "arquivo": "flamingo-cf062.webp",
+  "slug": "flamingo-cf062",
+  "site": "GTABase (M D)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=cocaine-flamingos#cocaine-flamingo-062"
+ },
+ "flamingo-cf066": {
+  "arquivo": "flamingo-cf066.webp",
+  "slug": "flamingo-cf066",
+  "site": "GTABase (Nathan B)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=cocaine-flamingos#cocaine-flamingo-066"
  },
  "meditacao-med-001": {
   "arquivo": "meditacao-med-001.webp",
@@ -5890,6 +5980,18 @@
   "slug": "meteorito-m327",
   "site": "GTABase (myhill23)",
   "url": "https://www.gtabase.com/gta-6/map/?feature=meteorite#meteorite-327"
+ },
+ "meteorito-m316": {
+  "arquivo": "meteorito-m316.webp",
+  "slug": "meteorito-m316",
+  "site": "GTABase (Corentin)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=meteorite#meteorite-316"
+ },
+ "meteorito-m318": {
+  "arquivo": "meteorito-m318.webp",
+  "slug": "meteorito-m318",
+  "site": "GTABase (leftboy.)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=meteorite#meteorite-318"
  },
  "dobrao-d-cabanas": {
   "arquivo": "dobrao-d-cabanas.webp",
@@ -8776,6 +8878,3024 @@
   "slug": "standout-so-311",
   "site": "GTABase (enviado por jogador GTAB)",
   "url": "https://www.gtabase.com/gta-6/map/?feature=standout-vehicle#standout-vehicle-311"
+ },
+ "evento-ev-003": {
+  "arquivo": "evento-ev-003.webp",
+  "slug": "evento-ev-003",
+  "site": "GTABase (Smallo)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-003"
+ },
+ "evento-ev-004": {
+  "arquivo": "evento-ev-004.webp",
+  "slug": "evento-ev-004",
+  "site": "GTABase (MM19 Sport)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-004"
+ },
+ "evento-ev-008": {
+  "arquivo": "evento-ev-008.webp",
+  "slug": "evento-ev-008",
+  "site": "GTABase (Pascal Kühner)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-008"
+ },
+ "evento-ev-014": {
+  "arquivo": "evento-ev-014.webp",
+  "slug": "evento-ev-014",
+  "site": "GTABase (Simone)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-014"
+ },
+ "evento-ev-015": {
+  "arquivo": "evento-ev-015.webp",
+  "slug": "evento-ev-015",
+  "site": "GTABase (Chris Hauff)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-015"
+ },
+ "evento-ev-018": {
+  "arquivo": "evento-ev-018.webp",
+  "slug": "evento-ev-018",
+  "site": "GTABase (Fradack)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-018"
+ },
+ "evento-ev-026": {
+  "arquivo": "evento-ev-026.webp",
+  "slug": "evento-ev-026",
+  "site": "GTABase (Blake McGuire)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-026"
+ },
+ "evento-ev-029": {
+  "arquivo": "evento-ev-029.webp",
+  "slug": "evento-ev-029",
+  "site": "GTABase (skyet)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-029"
+ },
+ "evento-ev-031": {
+  "arquivo": "evento-ev-031.webp",
+  "slug": "evento-ev-031",
+  "site": "GTABase (Helper021)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-031"
+ },
+ "evento-ev-033": {
+  "arquivo": "evento-ev-033.webp",
+  "slug": "evento-ev-033",
+  "site": "GTABase (EDYCRYS1)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-033"
+ },
+ "evento-ev-039": {
+  "arquivo": "evento-ev-039.webp",
+  "slug": "evento-ev-039",
+  "site": "GTABase (HomieVercetti)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-039"
+ },
+ "evento-ev-046": {
+  "arquivo": "evento-ev-046.webp",
+  "slug": "evento-ev-046",
+  "site": "GTABase (Chris Torres)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-046"
+ },
+ "evento-ev-047": {
+  "arquivo": "evento-ev-047.webp",
+  "slug": "evento-ev-047",
+  "site": "GTABase (HomieVercetti)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-047"
+ },
+ "evento-ev-048": {
+  "arquivo": "evento-ev-048.webp",
+  "slug": "evento-ev-048",
+  "site": "GTABase (Blake McGuire)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-048"
+ },
+ "evento-ev-052": {
+  "arquivo": "evento-ev-052.webp",
+  "slug": "evento-ev-052",
+  "site": "GTABase (Gustavo Sarturi)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-052"
+ },
+ "evento-ev-055": {
+  "arquivo": "evento-ev-055.webp",
+  "slug": "evento-ev-055",
+  "site": "GTABase (Erick Israel)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-055"
+ },
+ "evento-ev-056": {
+  "arquivo": "evento-ev-056.webp",
+  "slug": "evento-ev-056",
+  "site": "GTABase (Erick Israel)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-056"
+ },
+ "evento-ev-057": {
+  "arquivo": "evento-ev-057.webp",
+  "slug": "evento-ev-057",
+  "site": "GTABase (repaet)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-057"
+ },
+ "evento-ev-060": {
+  "arquivo": "evento-ev-060.webp",
+  "slug": "evento-ev-060",
+  "site": "GTABase (Blake McGuire)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-060"
+ },
+ "evento-ev-061": {
+  "arquivo": "evento-ev-061.webp",
+  "slug": "evento-ev-061",
+  "site": "GTABase (Blake McGuire)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-061"
+ },
+ "evento-ev-064": {
+  "arquivo": "evento-ev-064.webp",
+  "slug": "evento-ev-064",
+  "site": "GTABase (Erick Israel)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-064"
+ },
+ "evento-ev-066": {
+  "arquivo": "evento-ev-066.webp",
+  "slug": "evento-ev-066",
+  "site": "GTABase (HomieVercetti)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-066"
+ },
+ "evento-ev-067": {
+  "arquivo": "evento-ev-067.webp",
+  "slug": "evento-ev-067",
+  "site": "GTABase (HomieVercetti)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-067"
+ },
+ "evento-ev-070": {
+  "arquivo": "evento-ev-070.webp",
+  "slug": "evento-ev-070",
+  "site": "GTABase (Pedro Cardozo)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-070"
+ },
+ "evento-ev-071": {
+  "arquivo": "evento-ev-071.webp",
+  "slug": "evento-ev-071",
+  "site": "GTABase (Dylan Was Here)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-071"
+ },
+ "evento-ev-077": {
+  "arquivo": "evento-ev-077.webp",
+  "slug": "evento-ev-077",
+  "site": "GTABase (Lex Parker)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-077"
+ },
+ "evento-ev-079": {
+  "arquivo": "evento-ev-079.webp",
+  "slug": "evento-ev-079",
+  "site": "GTABase (Lin Damor)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-079"
+ },
+ "evento-ev-087": {
+  "arquivo": "evento-ev-087.webp",
+  "slug": "evento-ev-087",
+  "site": "GTABase (Kevin George)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-087"
+ },
+ "evento-ev-088": {
+  "arquivo": "evento-ev-088.webp",
+  "slug": "evento-ev-088",
+  "site": "GTABase (anghelo0525)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-088"
+ },
+ "evento-ev-095": {
+  "arquivo": "evento-ev-095.webp",
+  "slug": "evento-ev-095",
+  "site": "GTABase (Mer)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-095"
+ },
+ "evento-ev-097": {
+  "arquivo": "evento-ev-097.webp",
+  "slug": "evento-ev-097",
+  "site": "GTABase (Lex Parker)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-097"
+ },
+ "evento-ev-103": {
+  "arquivo": "evento-ev-103.webp",
+  "slug": "evento-ev-103",
+  "site": "GTABase (Pedro Cardozo)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-103"
+ },
+ "evento-ev-106": {
+  "arquivo": "evento-ev-106.webp",
+  "slug": "evento-ev-106",
+  "site": "GTABase (Pietro Melo)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-106"
+ },
+ "evento-ev-107": {
+  "arquivo": "evento-ev-107.webp",
+  "slug": "evento-ev-107",
+  "site": "GTABase (Stanley Carpenter)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-107"
+ },
+ "evento-ev-111": {
+  "arquivo": "evento-ev-111.webp",
+  "slug": "evento-ev-111",
+  "site": "GTABase (Emanuel Fernández)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-111"
+ },
+ "evento-ev-112": {
+  "arquivo": "evento-ev-112.webp",
+  "slug": "evento-ev-112",
+  "site": "GTABase (B1G TA1GER)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-112"
+ },
+ "evento-ev-114": {
+  "arquivo": "evento-ev-114.webp",
+  "slug": "evento-ev-114",
+  "site": "GTABase (Mer)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-114"
+ },
+ "evento-ev-117": {
+  "arquivo": "evento-ev-117.webp",
+  "slug": "evento-ev-117",
+  "site": "GTABase (Jesse Roberson)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-117"
+ },
+ "evento-ev-123": {
+  "arquivo": "evento-ev-123.webp",
+  "slug": "evento-ev-123",
+  "site": "GTABase (DaRo88 __)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-123"
+ },
+ "evento-ev-124": {
+  "arquivo": "evento-ev-124.webp",
+  "slug": "evento-ev-124",
+  "site": "GTABase (Mer)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-124"
+ },
+ "evento-ev-126": {
+  "arquivo": "evento-ev-126.webp",
+  "slug": "evento-ev-126",
+  "site": "GTABase (Simone)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-126"
+ },
+ "evento-ev-127": {
+  "arquivo": "evento-ev-127.webp",
+  "slug": "evento-ev-127",
+  "site": "GTABase (B1G TA1GER)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-127"
+ },
+ "evento-ev-130": {
+  "arquivo": "evento-ev-130.webp",
+  "slug": "evento-ev-130",
+  "site": "GTABase (Michel Velazquez)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-130"
+ },
+ "evento-ev-132": {
+  "arquivo": "evento-ev-132.webp",
+  "slug": "evento-ev-132",
+  "site": "GTABase (Fernando Manuel Xopo Gal)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-132"
+ },
+ "evento-ev-134": {
+  "arquivo": "evento-ev-134.webp",
+  "slug": "evento-ev-134",
+  "site": "GTABase (Stephanie Ortega)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-134"
+ },
+ "evento-ev-135": {
+  "arquivo": "evento-ev-135.webp",
+  "slug": "evento-ev-135",
+  "site": "GTABase (Jesse Roberson)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-135"
+ },
+ "evento-ev-143": {
+  "arquivo": "evento-ev-143.webp",
+  "slug": "evento-ev-143",
+  "site": "GTABase (Blake McGuire)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-143"
+ },
+ "evento-ev-145": {
+  "arquivo": "evento-ev-145.webp",
+  "slug": "evento-ev-145",
+  "site": "GTABase (Seasoan Kirito)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-145"
+ },
+ "evento-ev-149": {
+  "arquivo": "evento-ev-149.webp",
+  "slug": "evento-ev-149",
+  "site": "GTABase (Sebastian Małek)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-149"
+ },
+ "evento-ev-151": {
+  "arquivo": "evento-ev-151.webp",
+  "slug": "evento-ev-151",
+  "site": "GTABase (Dylan Was Here)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-151"
+ },
+ "evento-ev-152": {
+  "arquivo": "evento-ev-152.webp",
+  "slug": "evento-ev-152",
+  "site": "GTABase (Yure Gabriel)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-152"
+ },
+ "evento-ev-154": {
+  "arquivo": "evento-ev-154.webp",
+  "slug": "evento-ev-154",
+  "site": "GTABase (clacksg7)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-154"
+ },
+ "evento-ev-155": {
+  "arquivo": "evento-ev-155.webp",
+  "slug": "evento-ev-155",
+  "site": "GTABase (Blake McGuire)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-155"
+ },
+ "evento-ev-156": {
+  "arquivo": "evento-ev-156.webp",
+  "slug": "evento-ev-156",
+  "site": "GTABase (Jackson Wigglesaw)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-156"
+ },
+ "evento-ev-158": {
+  "arquivo": "evento-ev-158.webp",
+  "slug": "evento-ev-158",
+  "site": "GTABase (Blake McGuire)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-158"
+ },
+ "evento-ev-165": {
+  "arquivo": "evento-ev-165.webp",
+  "slug": "evento-ev-165",
+  "site": "GTABase (Erick Israel)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-165"
+ },
+ "evento-ev-166": {
+  "arquivo": "evento-ev-166.webp",
+  "slug": "evento-ev-166",
+  "site": "GTABase (HomieVercetti)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-166"
+ },
+ "evento-ev-170": {
+  "arquivo": "evento-ev-170.webp",
+  "slug": "evento-ev-170",
+  "site": "GTABase (Sebastian Małek)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-170"
+ },
+ "evento-ev-173": {
+  "arquivo": "evento-ev-173.webp",
+  "slug": "evento-ev-173",
+  "site": "GTABase (DraculaBiscuits)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-173"
+ },
+ "evento-ev-176": {
+  "arquivo": "evento-ev-176.webp",
+  "slug": "evento-ev-176",
+  "site": "GTABase (Kevin George)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-176"
+ },
+ "evento-ev-178": {
+  "arquivo": "evento-ev-178.webp",
+  "slug": "evento-ev-178",
+  "site": "GTABase (Mercious_Plays)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-178"
+ },
+ "evento-ev-180": {
+  "arquivo": "evento-ev-180.webp",
+  "slug": "evento-ev-180",
+  "site": "GTABase (B1G TA1GER)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-180"
+ },
+ "evento-ev-183": {
+  "arquivo": "evento-ev-183.webp",
+  "slug": "evento-ev-183",
+  "site": "GTABase (Omar Arzoun)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-183"
+ },
+ "evento-ev-186": {
+  "arquivo": "evento-ev-186.webp",
+  "slug": "evento-ev-186",
+  "site": "GTABase (Julian Roberg)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-186"
+ },
+ "evento-ev-194": {
+  "arquivo": "evento-ev-194.webp",
+  "slug": "evento-ev-194",
+  "site": "GTABase (HomieVercetti)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-194"
+ },
+ "evento-ev-195": {
+  "arquivo": "evento-ev-195.webp",
+  "slug": "evento-ev-195",
+  "site": "GTABase (Jason Authement)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-195"
+ },
+ "evento-ev-196": {
+  "arquivo": "evento-ev-196.webp",
+  "slug": "evento-ev-196",
+  "site": "GTABase (Gustavo Sarturi)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-196"
+ },
+ "evento-ev-200": {
+  "arquivo": "evento-ev-200.webp",
+  "slug": "evento-ev-200",
+  "site": "GTABase (Pedro Cardozo)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-200"
+ },
+ "evento-ev-205": {
+  "arquivo": "evento-ev-205.webp",
+  "slug": "evento-ev-205",
+  "site": "GTABase (SunflowerDusk)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-205"
+ },
+ "evento-ev-206": {
+  "arquivo": "evento-ev-206.webp",
+  "slug": "evento-ev-206",
+  "site": "GTABase (Mer)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-206"
+ },
+ "evento-ev-207": {
+  "arquivo": "evento-ev-207.webp",
+  "slug": "evento-ev-207",
+  "site": "GTABase (Amberlyn White)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-207"
+ },
+ "evento-ev-209": {
+  "arquivo": "evento-ev-209.webp",
+  "slug": "evento-ev-209",
+  "site": "GTABase (B1G TA1GER)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-209"
+ },
+ "evento-ev-217": {
+  "arquivo": "evento-ev-217.webp",
+  "slug": "evento-ev-217",
+  "site": "GTABase (Blake McGuire)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-217"
+ },
+ "evento-ev-218": {
+  "arquivo": "evento-ev-218.webp",
+  "slug": "evento-ev-218",
+  "site": "GTABase (Blake McGuire)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-218"
+ },
+ "evento-ev-219": {
+  "arquivo": "evento-ev-219.webp",
+  "slug": "evento-ev-219",
+  "site": "GTABase (Blake McGuire)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-219"
+ },
+ "evento-ev-220": {
+  "arquivo": "evento-ev-220.webp",
+  "slug": "evento-ev-220",
+  "site": "GTABase (Sam)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-220"
+ },
+ "evento-ev-221": {
+  "arquivo": "evento-ev-221.webp",
+  "slug": "evento-ev-221",
+  "site": "GTABase (B1G TA1GER)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-221"
+ },
+ "evento-ev-223": {
+  "arquivo": "evento-ev-223.webp",
+  "slug": "evento-ev-223",
+  "site": "GTABase (Sam)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-223"
+ },
+ "evento-ev-231": {
+  "arquivo": "evento-ev-231.webp",
+  "slug": "evento-ev-231",
+  "site": "GTABase (D_Rock)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-231"
+ },
+ "evento-ev-232": {
+  "arquivo": "evento-ev-232.webp",
+  "slug": "evento-ev-232",
+  "site": "GTABase (Gustavo Sarturi)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-232"
+ },
+ "evento-ev-234": {
+  "arquivo": "evento-ev-234.webp",
+  "slug": "evento-ev-234",
+  "site": "GTABase (B1G TA1GER)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-234"
+ },
+ "evento-ev-237": {
+  "arquivo": "evento-ev-237.webp",
+  "slug": "evento-ev-237",
+  "site": "GTABase (neo_7476)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-237"
+ },
+ "evento-ev-239": {
+  "arquivo": "evento-ev-239.webp",
+  "slug": "evento-ev-239",
+  "site": "GTABase (AlB)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-239"
+ },
+ "evento-ev-241": {
+  "arquivo": "evento-ev-241.webp",
+  "slug": "evento-ev-241",
+  "site": "GTABase (HomieVercetti)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-241"
+ },
+ "evento-ev-243": {
+  "arquivo": "evento-ev-243.webp",
+  "slug": "evento-ev-243",
+  "site": "GTABase (Mer)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-243"
+ },
+ "evento-ev-244": {
+  "arquivo": "evento-ev-244.webp",
+  "slug": "evento-ev-244",
+  "site": "GTABase (Mimile)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-244"
+ },
+ "evento-ev-246": {
+  "arquivo": "evento-ev-246.webp",
+  "slug": "evento-ev-246",
+  "site": "GTABase (HomieVercetti)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-246"
+ },
+ "evento-ev-247": {
+  "arquivo": "evento-ev-247.webp",
+  "slug": "evento-ev-247",
+  "site": "GTABase (BankaiKronos23)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-247"
+ },
+ "evento-ev-248": {
+  "arquivo": "evento-ev-248.webp",
+  "slug": "evento-ev-248",
+  "site": "GTABase (Sai Pavan)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-248"
+ },
+ "evento-ev-249": {
+  "arquivo": "evento-ev-249.webp",
+  "slug": "evento-ev-249",
+  "site": "GTABase (HomieVercetti)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-249"
+ },
+ "evento-ev-252": {
+  "arquivo": "evento-ev-252.webp",
+  "slug": "evento-ev-252",
+  "site": "GTABase (Mer)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-252"
+ },
+ "evento-ev-254": {
+  "arquivo": "evento-ev-254.webp",
+  "slug": "evento-ev-254",
+  "site": "GTABase (HomieVercetti)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-254"
+ },
+ "evento-ev-255": {
+  "arquivo": "evento-ev-255.webp",
+  "slug": "evento-ev-255",
+  "site": "GTABase (HomieVercetti)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-255"
+ },
+ "evento-ev-257": {
+  "arquivo": "evento-ev-257.webp",
+  "slug": "evento-ev-257",
+  "site": "GTABase (Mer)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-257"
+ },
+ "evento-ev-260": {
+  "arquivo": "evento-ev-260.webp",
+  "slug": "evento-ev-260",
+  "site": "GTABase (Sebastian Małek)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-260"
+ },
+ "evento-ev-264": {
+  "arquivo": "evento-ev-264.webp",
+  "slug": "evento-ev-264",
+  "site": "GTABase (B1G TA1GER)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-264"
+ },
+ "evento-ev-268": {
+  "arquivo": "evento-ev-268.webp",
+  "slug": "evento-ev-268",
+  "site": "GTABase (Rohano)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-268"
+ },
+ "evento-ev-269": {
+  "arquivo": "evento-ev-269.webp",
+  "slug": "evento-ev-269",
+  "site": "GTABase (sunx2ych)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-269"
+ },
+ "evento-ev-274": {
+  "arquivo": "evento-ev-274.webp",
+  "slug": "evento-ev-274",
+  "site": "GTABase (Gustavo Sarturi)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-274"
+ },
+ "evento-ev-276": {
+  "arquivo": "evento-ev-276.webp",
+  "slug": "evento-ev-276",
+  "site": "GTABase (Pedro Cardozo)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-276"
+ },
+ "evento-ev-278": {
+  "arquivo": "evento-ev-278.webp",
+  "slug": "evento-ev-278",
+  "site": "GTABase (Pedro Cardozo)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-278"
+ },
+ "evento-ev-279": {
+  "arquivo": "evento-ev-279.webp",
+  "slug": "evento-ev-279",
+  "site": "GTABase (Mer)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-279"
+ },
+ "evento-ev-280": {
+  "arquivo": "evento-ev-280.webp",
+  "slug": "evento-ev-280",
+  "site": "GTABase (Kirybasa)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-280"
+ },
+ "evento-ev-283": {
+  "arquivo": "evento-ev-283.webp",
+  "slug": "evento-ev-283",
+  "site": "GTABase (Frank Klaster)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-283"
+ },
+ "evento-ev-284": {
+  "arquivo": "evento-ev-284.webp",
+  "slug": "evento-ev-284",
+  "site": "GTABase (Brett)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-284"
+ },
+ "evento-ev-285": {
+  "arquivo": "evento-ev-285.webp",
+  "slug": "evento-ev-285",
+  "site": "GTABase (Pedro Cardozo)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-285"
+ },
+ "evento-ev-286": {
+  "arquivo": "evento-ev-286.webp",
+  "slug": "evento-ev-286",
+  "site": "GTABase (druvelx)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-286"
+ },
+ "evento-ev-289": {
+  "arquivo": "evento-ev-289.webp",
+  "slug": "evento-ev-289",
+  "site": "GTABase (Mer)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-289"
+ },
+ "evento-ev-292": {
+  "arquivo": "evento-ev-292.webp",
+  "slug": "evento-ev-292",
+  "site": "GTABase (Sebastian Małek)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-292"
+ },
+ "evento-ev-293": {
+  "arquivo": "evento-ev-293.webp",
+  "slug": "evento-ev-293",
+  "site": "GTABase (hxllow1)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-293"
+ },
+ "evento-ev-295": {
+  "arquivo": "evento-ev-295.webp",
+  "slug": "evento-ev-295",
+  "site": "GTABase (Simone)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-295"
+ },
+ "evento-ev-296": {
+  "arquivo": "evento-ev-296.webp",
+  "slug": "evento-ev-296",
+  "site": "GTABase (Andres Caceres)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-296"
+ },
+ "evento-ev-297": {
+  "arquivo": "evento-ev-297.webp",
+  "slug": "evento-ev-297",
+  "site": "GTABase (Nikeless)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-297"
+ },
+ "evento-ev-299": {
+  "arquivo": "evento-ev-299.webp",
+  "slug": "evento-ev-299",
+  "site": "GTABase (B1G TA1GER)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-299"
+ },
+ "evento-ev-302": {
+  "arquivo": "evento-ev-302.webp",
+  "slug": "evento-ev-302",
+  "site": "GTABase (Blake McGuire)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-302"
+ },
+ "evento-ev-304": {
+  "arquivo": "evento-ev-304.webp",
+  "slug": "evento-ev-304",
+  "site": "GTABase (Mer)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-304"
+ },
+ "evento-ev-305": {
+  "arquivo": "evento-ev-305.webp",
+  "slug": "evento-ev-305",
+  "site": "GTABase (Mathew Katz)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-305"
+ },
+ "evento-ev-306": {
+  "arquivo": "evento-ev-306.webp",
+  "slug": "evento-ev-306",
+  "site": "GTABase (romain 2410)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-306"
+ },
+ "evento-ev-308": {
+  "arquivo": "evento-ev-308.webp",
+  "slug": "evento-ev-308",
+  "site": "GTABase (B1G TA1GER)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-308"
+ },
+ "evento-ev-309": {
+  "arquivo": "evento-ev-309.webp",
+  "slug": "evento-ev-309",
+  "site": "GTABase (Baby Troll)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-309"
+ },
+ "evento-ev-313": {
+  "arquivo": "evento-ev-313.webp",
+  "slug": "evento-ev-313",
+  "site": "GTABase (Norm)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-313"
+ },
+ "evento-ev-316": {
+  "arquivo": "evento-ev-316.webp",
+  "slug": "evento-ev-316",
+  "site": "GTABase (William McDonnell)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-316"
+ },
+ "evento-ev-324": {
+  "arquivo": "evento-ev-324.webp",
+  "slug": "evento-ev-324",
+  "site": "GTABase (Blake McGuire)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-324"
+ },
+ "evento-ev-329": {
+  "arquivo": "evento-ev-329.webp",
+  "slug": "evento-ev-329",
+  "site": "GTABase (Brett)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-329"
+ },
+ "evento-ev-331": {
+  "arquivo": "evento-ev-331.webp",
+  "slug": "evento-ev-331",
+  "site": "GTABase (druvelx)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-331"
+ },
+ "evento-ev-333": {
+  "arquivo": "evento-ev-333.webp",
+  "slug": "evento-ev-333",
+  "site": "GTABase (Megan)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-333"
+ },
+ "evento-ev-341": {
+  "arquivo": "evento-ev-341.webp",
+  "slug": "evento-ev-341",
+  "site": "GTABase (Sebastian Małek)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-341"
+ },
+ "evento-ev-343": {
+  "arquivo": "evento-ev-343.webp",
+  "slug": "evento-ev-343",
+  "site": "GTABase (Jack)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-343"
+ },
+ "evento-ev-346": {
+  "arquivo": "evento-ev-346.webp",
+  "slug": "evento-ev-346",
+  "site": "GTABase (sean brooks)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-346"
+ },
+ "evento-ev-347": {
+  "arquivo": "evento-ev-347.webp",
+  "slug": "evento-ev-347",
+  "site": "GTABase (john richardson)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-347"
+ },
+ "evento-ev-348": {
+  "arquivo": "evento-ev-348.webp",
+  "slug": "evento-ev-348",
+  "site": "GTABase (john richardson)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-348"
+ },
+ "evento-ev-352": {
+  "arquivo": "evento-ev-352.webp",
+  "slug": "evento-ev-352",
+  "site": "GTABase (Brett)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-352"
+ },
+ "evento-ev-358": {
+  "arquivo": "evento-ev-358.webp",
+  "slug": "evento-ev-358",
+  "site": "GTABase (eXidys)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-358"
+ },
+ "evento-ev-359": {
+  "arquivo": "evento-ev-359.webp",
+  "slug": "evento-ev-359",
+  "site": "GTABase (B1G TA1GER)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-359"
+ },
+ "evento-ev-361": {
+  "arquivo": "evento-ev-361.webp",
+  "slug": "evento-ev-361",
+  "site": "GTABase (MM19 Sport)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-361"
+ },
+ "evento-ev-365": {
+  "arquivo": "evento-ev-365.webp",
+  "slug": "evento-ev-365",
+  "site": "GTABase (Carter)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-365"
+ },
+ "evento-ev-367": {
+  "arquivo": "evento-ev-367.webp",
+  "slug": "evento-ev-367",
+  "site": "GTABase (Mer)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-367"
+ },
+ "evento-ev-372": {
+  "arquivo": "evento-ev-372.webp",
+  "slug": "evento-ev-372",
+  "site": "GTABase (Thomas FRETE)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-372"
+ },
+ "evento-ev-374": {
+  "arquivo": "evento-ev-374.webp",
+  "slug": "evento-ev-374",
+  "site": "GTABase (Daniel Schaller)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-374"
+ },
+ "evento-ev-377": {
+  "arquivo": "evento-ev-377.webp",
+  "slug": "evento-ev-377",
+  "site": "GTABase (Joshua)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-377"
+ },
+ "evento-ev-379": {
+  "arquivo": "evento-ev-379.webp",
+  "slug": "evento-ev-379",
+  "site": "GTABase (SunflowerDusk)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-379"
+ },
+ "evento-ev-380": {
+  "arquivo": "evento-ev-380.webp",
+  "slug": "evento-ev-380",
+  "site": "GTABase (Ryan)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-380"
+ },
+ "evento-ev-382": {
+  "arquivo": "evento-ev-382.webp",
+  "slug": "evento-ev-382",
+  "site": "GTABase (Max)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-382"
+ },
+ "evento-ev-383": {
+  "arquivo": "evento-ev-383.webp",
+  "slug": "evento-ev-383",
+  "site": "GTABase (David)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-383"
+ },
+ "evento-ev-384": {
+  "arquivo": "evento-ev-384.webp",
+  "slug": "evento-ev-384",
+  "site": "GTABase (Rory Monroy)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-384"
+ },
+ "evento-ev-385": {
+  "arquivo": "evento-ev-385.webp",
+  "slug": "evento-ev-385",
+  "site": "GTABase (Samuel Paparella)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-385"
+ },
+ "evento-ev-392": {
+  "arquivo": "evento-ev-392.webp",
+  "slug": "evento-ev-392",
+  "site": "GTABase (Blake McGuire)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-392"
+ },
+ "evento-ev-393": {
+  "arquivo": "evento-ev-393.webp",
+  "slug": "evento-ev-393",
+  "site": "GTABase (Kyle Dupert)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-393"
+ },
+ "evento-ev-397": {
+  "arquivo": "evento-ev-397.webp",
+  "slug": "evento-ev-397",
+  "site": "GTABase (Amberlyn White)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-397"
+ },
+ "evento-ev-398": {
+  "arquivo": "evento-ev-398.webp",
+  "slug": "evento-ev-398",
+  "site": "GTABase (Arty)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-398"
+ },
+ "evento-ev-399": {
+  "arquivo": "evento-ev-399.webp",
+  "slug": "evento-ev-399",
+  "site": "GTABase (Pedro Cardozo)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-399"
+ },
+ "evento-ev-403": {
+  "arquivo": "evento-ev-403.webp",
+  "slug": "evento-ev-403",
+  "site": "GTABase (Bryce Meharg)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-403"
+ },
+ "evento-ev-412": {
+  "arquivo": "evento-ev-412.webp",
+  "slug": "evento-ev-412",
+  "site": "GTABase (Blake McGuire)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-412"
+ },
+ "evento-ev-413": {
+  "arquivo": "evento-ev-413.webp",
+  "slug": "evento-ev-413",
+  "site": "GTABase (Pedro Cardozo)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-413"
+ },
+ "evento-ev-414": {
+  "arquivo": "evento-ev-414.webp",
+  "slug": "evento-ev-414",
+  "site": "GTABase (neo_7476)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-414"
+ },
+ "evento-ev-415": {
+  "arquivo": "evento-ev-415.webp",
+  "slug": "evento-ev-415",
+  "site": "GTABase (hanzireg_98454)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-415"
+ },
+ "evento-ev-416": {
+  "arquivo": "evento-ev-416.webp",
+  "slug": "evento-ev-416",
+  "site": "GTABase (HomieVercetti)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-416"
+ },
+ "evento-ev-417": {
+  "arquivo": "evento-ev-417.webp",
+  "slug": "evento-ev-417",
+  "site": "GTABase (Pedro Cardozo)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-417"
+ },
+ "evento-ev-418": {
+  "arquivo": "evento-ev-418.webp",
+  "slug": "evento-ev-418",
+  "site": "GTABase (Primecompletion)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-418"
+ },
+ "evento-ev-419": {
+  "arquivo": "evento-ev-419.webp",
+  "slug": "evento-ev-419",
+  "site": "GTABase (alessio-gn 30)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-419"
+ },
+ "evento-ev-423": {
+  "arquivo": "evento-ev-423.webp",
+  "slug": "evento-ev-423",
+  "site": "GTABase (NeffOG)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-423"
+ },
+ "evento-ev-424": {
+  "arquivo": "evento-ev-424.webp",
+  "slug": "evento-ev-424",
+  "site": "GTABase (HomieVercetti)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-424"
+ },
+ "evento-ev-425": {
+  "arquivo": "evento-ev-425.webp",
+  "slug": "evento-ev-425",
+  "site": "GTABase (Mer)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-425"
+ },
+ "evento-ev-432": {
+  "arquivo": "evento-ev-432.webp",
+  "slug": "evento-ev-432",
+  "site": "GTABase (Tristan Elliott)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-432"
+ },
+ "evento-ev-433": {
+  "arquivo": "evento-ev-433.webp",
+  "slug": "evento-ev-433",
+  "site": "GTABase (B1G TA1GER)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-433"
+ },
+ "evento-ev-435": {
+  "arquivo": "evento-ev-435.webp",
+  "slug": "evento-ev-435",
+  "site": "GTABase (Guillaume)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-435"
+ },
+ "evento-ev-436": {
+  "arquivo": "evento-ev-436.webp",
+  "slug": "evento-ev-436",
+  "site": "GTABase (neo_7476)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-436"
+ },
+ "evento-ev-438": {
+  "arquivo": "evento-ev-438.webp",
+  "slug": "evento-ev-438",
+  "site": "GTABase (Seduced By A Siren)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-438"
+ },
+ "evento-ev-442": {
+  "arquivo": "evento-ev-442.webp",
+  "slug": "evento-ev-442",
+  "site": "GTABase (Mer)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-442"
+ },
+ "evento-ev-443": {
+  "arquivo": "evento-ev-443.webp",
+  "slug": "evento-ev-443",
+  "site": "GTABase (Fen)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-443"
+ },
+ "evento-ev-444": {
+  "arquivo": "evento-ev-444.webp",
+  "slug": "evento-ev-444",
+  "site": "GTABase (Logan Hilmes)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-444"
+ },
+ "evento-ev-446": {
+  "arquivo": "evento-ev-446.webp",
+  "slug": "evento-ev-446",
+  "site": "GTABase (Yan Rodrigues)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-446"
+ },
+ "evento-ev-447": {
+  "arquivo": "evento-ev-447.webp",
+  "slug": "evento-ev-447",
+  "site": "GTABase (Thor)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-447"
+ },
+ "evento-ev-450": {
+  "arquivo": "evento-ev-450.webp",
+  "slug": "evento-ev-450",
+  "site": "GTABase (Przemek)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-450"
+ },
+ "evento-ev-452": {
+  "arquivo": "evento-ev-452.webp",
+  "slug": "evento-ev-452",
+  "site": "GTABase (DiscoBobulated)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-452"
+ },
+ "evento-ev-453": {
+  "arquivo": "evento-ev-453.webp",
+  "slug": "evento-ev-453",
+  "site": "GTABase (zenxn._.)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-453"
+ },
+ "evento-ev-454": {
+  "arquivo": "evento-ev-454.webp",
+  "slug": "evento-ev-454",
+  "site": "GTABase (_ctpayc_)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-454"
+ },
+ "evento-ev-456": {
+  "arquivo": "evento-ev-456.webp",
+  "slug": "evento-ev-456",
+  "site": "GTABase (Blake McGuire)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-456"
+ },
+ "evento-ev-457": {
+  "arquivo": "evento-ev-457.webp",
+  "slug": "evento-ev-457",
+  "site": "GTABase (John Connor)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-457"
+ },
+ "evento-ev-459": {
+  "arquivo": "evento-ev-459.webp",
+  "slug": "evento-ev-459",
+  "site": "GTABase (BigLem91)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-459"
+ },
+ "evento-ev-460": {
+  "arquivo": "evento-ev-460.webp",
+  "slug": "evento-ev-460",
+  "site": "GTABase (lxdyylife)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-460"
+ },
+ "evento-ev-461": {
+  "arquivo": "evento-ev-461.webp",
+  "slug": "evento-ev-461",
+  "site": "GTABase (Alfxe)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-461"
+ },
+ "evento-ev-464": {
+  "arquivo": "evento-ev-464.webp",
+  "slug": "evento-ev-464",
+  "site": "GTABase (Blake McGuire)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-464"
+ },
+ "evento-ev-466": {
+  "arquivo": "evento-ev-466.webp",
+  "slug": "evento-ev-466",
+  "site": "GTABase (doctordaf)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-466"
+ },
+ "evento-ev-467": {
+  "arquivo": "evento-ev-467.webp",
+  "slug": "evento-ev-467",
+  "site": "GTABase (godzilla)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-467"
+ },
+ "evento-ev-468": {
+  "arquivo": "evento-ev-468.webp",
+  "slug": "evento-ev-468",
+  "site": "GTABase (HomieVercetti)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-468"
+ },
+ "evento-ev-470": {
+  "arquivo": "evento-ev-470.webp",
+  "slug": "evento-ev-470",
+  "site": "GTABase (greedentstripes)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-470"
+ },
+ "evento-ev-471": {
+  "arquivo": "evento-ev-471.webp",
+  "slug": "evento-ev-471",
+  "site": "GTABase (alexis bourgues)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-471"
+ },
+ "evento-ev-472": {
+  "arquivo": "evento-ev-472.webp",
+  "slug": "evento-ev-472",
+  "site": "GTABase (Dustin Fischer)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-472"
+ },
+ "evento-ev-473": {
+  "arquivo": "evento-ev-473.webp",
+  "slug": "evento-ev-473",
+  "site": "GTABase (zvsiiaa)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-473"
+ },
+ "evento-ev-475": {
+  "arquivo": "evento-ev-475.webp",
+  "slug": "evento-ev-475",
+  "site": "GTABase (zvsiiaa)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-475"
+ },
+ "evento-ev-477": {
+  "arquivo": "evento-ev-477.webp",
+  "slug": "evento-ev-477",
+  "site": "GTABase (Jack)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-477"
+ },
+ "evento-ev-478": {
+  "arquivo": "evento-ev-478.webp",
+  "slug": "evento-ev-478",
+  "site": "GTABase (Jaime)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-478"
+ },
+ "evento-ev-479": {
+  "arquivo": "evento-ev-479.webp",
+  "slug": "evento-ev-479",
+  "site": "GTABase (Mer)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-479"
+ },
+ "evento-ev-480": {
+  "arquivo": "evento-ev-480.webp",
+  "slug": "evento-ev-480",
+  "site": "GTABase (Pedro Cardozo)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-480"
+ },
+ "evento-ev-481": {
+  "arquivo": "evento-ev-481.webp",
+  "slug": "evento-ev-481",
+  "site": "GTABase (Baby Troll)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-481"
+ },
+ "evento-ev-484": {
+  "arquivo": "evento-ev-484.webp",
+  "slug": "evento-ev-484",
+  "site": "GTABase (PROGAMER-070)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-484"
+ },
+ "evento-ev-488": {
+  "arquivo": "evento-ev-488.webp",
+  "slug": "evento-ev-488",
+  "site": "GTABase (NeffOG)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-488"
+ },
+ "evento-ev-489": {
+  "arquivo": "evento-ev-489.webp",
+  "slug": "evento-ev-489",
+  "site": "GTABase (Mimile)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-489"
+ },
+ "evento-ev-491": {
+  "arquivo": "evento-ev-491.webp",
+  "slug": "evento-ev-491",
+  "site": "GTABase (Vojtěch Tetera)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-491"
+ },
+ "evento-ev-492": {
+  "arquivo": "evento-ev-492.webp",
+  "slug": "evento-ev-492",
+  "site": "GTABase (Stephanie)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-492"
+ },
+ "evento-ev-493": {
+  "arquivo": "evento-ev-493.webp",
+  "slug": "evento-ev-493",
+  "site": "GTABase (Fran golubic)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-493"
+ },
+ "evento-ev-494": {
+  "arquivo": "evento-ev-494.webp",
+  "slug": "evento-ev-494",
+  "site": "GTABase (Luis Bojorquez)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-494"
+ },
+ "evento-ev-495": {
+  "arquivo": "evento-ev-495.webp",
+  "slug": "evento-ev-495",
+  "site": "GTABase (jaKKaj)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-495"
+ },
+ "evento-ev-498": {
+  "arquivo": "evento-ev-498.webp",
+  "slug": "evento-ev-498",
+  "site": "GTABase (Juan Collado)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-498"
+ },
+ "evento-ev-499": {
+  "arquivo": "evento-ev-499.webp",
+  "slug": "evento-ev-499",
+  "site": "GTABase (samoere)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-499"
+ },
+ "evento-ev-500": {
+  "arquivo": "evento-ev-500.webp",
+  "slug": "evento-ev-500",
+  "site": "GTABase (silentkun)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-500"
+ },
+ "evento-ev-501": {
+  "arquivo": "evento-ev-501.webp",
+  "slug": "evento-ev-501",
+  "site": "GTABase (Mer)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-501"
+ },
+ "evento-ev-502": {
+  "arquivo": "evento-ev-502.webp",
+  "slug": "evento-ev-502",
+  "site": "GTABase (Vitalij Vypryazhkin)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-502"
+ },
+ "evento-ev-503": {
+  "arquivo": "evento-ev-503.webp",
+  "slug": "evento-ev-503",
+  "site": "GTABase (Conner)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-503"
+ },
+ "evento-ev-505": {
+  "arquivo": "evento-ev-505.webp",
+  "slug": "evento-ev-505",
+  "site": "GTABase (Milch karl)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-505"
+ },
+ "evento-ev-506": {
+  "arquivo": "evento-ev-506.webp",
+  "slug": "evento-ev-506",
+  "site": "GTABase (Milch karl)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-506"
+ },
+ "evento-ev-507": {
+  "arquivo": "evento-ev-507.webp",
+  "slug": "evento-ev-507",
+  "site": "GTABase (bulletgirl18)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-507"
+ },
+ "evento-ev-508": {
+  "arquivo": "evento-ev-508.webp",
+  "slug": "evento-ev-508",
+  "site": "GTABase (B1G TA1GER)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-508"
+ },
+ "evento-ev-509": {
+  "arquivo": "evento-ev-509.webp",
+  "slug": "evento-ev-509",
+  "site": "GTABase (MY_ M0l_)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-509"
+ },
+ "evento-ev-510": {
+  "arquivo": "evento-ev-510.webp",
+  "slug": "evento-ev-510",
+  "site": "GTABase (enyi0)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-510"
+ },
+ "evento-ev-511": {
+  "arquivo": "evento-ev-511.webp",
+  "slug": "evento-ev-511",
+  "site": "GTABase (Omar Arzoun)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-511"
+ },
+ "evento-ev-512": {
+  "arquivo": "evento-ev-512.webp",
+  "slug": "evento-ev-512",
+  "site": "GTABase (thewingfan)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-512"
+ },
+ "evento-ev-513": {
+  "arquivo": "evento-ev-513.webp",
+  "slug": "evento-ev-513",
+  "site": "GTABase (Lukáš Lamas525 Badalík)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-513"
+ },
+ "evento-ev-515": {
+  "arquivo": "evento-ev-515.webp",
+  "slug": "evento-ev-515",
+  "site": "GTABase (golden69.)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-515"
+ },
+ "evento-ev-516": {
+  "arquivo": "evento-ev-516.webp",
+  "slug": "evento-ev-516",
+  "site": "GTABase (Cooper Withy)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-516"
+ },
+ "evento-ev-519": {
+  "arquivo": "evento-ev-519.webp",
+  "slug": "evento-ev-519",
+  "site": "GTABase (silentkun)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-519"
+ },
+ "evento-ev-520": {
+  "arquivo": "evento-ev-520.webp",
+  "slug": "evento-ev-520",
+  "site": "GTABase (PROGAMER-070)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-520"
+ },
+ "evento-ev-522": {
+  "arquivo": "evento-ev-522.webp",
+  "slug": "evento-ev-522",
+  "site": "GTABase (Kirybasa)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-522"
+ },
+ "evento-ev-523": {
+  "arquivo": "evento-ev-523.webp",
+  "slug": "evento-ev-523",
+  "site": "GTABase (Aleksa)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-523"
+ },
+ "evento-ev-524": {
+  "arquivo": "evento-ev-524.webp",
+  "slug": "evento-ev-524",
+  "site": "GTABase (nordseerocker)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-524"
+ },
+ "evento-ev-525": {
+  "arquivo": "evento-ev-525.webp",
+  "slug": "evento-ev-525",
+  "site": "GTABase (Nikeless)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-525"
+ },
+ "evento-ev-526": {
+  "arquivo": "evento-ev-526.webp",
+  "slug": "evento-ev-526",
+  "site": "GTABase (Isabella Hornback)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-526"
+ },
+ "evento-ev-527": {
+  "arquivo": "evento-ev-527.webp",
+  "slug": "evento-ev-527",
+  "site": "GTABase (Geancarlo Maydana)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-527"
+ },
+ "evento-ev-528": {
+  "arquivo": "evento-ev-528.webp",
+  "slug": "evento-ev-528",
+  "site": "GTABase (TSP)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-528"
+ },
+ "evento-ev-529": {
+  "arquivo": "evento-ev-529.webp",
+  "slug": "evento-ev-529",
+  "site": "GTABase (Kirybasa)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-529"
+ },
+ "evento-ev-530": {
+  "arquivo": "evento-ev-530.webp",
+  "slug": "evento-ev-530",
+  "site": "GTABase (Trischa)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-530"
+ },
+ "evento-ev-531": {
+  "arquivo": "evento-ev-531.webp",
+  "slug": "evento-ev-531",
+  "site": "GTABase (Dxddxerr)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-531"
+ },
+ "evento-ev-532": {
+  "arquivo": "evento-ev-532.webp",
+  "slug": "evento-ev-532",
+  "site": "GTABase (Jota Um)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-532"
+ },
+ "evento-ev-533": {
+  "arquivo": "evento-ev-533.webp",
+  "slug": "evento-ev-533",
+  "site": "GTABase (thewingfan)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-533"
+ },
+ "evento-ev-534": {
+  "arquivo": "evento-ev-534.webp",
+  "slug": "evento-ev-534",
+  "site": "GTABase (Miles prower)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-534"
+ },
+ "evento-ev-537": {
+  "arquivo": "evento-ev-537.webp",
+  "slug": "evento-ev-537",
+  "site": "GTABase (Baby Troll)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-537"
+ },
+ "evento-ev-540": {
+  "arquivo": "evento-ev-540.webp",
+  "slug": "evento-ev-540",
+  "site": "GTABase (Sharaf Tahiri)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-540"
+ },
+ "evento-ev-541": {
+  "arquivo": "evento-ev-541.webp",
+  "slug": "evento-ev-541",
+  "site": "GTABase (Tona)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-541"
+ },
+ "evento-ev-542": {
+  "arquivo": "evento-ev-542.webp",
+  "slug": "evento-ev-542",
+  "site": "GTABase (Mimile)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-542"
+ },
+ "evento-ev-543": {
+  "arquivo": "evento-ev-543.webp",
+  "slug": "evento-ev-543",
+  "site": "GTABase (acc Belo)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-543"
+ },
+ "evento-ev-544": {
+  "arquivo": "evento-ev-544.webp",
+  "slug": "evento-ev-544",
+  "site": "GTABase (Pedro Cardozo)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-544"
+ },
+ "evento-ev-545": {
+  "arquivo": "evento-ev-545.webp",
+  "slug": "evento-ev-545",
+  "site": "GTABase (Chris)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-545"
+ },
+ "evento-ev-546": {
+  "arquivo": "evento-ev-546.webp",
+  "slug": "evento-ev-546",
+  "site": "GTABase (Hashka)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-546"
+ },
+ "evento-ev-547": {
+  "arquivo": "evento-ev-547.webp",
+  "slug": "evento-ev-547",
+  "site": "GTABase (Mer)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-547"
+ },
+ "evento-ev-548": {
+  "arquivo": "evento-ev-548.webp",
+  "slug": "evento-ev-548",
+  "site": "GTABase (Tobias)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-548"
+ },
+ "evento-ev-549": {
+  "arquivo": "evento-ev-549.webp",
+  "slug": "evento-ev-549",
+  "site": "GTABase (alexis bourgues)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-549"
+ },
+ "evento-ev-551": {
+  "arquivo": "evento-ev-551.webp",
+  "slug": "evento-ev-551",
+  "site": "GTABase (o)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-551"
+ },
+ "evento-ev-552": {
+  "arquivo": "evento-ev-552.webp",
+  "slug": "evento-ev-552",
+  "site": "GTABase (Danielle Tucker)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-552"
+ },
+ "evento-ev-553": {
+  "arquivo": "evento-ev-553.webp",
+  "slug": "evento-ev-553",
+  "site": "GTABase (Alex Etherington)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-553"
+ },
+ "evento-ev-556": {
+  "arquivo": "evento-ev-556.webp",
+  "slug": "evento-ev-556",
+  "site": "GTABase (Emma Dale)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-556"
+ },
+ "evento-ev-557": {
+  "arquivo": "evento-ev-557.webp",
+  "slug": "evento-ev-557",
+  "site": "GTABase (B1G TA1GER)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-557"
+ },
+ "evento-ev-558": {
+  "arquivo": "evento-ev-558.webp",
+  "slug": "evento-ev-558",
+  "site": "GTABase (Ynaa Rosa)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-558"
+ },
+ "evento-ev-560": {
+  "arquivo": "evento-ev-560.webp",
+  "slug": "evento-ev-560",
+  "site": "GTABase (drich615)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-560"
+ },
+ "evento-ev-561": {
+  "arquivo": "evento-ev-561.webp",
+  "slug": "evento-ev-561",
+  "site": "GTABase (JB431)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-561"
+ },
+ "evento-ev-562": {
+  "arquivo": "evento-ev-562.webp",
+  "slug": "evento-ev-562",
+  "site": "GTABase (Heather Allsop)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-562"
+ },
+ "evento-ev-563": {
+  "arquivo": "evento-ev-563.webp",
+  "slug": "evento-ev-563",
+  "site": "GTABase (Nobody Cares)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-563"
+ },
+ "evento-ev-564": {
+  "arquivo": "evento-ev-564.webp",
+  "slug": "evento-ev-564",
+  "site": "GTABase (Sharaf Tahiri)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-564"
+ },
+ "evento-ev-566": {
+  "arquivo": "evento-ev-566.webp",
+  "slug": "evento-ev-566",
+  "site": "GTABase (Wietse)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-566"
+ },
+ "evento-ev-567": {
+  "arquivo": "evento-ev-567.webp",
+  "slug": "evento-ev-567",
+  "site": "GTABase (PROGAMER-070)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-567"
+ },
+ "evento-ev-568": {
+  "arquivo": "evento-ev-568.webp",
+  "slug": "evento-ev-568",
+  "site": "GTABase (HomieVercetti)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-568"
+ },
+ "evento-ev-569": {
+  "arquivo": "evento-ev-569.webp",
+  "slug": "evento-ev-569",
+  "site": "GTABase (JWolf)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-569"
+ },
+ "evento-ev-570": {
+  "arquivo": "evento-ev-570.webp",
+  "slug": "evento-ev-570",
+  "site": "GTABase (CHEN for GAMING)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-570"
+ },
+ "evento-ev-572": {
+  "arquivo": "evento-ev-572.webp",
+  "slug": "evento-ev-572",
+  "site": "GTABase (Tony Montana)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-572"
+ },
+ "evento-ev-573": {
+  "arquivo": "evento-ev-573.webp",
+  "slug": "evento-ev-573",
+  "site": "GTABase (Mrbearjwd.ttk)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-573"
+ },
+ "evento-ev-574": {
+  "arquivo": "evento-ev-574.webp",
+  "slug": "evento-ev-574",
+  "site": "GTABase (PROGAMER-070)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-574"
+ },
+ "evento-ev-575": {
+  "arquivo": "evento-ev-575.webp",
+  "slug": "evento-ev-575",
+  "site": "GTABase (Kirybasa)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-575"
+ },
+ "evento-ev-576": {
+  "arquivo": "evento-ev-576.webp",
+  "slug": "evento-ev-576",
+  "site": "GTABase (PROGAMER-070)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-576"
+ },
+ "evento-ev-577": {
+  "arquivo": "evento-ev-577.webp",
+  "slug": "evento-ev-577",
+  "site": "GTABase (Chris)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-577"
+ },
+ "evento-ev-578": {
+  "arquivo": "evento-ev-578.webp",
+  "slug": "evento-ev-578",
+  "site": "GTABase (PROGAMER-070)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-578"
+ },
+ "evento-ev-579": {
+  "arquivo": "evento-ev-579.webp",
+  "slug": "evento-ev-579",
+  "site": "GTABase (mrtin4o)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-579"
+ },
+ "evento-ev-581": {
+  "arquivo": "evento-ev-581.webp",
+  "slug": "evento-ev-581",
+  "site": "GTABase (Richard Bostock)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-581"
+ },
+ "evento-ev-582": {
+  "arquivo": "evento-ev-582.webp",
+  "slug": "evento-ev-582",
+  "site": "GTABase (alexis bourgues)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-582"
+ },
+ "evento-ev-583": {
+  "arquivo": "evento-ev-583.webp",
+  "slug": "evento-ev-583",
+  "site": "GTABase (PROGAMER-070)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-583"
+ },
+ "evento-ev-584": {
+  "arquivo": "evento-ev-584.webp",
+  "slug": "evento-ev-584",
+  "site": "GTABase (bulletgirl18)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-584"
+ },
+ "evento-ev-585": {
+  "arquivo": "evento-ev-585.webp",
+  "slug": "evento-ev-585",
+  "site": "GTABase (.butterball)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-585"
+ },
+ "evento-ev-586": {
+  "arquivo": "evento-ev-586.webp",
+  "slug": "evento-ev-586",
+  "site": "GTABase (chris corriveau)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-586"
+ },
+ "evento-ev-587": {
+  "arquivo": "evento-ev-587.webp",
+  "slug": "evento-ev-587",
+  "site": "GTABase (Dcon)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-587"
+ },
+ "evento-ev-590": {
+  "arquivo": "evento-ev-590.webp",
+  "slug": "evento-ev-590",
+  "site": "GTABase (HomieVercetti)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-590"
+ },
+ "evento-ev-591": {
+  "arquivo": "evento-ev-591.webp",
+  "slug": "evento-ev-591",
+  "site": "GTABase (Kirybasa)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-591"
+ },
+ "evento-ev-592": {
+  "arquivo": "evento-ev-592.webp",
+  "slug": "evento-ev-592",
+  "site": "GTABase (Luka)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-592"
+ },
+ "evento-ev-593": {
+  "arquivo": "evento-ev-593.webp",
+  "slug": "evento-ev-593",
+  "site": "GTABase (Mer)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-593"
+ },
+ "evento-ev-594": {
+  "arquivo": "evento-ev-594.webp",
+  "slug": "evento-ev-594",
+  "site": "GTABase (chris corriveau)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-594"
+ },
+ "evento-ev-595": {
+  "arquivo": "evento-ev-595.webp",
+  "slug": "evento-ev-595",
+  "site": "GTABase (Joris N)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-595"
+ },
+ "evento-ev-596": {
+  "arquivo": "evento-ev-596.webp",
+  "slug": "evento-ev-596",
+  "site": "GTABase (Krishna Chandar P S)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-596"
+ },
+ "evento-ev-597": {
+  "arquivo": "evento-ev-597.webp",
+  "slug": "evento-ev-597",
+  "site": "GTABase (thewelshsailor)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-597"
+ },
+ "evento-ev-598": {
+  "arquivo": "evento-ev-598.webp",
+  "slug": "evento-ev-598",
+  "site": "GTABase (fabia_valandrer)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-598"
+ },
+ "evento-ev-601": {
+  "arquivo": "evento-ev-601.webp",
+  "slug": "evento-ev-601",
+  "site": "GTABase (doctordaf)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-601"
+ },
+ "evento-ev-602": {
+  "arquivo": "evento-ev-602.webp",
+  "slug": "evento-ev-602",
+  "site": "GTABase (Vivian)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-602"
+ },
+ "evento-ev-605": {
+  "arquivo": "evento-ev-605.webp",
+  "slug": "evento-ev-605",
+  "site": "GTABase (DoDdanny2)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-605"
+ },
+ "evento-ev-607": {
+  "arquivo": "evento-ev-607.webp",
+  "slug": "evento-ev-607",
+  "site": "GTABase (THE PETAE)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-607"
+ },
+ "evento-ev-608": {
+  "arquivo": "evento-ev-608.webp",
+  "slug": "evento-ev-608",
+  "site": "GTABase (Gaby Gallegos)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-608"
+ },
+ "evento-ev-609": {
+  "arquivo": "evento-ev-609.webp",
+  "slug": "evento-ev-609",
+  "site": "GTABase (Sam)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-609"
+ },
+ "evento-ev-610": {
+  "arquivo": "evento-ev-610.webp",
+  "slug": "evento-ev-610",
+  "site": "GTABase (golden69.)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-610"
+ },
+ "evento-ev-613": {
+  "arquivo": "evento-ev-613.webp",
+  "slug": "evento-ev-613",
+  "site": "GTABase (Francois)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-613"
+ },
+ "evento-ev-614": {
+  "arquivo": "evento-ev-614.webp",
+  "slug": "evento-ev-614",
+  "site": "GTABase (Francois)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-614"
+ },
+ "evento-ev-615": {
+  "arquivo": "evento-ev-615.webp",
+  "slug": "evento-ev-615",
+  "site": "GTABase (Мистер)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-615"
+ },
+ "evento-ev-616": {
+  "arquivo": "evento-ev-616.webp",
+  "slug": "evento-ev-616",
+  "site": "GTABase (HyKing)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-616"
+ },
+ "evento-ev-618": {
+  "arquivo": "evento-ev-618.webp",
+  "slug": "evento-ev-618",
+  "site": "GTABase (HyKing)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-618"
+ },
+ "evento-ev-620": {
+  "arquivo": "evento-ev-620.webp",
+  "slug": "evento-ev-620",
+  "site": "GTABase (Frett)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-620"
+ },
+ "evento-ev-621": {
+  "arquivo": "evento-ev-621.webp",
+  "slug": "evento-ev-621",
+  "site": "GTABase (Cooper Withy)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-621"
+ },
+ "evento-ev-622": {
+  "arquivo": "evento-ev-622.webp",
+  "slug": "evento-ev-622",
+  "site": "GTABase (Baby Troll)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-622"
+ },
+ "evento-ev-624": {
+  "arquivo": "evento-ev-624.webp",
+  "slug": "evento-ev-624",
+  "site": "GTABase (Kirybasa)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-624"
+ },
+ "evento-ev-625": {
+  "arquivo": "evento-ev-625.webp",
+  "slug": "evento-ev-625",
+  "site": "GTABase (Pedro Cardozo)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-625"
+ },
+ "evento-ev-626": {
+  "arquivo": "evento-ev-626.webp",
+  "slug": "evento-ev-626",
+  "site": "GTABase (InCrt)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-626"
+ },
+ "evento-ev-627": {
+  "arquivo": "evento-ev-627.webp",
+  "slug": "evento-ev-627",
+  "site": "GTABase (Bomber XXX)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-627"
+ },
+ "evento-ev-628": {
+  "arquivo": "evento-ev-628.webp",
+  "slug": "evento-ev-628",
+  "site": "GTABase (Bomber XXX)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-628"
+ },
+ "evento-ev-630": {
+  "arquivo": "evento-ev-630.webp",
+  "slug": "evento-ev-630",
+  "site": "GTABase (Pedro Cardozo)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-630"
+ },
+ "evento-ev-631": {
+  "arquivo": "evento-ev-631.webp",
+  "slug": "evento-ev-631",
+  "site": "GTABase (Kirybasa)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-631"
+ },
+ "evento-ev-634": {
+  "arquivo": "evento-ev-634.webp",
+  "slug": "evento-ev-634",
+  "site": "GTABase (Mimile)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-634"
+ },
+ "evento-ev-635": {
+  "arquivo": "evento-ev-635.webp",
+  "slug": "evento-ev-635",
+  "site": "GTABase (Dcon)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-635"
+ },
+ "evento-ev-636": {
+  "arquivo": "evento-ev-636.webp",
+  "slug": "evento-ev-636",
+  "site": "GTABase (B1G TA1GER)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-636"
+ },
+ "evento-ev-637": {
+  "arquivo": "evento-ev-637.webp",
+  "slug": "evento-ev-637",
+  "site": "GTABase (Dcon)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-637"
+ },
+ "evento-ev-639": {
+  "arquivo": "evento-ev-639.webp",
+  "slug": "evento-ev-639",
+  "site": "GTABase (Giovanni Braga)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-639"
+ },
+ "evento-ev-641": {
+  "arquivo": "evento-ev-641.webp",
+  "slug": "evento-ev-641",
+  "site": "GTABase (Denis Protopopov)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-641"
+ },
+ "evento-ev-642": {
+  "arquivo": "evento-ev-642.webp",
+  "slug": "evento-ev-642",
+  "site": "GTABase (Giovanni Braga)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-642"
+ },
+ "evento-ev-643": {
+  "arquivo": "evento-ev-643.webp",
+  "slug": "evento-ev-643",
+  "site": "GTABase (SiniSTER)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-643"
+ },
+ "evento-ev-645": {
+  "arquivo": "evento-ev-645.webp",
+  "slug": "evento-ev-645",
+  "site": "GTABase (Paul Hernandez)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-645"
+ },
+ "evento-ev-646": {
+  "arquivo": "evento-ev-646.webp",
+  "slug": "evento-ev-646",
+  "site": "GTABase (Enzhel Demchynskyi)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-646"
+ },
+ "evento-ev-647": {
+  "arquivo": "evento-ev-647.webp",
+  "slug": "evento-ev-647",
+  "site": "GTABase (Harry Broadbelt)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-647"
+ },
+ "evento-ev-648": {
+  "arquivo": "evento-ev-648.webp",
+  "slug": "evento-ev-648",
+  "site": "GTABase (Diego 115)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-648"
+ },
+ "evento-ev-649": {
+  "arquivo": "evento-ev-649.webp",
+  "slug": "evento-ev-649",
+  "site": "GTABase (Amir)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-649"
+ },
+ "evento-ev-650": {
+  "arquivo": "evento-ev-650.webp",
+  "slug": "evento-ev-650",
+  "site": "GTABase (Mimile)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-650"
+ },
+ "evento-ev-651": {
+  "arquivo": "evento-ev-651.webp",
+  "slug": "evento-ev-651",
+  "site": "GTABase (Dcon)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-651"
+ },
+ "evento-ev-655": {
+  "arquivo": "evento-ev-655.webp",
+  "slug": "evento-ev-655",
+  "site": "GTABase (Jesse Gray)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-655"
+ },
+ "evento-ev-656": {
+  "arquivo": "evento-ev-656.webp",
+  "slug": "evento-ev-656",
+  "site": "GTABase (Mer)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-656"
+ },
+ "evento-ev-657": {
+  "arquivo": "evento-ev-657.webp",
+  "slug": "evento-ev-657",
+  "site": "GTABase (Fahdfaza)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-657"
+ },
+ "evento-ev-660": {
+  "arquivo": "evento-ev-660.webp",
+  "slug": "evento-ev-660",
+  "site": "GTABase (Jack)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-660"
+ },
+ "evento-ev-661": {
+  "arquivo": "evento-ev-661.webp",
+  "slug": "evento-ev-661",
+  "site": "GTABase (santino)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-661"
+ },
+ "evento-ev-662": {
+  "arquivo": "evento-ev-662.webp",
+  "slug": "evento-ev-662",
+  "site": "GTABase (vasp07)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-662"
+ },
+ "evento-ev-663": {
+  "arquivo": "evento-ev-663.webp",
+  "slug": "evento-ev-663",
+  "site": "GTABase (PROGAMER-070)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-663"
+ },
+ "evento-ev-665": {
+  "arquivo": "evento-ev-665.webp",
+  "slug": "evento-ev-665",
+  "site": "GTABase (Milo .B)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-665"
+ },
+ "evento-ev-666": {
+  "arquivo": "evento-ev-666.webp",
+  "slug": "evento-ev-666",
+  "site": "GTABase (AllBeef16)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-666"
+ },
+ "evento-ev-668": {
+  "arquivo": "evento-ev-668.webp",
+  "slug": "evento-ev-668",
+  "site": "GTABase (Simone)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-668"
+ },
+ "evento-ev-672": {
+  "arquivo": "evento-ev-672.webp",
+  "slug": "evento-ev-672",
+  "site": "GTABase (B1G TA1GER)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-672"
+ },
+ "evento-ev-673": {
+  "arquivo": "evento-ev-673.webp",
+  "slug": "evento-ev-673",
+  "site": "GTABase (B1G TA1GER)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-673"
+ },
+ "evento-ev-674": {
+  "arquivo": "evento-ev-674.webp",
+  "slug": "evento-ev-674",
+  "site": "GTABase (Julian Ruiz)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-674"
+ },
+ "evento-ev-678": {
+  "arquivo": "evento-ev-678.webp",
+  "slug": "evento-ev-678",
+  "site": "GTABase (Pedro Cardozo)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-678"
+ },
+ "evento-ev-679": {
+  "arquivo": "evento-ev-679.webp",
+  "slug": "evento-ev-679",
+  "site": "GTABase (SevenC)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-679"
+ },
+ "evento-ev-680": {
+  "arquivo": "evento-ev-680.webp",
+  "slug": "evento-ev-680",
+  "site": "GTABase (santino)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-680"
+ },
+ "evento-ev-681": {
+  "arquivo": "evento-ev-681.webp",
+  "slug": "evento-ev-681",
+  "site": "GTABase (Verdure)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-681"
+ },
+ "evento-ev-682": {
+  "arquivo": "evento-ev-682.webp",
+  "slug": "evento-ev-682",
+  "site": "GTABase (Aaron Kempe)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-682"
+ },
+ "evento-ev-685": {
+  "arquivo": "evento-ev-685.webp",
+  "slug": "evento-ev-685",
+  "site": "GTABase (thewingfan)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-685"
+ },
+ "evento-ev-686": {
+  "arquivo": "evento-ev-686.webp",
+  "slug": "evento-ev-686",
+  "site": "GTABase (Ivancitos)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-686"
+ },
+ "evento-ev-688": {
+  "arquivo": "evento-ev-688.webp",
+  "slug": "evento-ev-688",
+  "site": "GTABase (thewingfan)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-688"
+ },
+ "evento-ev-689": {
+  "arquivo": "evento-ev-689.webp",
+  "slug": "evento-ev-689",
+  "site": "GTABase (Brett)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-689"
+ },
+ "evento-ev-693": {
+  "arquivo": "evento-ev-693.webp",
+  "slug": "evento-ev-693",
+  "site": "GTABase (Miguel)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-693"
+ },
+ "evento-ev-695": {
+  "arquivo": "evento-ev-695.webp",
+  "slug": "evento-ev-695",
+  "site": "GTABase (Aimeric Rambour)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-695"
+ },
+ "evento-ev-697": {
+  "arquivo": "evento-ev-697.webp",
+  "slug": "evento-ev-697",
+  "site": "GTABase (Maeryck Pietruszka)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-697"
+ },
+ "evento-ev-698": {
+  "arquivo": "evento-ev-698.webp",
+  "slug": "evento-ev-698",
+  "site": "GTABase (Brett)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-698"
+ },
+ "evento-ev-699": {
+  "arquivo": "evento-ev-699.webp",
+  "slug": "evento-ev-699",
+  "site": "GTABase (Ryan Holladay)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-699"
+ },
+ "evento-ev-700": {
+  "arquivo": "evento-ev-700.webp",
+  "slug": "evento-ev-700",
+  "site": "GTABase (thewingfan)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-700"
+ },
+ "evento-ev-701": {
+  "arquivo": "evento-ev-701.webp",
+  "slug": "evento-ev-701",
+  "site": "GTABase (thewingfan)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-701"
+ },
+ "evento-ev-702": {
+  "arquivo": "evento-ev-702.webp",
+  "slug": "evento-ev-702",
+  "site": "GTABase (Nechest _)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-702"
+ },
+ "evento-ev-703": {
+  "arquivo": "evento-ev-703.webp",
+  "slug": "evento-ev-703",
+  "site": "GTABase (Kunikuru)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-703"
+ },
+ "evento-ev-705": {
+  "arquivo": "evento-ev-705.webp",
+  "slug": "evento-ev-705",
+  "site": "GTABase (thewingfan)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-705"
+ },
+ "evento-ev-706": {
+  "arquivo": "evento-ev-706.webp",
+  "slug": "evento-ev-706",
+  "site": "GTABase (Pedro Cardozo)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-706"
+ },
+ "evento-ev-707": {
+  "arquivo": "evento-ev-707.webp",
+  "slug": "evento-ev-707",
+  "site": "GTABase (Pedro Cardozo)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-707"
+ },
+ "evento-ev-709": {
+  "arquivo": "evento-ev-709.webp",
+  "slug": "evento-ev-709",
+  "site": "GTABase (dusty558hotmail.com)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-709"
+ },
+ "evento-ev-710": {
+  "arquivo": "evento-ev-710.webp",
+  "slug": "evento-ev-710",
+  "site": "GTABase (NeffOG)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-710"
+ },
+ "evento-ev-711": {
+  "arquivo": "evento-ev-711.webp",
+  "slug": "evento-ev-711",
+  "site": "GTABase (Brett)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-711"
+ },
+ "evento-ev-713": {
+  "arquivo": "evento-ev-713.webp",
+  "slug": "evento-ev-713",
+  "site": "GTABase (Nechest _)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-713"
+ },
+ "evento-ev-714": {
+  "arquivo": "evento-ev-714.webp",
+  "slug": "evento-ev-714",
+  "site": "GTABase (WBX)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-714"
+ },
+ "evento-ev-715": {
+  "arquivo": "evento-ev-715.webp",
+  "slug": "evento-ev-715",
+  "site": "GTABase (Joseph Schocker)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-715"
+ },
+ "evento-ev-717": {
+  "arquivo": "evento-ev-717.webp",
+  "slug": "evento-ev-717",
+  "site": "GTABase (Jacob)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-717"
+ },
+ "evento-ev-718": {
+  "arquivo": "evento-ev-718.webp",
+  "slug": "evento-ev-718",
+  "site": "GTABase (Nicjordy)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-718"
+ },
+ "evento-ev-719": {
+  "arquivo": "evento-ev-719.webp",
+  "slug": "evento-ev-719",
+  "site": "GTABase (tyler)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-719"
+ },
+ "evento-ev-720": {
+  "arquivo": "evento-ev-720.webp",
+  "slug": "evento-ev-720",
+  "site": "GTABase (Chris)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-720"
+ },
+ "evento-ev-721": {
+  "arquivo": "evento-ev-721.webp",
+  "slug": "evento-ev-721",
+  "site": "GTABase (Marcus Cicuto)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-721"
+ },
+ "evento-ev-722": {
+  "arquivo": "evento-ev-722.webp",
+  "slug": "evento-ev-722",
+  "site": "GTABase (André Emanoel)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-722"
+ },
+ "evento-ev-723": {
+  "arquivo": "evento-ev-723.webp",
+  "slug": "evento-ev-723",
+  "site": "GTABase (Yamakov1217)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-723"
+ },
+ "evento-ev-724": {
+  "arquivo": "evento-ev-724.webp",
+  "slug": "evento-ev-724",
+  "site": "GTABase (Gino)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-724"
+ },
+ "evento-ev-726": {
+  "arquivo": "evento-ev-726.webp",
+  "slug": "evento-ev-726",
+  "site": "GTABase (KamizZa)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-726"
+ },
+ "evento-ev-727": {
+  "arquivo": "evento-ev-727.webp",
+  "slug": "evento-ev-727",
+  "site": "GTABase (Brett)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-727"
+ },
+ "evento-ev-728": {
+  "arquivo": "evento-ev-728.webp",
+  "slug": "evento-ev-728",
+  "site": "GTABase (Sam)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-728"
+ },
+ "evento-ev-729": {
+  "arquivo": "evento-ev-729.webp",
+  "slug": "evento-ev-729",
+  "site": "GTABase (jaKKaj)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-729"
+ },
+ "evento-ev-730": {
+  "arquivo": "evento-ev-730.webp",
+  "slug": "evento-ev-730",
+  "site": "GTABase (HomieVercetti)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-730"
+ },
+ "evento-ev-731": {
+  "arquivo": "evento-ev-731.webp",
+  "slug": "evento-ev-731",
+  "site": "GTABase (HonningsvagenHD)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-731"
+ },
+ "evento-ev-732": {
+  "arquivo": "evento-ev-732.webp",
+  "slug": "evento-ev-732",
+  "site": "GTABase (Kevin)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-732"
+ },
+ "evento-ev-733": {
+  "arquivo": "evento-ev-733.webp",
+  "slug": "evento-ev-733",
+  "site": "GTABase (Jota Um)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-733"
+ },
+ "evento-ev-734": {
+  "arquivo": "evento-ev-734.webp",
+  "slug": "evento-ev-734",
+  "site": "GTABase (Romuald C.)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-734"
+ },
+ "evento-ev-736": {
+  "arquivo": "evento-ev-736.webp",
+  "slug": "evento-ev-736",
+  "site": "GTABase (Ben Gunning)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-736"
+ },
+ "evento-ev-741": {
+  "arquivo": "evento-ev-741.webp",
+  "slug": "evento-ev-741",
+  "site": "GTABase (tacticalbakn)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-741"
+ },
+ "evento-ev-742": {
+  "arquivo": "evento-ev-742.webp",
+  "slug": "evento-ev-742",
+  "site": "GTABase (golden69.)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-742"
+ },
+ "evento-ev-743": {
+  "arquivo": "evento-ev-743.webp",
+  "slug": "evento-ev-743",
+  "site": "GTABase (Lee)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-743"
+ },
+ "evento-ev-744": {
+  "arquivo": "evento-ev-744.webp",
+  "slug": "evento-ev-744",
+  "site": "GTABase (André Emanoel)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-744"
+ },
+ "evento-ev-745": {
+  "arquivo": "evento-ev-745.webp",
+  "slug": "evento-ev-745",
+  "site": "GTABase (Szymon Krzemiński)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-745"
+ },
+ "evento-ev-746": {
+  "arquivo": "evento-ev-746.webp",
+  "slug": "evento-ev-746",
+  "site": "GTABase (Messias Araújo)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-746"
+ },
+ "evento-ev-747": {
+  "arquivo": "evento-ev-747.webp",
+  "slug": "evento-ev-747",
+  "site": "GTABase (mrtin4o)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-747"
+ },
+ "evento-ev-748": {
+  "arquivo": "evento-ev-748.webp",
+  "slug": "evento-ev-748",
+  "site": "GTABase (mrtin4o)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-748"
+ },
+ "evento-ev-749": {
+  "arquivo": "evento-ev-749.webp",
+  "slug": "evento-ev-749",
+  "site": "GTABase (mrtin4o)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-749"
+ },
+ "evento-ev-750": {
+  "arquivo": "evento-ev-750.webp",
+  "slug": "evento-ev-750",
+  "site": "GTABase (Szymon Krzemiński)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-750"
+ },
+ "evento-ev-751": {
+  "arquivo": "evento-ev-751.webp",
+  "slug": "evento-ev-751",
+  "site": "GTABase (Romuald C.)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-751"
+ },
+ "evento-ev-752": {
+  "arquivo": "evento-ev-752.webp",
+  "slug": "evento-ev-752",
+  "site": "GTABase (Alex)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-752"
+ },
+ "evento-ev-754": {
+  "arquivo": "evento-ev-754.webp",
+  "slug": "evento-ev-754",
+  "site": "GTABase (Maurizio Marmi)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-754"
+ },
+ "evento-ev-755": {
+  "arquivo": "evento-ev-755.webp",
+  "slug": "evento-ev-755",
+  "site": "GTABase (Rompe)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-755"
+ },
+ "evento-ev-756": {
+  "arquivo": "evento-ev-756.webp",
+  "slug": "evento-ev-756",
+  "site": "GTABase (Ermal Musa)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-756"
+ },
+ "evento-ev-757": {
+  "arquivo": "evento-ev-757.webp",
+  "slug": "evento-ev-757",
+  "site": "GTABase (Zacery Harrington)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-757"
+ },
+ "evento-ev-758": {
+  "arquivo": "evento-ev-758.webp",
+  "slug": "evento-ev-758",
+  "site": "GTABase (gusteroth1030)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-758"
+ },
+ "evento-ev-759": {
+  "arquivo": "evento-ev-759.webp",
+  "slug": "evento-ev-759",
+  "site": "GTABase (gusteroth1030)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-759"
+ },
+ "evento-ev-761": {
+  "arquivo": "evento-ev-761.webp",
+  "slug": "evento-ev-761",
+  "site": "GTABase (gusteroth1030)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-761"
+ },
+ "evento-ev-762": {
+  "arquivo": "evento-ev-762.webp",
+  "slug": "evento-ev-762",
+  "site": "GTABase (obijuankenobi2140)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-762"
+ },
+ "evento-ev-763": {
+  "arquivo": "evento-ev-763.webp",
+  "slug": "evento-ev-763",
+  "site": "GTABase (gusteroth1030)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-763"
+ },
+ "evento-ev-764": {
+  "arquivo": "evento-ev-764.webp",
+  "slug": "evento-ev-764",
+  "site": "GTABase (gusteroth1030)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-764"
+ },
+ "evento-ev-765": {
+  "arquivo": "evento-ev-765.webp",
+  "slug": "evento-ev-765",
+  "site": "GTABase (castlenova.)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-765"
+ },
+ "evento-ev-766": {
+  "arquivo": "evento-ev-766.webp",
+  "slug": "evento-ev-766",
+  "site": "GTABase (B1G TA1GER)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-766"
+ },
+ "evento-ev-767": {
+  "arquivo": "evento-ev-767.webp",
+  "slug": "evento-ev-767",
+  "site": "GTABase (rayaaje)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-767"
+ },
+ "evento-ev-769": {
+  "arquivo": "evento-ev-769.webp",
+  "slug": "evento-ev-769",
+  "site": "GTABase (Nick Steier)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-769"
+ },
+ "evento-ev-770": {
+  "arquivo": "evento-ev-770.webp",
+  "slug": "evento-ev-770",
+  "site": "GTABase (Tage Tra)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-770"
+ },
+ "evento-ev-771": {
+  "arquivo": "evento-ev-771.webp",
+  "slug": "evento-ev-771",
+  "site": "GTABase (Vivian)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-771"
+ },
+ "evento-ev-772": {
+  "arquivo": "evento-ev-772.webp",
+  "slug": "evento-ev-772",
+  "site": "GTABase (Legs)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-772"
+ },
+ "evento-ev-773": {
+  "arquivo": "evento-ev-773.webp",
+  "slug": "evento-ev-773",
+  "site": "GTABase (chase Senclair)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-773"
+ },
+ "evento-ev-774": {
+  "arquivo": "evento-ev-774.webp",
+  "slug": "evento-ev-774",
+  "site": "GTABase (Tage Tra)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-774"
+ },
+ "evento-ev-775": {
+  "arquivo": "evento-ev-775.webp",
+  "slug": "evento-ev-775",
+  "site": "GTABase (Arthur Fleck)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-775"
+ },
+ "evento-ev-776": {
+  "arquivo": "evento-ev-776.webp",
+  "slug": "evento-ev-776",
+  "site": "GTABase (xNaßx)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-776"
+ },
+ "evento-ev-777": {
+  "arquivo": "evento-ev-777.webp",
+  "slug": "evento-ev-777",
+  "site": "GTABase (Marcel m)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-777"
+ },
+ "evento-ev-778": {
+  "arquivo": "evento-ev-778.webp",
+  "slug": "evento-ev-778",
+  "site": "GTABase (Liam Masson)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-778"
+ },
+ "evento-ev-779": {
+  "arquivo": "evento-ev-779.webp",
+  "slug": "evento-ev-779",
+  "site": "GTABase (Chris Anderson)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-779"
+ },
+ "evento-ev-780": {
+  "arquivo": "evento-ev-780.webp",
+  "slug": "evento-ev-780",
+  "site": "GTABase (Gustavo Sarturi)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-780"
+ },
+ "evento-ev-781": {
+  "arquivo": "evento-ev-781.webp",
+  "slug": "evento-ev-781",
+  "site": "GTABase (Jonatha Silva)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-781"
+ },
+ "evento-ev-782": {
+  "arquivo": "evento-ev-782.webp",
+  "slug": "evento-ev-782",
+  "site": "GTABase (Gabrielle Oliveira)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-782"
+ },
+ "evento-ev-785": {
+  "arquivo": "evento-ev-785.webp",
+  "slug": "evento-ev-785",
+  "site": "GTABase (OperatorY4S2)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-785"
+ },
+ "evento-ev-786": {
+  "arquivo": "evento-ev-786.webp",
+  "slug": "evento-ev-786",
+  "site": "GTABase (greedentstripes)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-786"
+ },
+ "evento-ev-788": {
+  "arquivo": "evento-ev-788.webp",
+  "slug": "evento-ev-788",
+  "site": "GTABase (WritingCello)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-788"
+ },
+ "evento-ev-790": {
+  "arquivo": "evento-ev-790.webp",
+  "slug": "evento-ev-790",
+  "site": "GTABase (Romuald C.)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-790"
+ },
+ "evento-ev-791": {
+  "arquivo": "evento-ev-791.webp",
+  "slug": "evento-ev-791",
+  "site": "GTABase (Martin Erni)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-791"
+ },
+ "evento-ev-792": {
+  "arquivo": "evento-ev-792.webp",
+  "slug": "evento-ev-792",
+  "site": "GTABase (Tage Tra)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-792"
+ },
+ "evento-ev-794": {
+  "arquivo": "evento-ev-794.webp",
+  "slug": "evento-ev-794",
+  "site": "GTABase (Harun Ateş)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-794"
+ },
+ "evento-ev-795": {
+  "arquivo": "evento-ev-795.webp",
+  "slug": "evento-ev-795",
+  "site": "GTABase (Francisco Javier)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-795"
+ },
+ "evento-ev-796": {
+  "arquivo": "evento-ev-796.webp",
+  "slug": "evento-ev-796",
+  "site": "GTABase (Francisco Javier)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-796"
+ },
+ "evento-ev-797": {
+  "arquivo": "evento-ev-797.webp",
+  "slug": "evento-ev-797",
+  "site": "GTABase (NinjaG0BLIN)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-797"
+ },
+ "evento-ev-799": {
+  "arquivo": "evento-ev-799.webp",
+  "slug": "evento-ev-799",
+  "site": "GTABase (Brett)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-799"
+ },
+ "evento-ev-800": {
+  "arquivo": "evento-ev-800.webp",
+  "slug": "evento-ev-800",
+  "site": "GTABase (Zethroin)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-800"
+ },
+ "evento-ev-801": {
+  "arquivo": "evento-ev-801.webp",
+  "slug": "evento-ev-801",
+  "site": "GTABase (Carsyn Stobart)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-801"
+ },
+ "evento-ev-802": {
+  "arquivo": "evento-ev-802.webp",
+  "slug": "evento-ev-802",
+  "site": "GTABase (Hasan Yavuz)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-802"
+ },
+ "evento-ev-803": {
+  "arquivo": "evento-ev-803.webp",
+  "slug": "evento-ev-803",
+  "site": "GTABase (David)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-803"
+ },
+ "evento-ev-804": {
+  "arquivo": "evento-ev-804.webp",
+  "slug": "evento-ev-804",
+  "site": "GTABase (Maya Rose)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-804"
+ },
+ "evento-ev-805": {
+  "arquivo": "evento-ev-805.webp",
+  "slug": "evento-ev-805",
+  "site": "GTABase (Maya Rose)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-805"
+ },
+ "evento-ev-806": {
+  "arquivo": "evento-ev-806.webp",
+  "slug": "evento-ev-806",
+  "site": "GTABase (HomieVercetti)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-806"
+ },
+ "evento-ev-807": {
+  "arquivo": "evento-ev-807.webp",
+  "slug": "evento-ev-807",
+  "site": "GTABase (bobfromminecraft)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-807"
+ },
+ "evento-ev-808": {
+  "arquivo": "evento-ev-808.webp",
+  "slug": "evento-ev-808",
+  "site": "GTABase (Rere)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-808"
+ },
+ "evento-ev-809": {
+  "arquivo": "evento-ev-809.webp",
+  "slug": "evento-ev-809",
+  "site": "GTABase (Stephen Taylor)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-809"
+ },
+ "evento-ev-810": {
+  "arquivo": "evento-ev-810.webp",
+  "slug": "evento-ev-810",
+  "site": "GTABase (Brent Richard Estrada)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-810"
+ },
+ "evento-ev-811": {
+  "arquivo": "evento-ev-811.webp",
+  "slug": "evento-ev-811",
+  "site": "GTABase (Chris Anderson)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-811"
+ },
+ "evento-ev-812": {
+  "arquivo": "evento-ev-812.webp",
+  "slug": "evento-ev-812",
+  "site": "GTABase (Paul Hernandez)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-812"
+ },
+ "evento-ev-813": {
+  "arquivo": "evento-ev-813.webp",
+  "slug": "evento-ev-813",
+  "site": "GTABase (Tage Tra)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-813"
+ },
+ "evento-ev-814": {
+  "arquivo": "evento-ev-814.webp",
+  "slug": "evento-ev-814",
+  "site": "GTABase (Jack Ernst)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-814"
+ },
+ "evento-ev-816": {
+  "arquivo": "evento-ev-816.webp",
+  "slug": "evento-ev-816",
+  "site": "GTABase (rayaanfuzailgmail.com)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-816"
+ },
+ "evento-ev-817": {
+  "arquivo": "evento-ev-817.webp",
+  "slug": "evento-ev-817",
+  "site": "GTABase (rayaanfuzailgmail.com)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-817"
+ },
+ "evento-ev-818": {
+  "arquivo": "evento-ev-818.webp",
+  "slug": "evento-ev-818",
+  "site": "GTABase (Zakaria Ahmad Zack Ahmad)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-818"
+ },
+ "evento-ev-820": {
+  "arquivo": "evento-ev-820.webp",
+  "slug": "evento-ev-820",
+  "site": "GTABase (mrtin4o)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-820"
+ },
+ "evento-ev-822": {
+  "arquivo": "evento-ev-822.webp",
+  "slug": "evento-ev-822",
+  "site": "GTABase (Mario)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-822"
+ },
+ "evento-ev-823": {
+  "arquivo": "evento-ev-823.webp",
+  "slug": "evento-ev-823",
+  "site": "GTABase (Brett)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-823"
+ },
+ "evento-ev-824": {
+  "arquivo": "evento-ev-824.webp",
+  "slug": "evento-ev-824",
+  "site": "GTABase (ErRomano_ 753)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-824"
+ },
+ "evento-ev-825": {
+  "arquivo": "evento-ev-825.webp",
+  "slug": "evento-ev-825",
+  "site": "GTABase (ErRomano_ 753)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-825"
+ },
+ "evento-ev-826": {
+  "arquivo": "evento-ev-826.webp",
+  "slug": "evento-ev-826",
+  "site": "GTABase (Amberlyn White)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-826"
+ },
+ "evento-ev-827": {
+  "arquivo": "evento-ev-827.webp",
+  "slug": "evento-ev-827",
+  "site": "GTABase (Ben - Hur Eccel)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-827"
+ },
+ "evento-ev-829": {
+  "arquivo": "evento-ev-829.webp",
+  "slug": "evento-ev-829",
+  "site": "GTABase (Pedro Cardozo)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-829"
+ },
+ "evento-ev-830": {
+  "arquivo": "evento-ev-830.webp",
+  "slug": "evento-ev-830",
+  "site": "GTABase (Tella)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-830"
+ },
+ "evento-ev-831": {
+  "arquivo": "evento-ev-831.webp",
+  "slug": "evento-ev-831",
+  "site": "GTABase (drich615)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-831"
+ },
+ "evento-ev-832": {
+  "arquivo": "evento-ev-832.webp",
+  "slug": "evento-ev-832",
+  "site": "GTABase (Francisco Javier)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-832"
+ },
+ "evento-ev-834": {
+  "arquivo": "evento-ev-834.webp",
+  "slug": "evento-ev-834",
+  "site": "GTABase (Romuald C.)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-834"
+ },
+ "evento-ev-835": {
+  "arquivo": "evento-ev-835.webp",
+  "slug": "evento-ev-835",
+  "site": "GTABase (Jaime)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-835"
+ },
+ "evento-ev-836": {
+  "arquivo": "evento-ev-836.webp",
+  "slug": "evento-ev-836",
+  "site": "GTABase (Burak)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-836"
+ },
+ "evento-ev-837": {
+  "arquivo": "evento-ev-837.webp",
+  "slug": "evento-ev-837",
+  "site": "GTABase (Brett)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-837"
+ },
+ "evento-ev-838": {
+  "arquivo": "evento-ev-838.webp",
+  "slug": "evento-ev-838",
+  "site": "GTABase (Fernando Tapadas)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-838"
+ },
+ "evento-ev-839": {
+  "arquivo": "evento-ev-839.webp",
+  "slug": "evento-ev-839",
+  "site": "GTABase (Mario)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-839"
+ },
+ "evento-ev-840": {
+  "arquivo": "evento-ev-840.webp",
+  "slug": "evento-ev-840",
+  "site": "GTABase (dailuv1357)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-840"
+ },
+ "evento-ev-842": {
+  "arquivo": "evento-ev-842.webp",
+  "slug": "evento-ev-842",
+  "site": "GTABase (Koal)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-842"
+ },
+ "evento-ev-843": {
+  "arquivo": "evento-ev-843.webp",
+  "slug": "evento-ev-843",
+  "site": "GTABase (TripalOCE)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-843"
+ },
+ "evento-ev-844": {
+  "arquivo": "evento-ev-844.webp",
+  "slug": "evento-ev-844",
+  "site": "GTABase (Paul Hernandez)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-844"
+ },
+ "evento-ev-845": {
+  "arquivo": "evento-ev-845.webp",
+  "slug": "evento-ev-845",
+  "site": "GTABase (Paul Hernandez)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-845"
+ },
+ "evento-ev-846": {
+  "arquivo": "evento-ev-846.webp",
+  "slug": "evento-ev-846",
+  "site": "GTABase (André Emanoel)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-846"
+ },
+ "evento-ev-847": {
+  "arquivo": "evento-ev-847.webp",
+  "slug": "evento-ev-847",
+  "site": "GTABase (Numb3r)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-847"
+ },
+ "evento-ev-850": {
+  "arquivo": "evento-ev-850.webp",
+  "slug": "evento-ev-850",
+  "site": "GTABase (Zakaria Ahmad Zack Ahmad)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-850"
+ },
+ "evento-ev-853": {
+  "arquivo": "evento-ev-853.webp",
+  "slug": "evento-ev-853",
+  "site": "GTABase (Amberlyn White)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-853"
+ },
+ "evento-ev-854": {
+  "arquivo": "evento-ev-854.webp",
+  "slug": "evento-ev-854",
+  "site": "GTABase (cee_carter)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-854"
+ },
+ "evento-ev-855": {
+  "arquivo": "evento-ev-855.webp",
+  "slug": "evento-ev-855",
+  "site": "GTABase (Ufuk Yildorom)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-855"
+ },
+ "evento-ev-856": {
+  "arquivo": "evento-ev-856.webp",
+  "slug": "evento-ev-856",
+  "site": "GTABase (Daniel Coral)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-856"
+ },
+ "evento-ev-857": {
+  "arquivo": "evento-ev-857.webp",
+  "slug": "evento-ev-857",
+  "site": "GTABase (triggapeng2720)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-857"
+ },
+ "evento-ev-858": {
+  "arquivo": "evento-ev-858.webp",
+  "slug": "evento-ev-858",
+  "site": "GTABase (thewingfan)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-858"
+ },
+ "evento-ev-859": {
+  "arquivo": "evento-ev-859.webp",
+  "slug": "evento-ev-859",
+  "site": "GTABase (chuzital)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-859"
+ },
+ "evento-ev-860": {
+  "arquivo": "evento-ev-860.webp",
+  "slug": "evento-ev-860",
+  "site": "GTABase (chuzital)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-860"
+ },
+ "evento-ev-861": {
+  "arquivo": "evento-ev-861.webp",
+  "slug": "evento-ev-861",
+  "site": "GTABase (navesly)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-861"
+ },
+ "evento-ev-863": {
+  "arquivo": "evento-ev-863.webp",
+  "slug": "evento-ev-863",
+  "site": "GTABase (Mimile)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-863"
+ },
+ "evento-ev-864": {
+  "arquivo": "evento-ev-864.webp",
+  "slug": "evento-ev-864",
+  "site": "GTABase (Omar Arzoun)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-864"
+ },
+ "evento-ev-865": {
+  "arquivo": "evento-ev-865.webp",
+  "slug": "evento-ev-865",
+  "site": "GTABase (suicidalbagel28)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-865"
+ },
+ "evento-ev-866": {
+  "arquivo": "evento-ev-866.webp",
+  "slug": "evento-ev-866",
+  "site": "GTABase (David Alberts)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-866"
+ },
+ "evento-ev-867": {
+  "arquivo": "evento-ev-867.webp",
+  "slug": "evento-ev-867",
+  "site": "GTABase (Gahzini)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-867"
+ },
+ "evento-ev-868": {
+  "arquivo": "evento-ev-868.webp",
+  "slug": "evento-ev-868",
+  "site": "GTABase (Dahgma)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-868"
+ },
+ "evento-ev-872": {
+  "arquivo": "evento-ev-872.webp",
+  "slug": "evento-ev-872",
+  "site": "GTABase (greedentstripes)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-872"
+ },
+ "evento-ev-873": {
+  "arquivo": "evento-ev-873.webp",
+  "slug": "evento-ev-873",
+  "site": "GTABase (Jesus)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-873"
+ },
+ "evento-ev-874": {
+  "arquivo": "evento-ev-874.webp",
+  "slug": "evento-ev-874",
+  "site": "GTABase (greedentstripes)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-874"
+ },
+ "evento-ev-875": {
+  "arquivo": "evento-ev-875.webp",
+  "slug": "evento-ev-875",
+  "site": "GTABase (Numb3r)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-875"
+ },
+ "evento-ev-876": {
+  "arquivo": "evento-ev-876.webp",
+  "slug": "evento-ev-876",
+  "site": "GTABase (Jake)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-876"
+ },
+ "evento-ev-877": {
+  "arquivo": "evento-ev-877.webp",
+  "slug": "evento-ev-877",
+  "site": "GTABase (Cole)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-877"
+ },
+ "evento-ev-878": {
+  "arquivo": "evento-ev-878.webp",
+  "slug": "evento-ev-878",
+  "site": "GTABase (Jacob Holly)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-878"
+ },
+ "evento-ev-879": {
+  "arquivo": "evento-ev-879.webp",
+  "slug": "evento-ev-879",
+  "site": "GTABase (Tage Tra)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-879"
+ },
+ "evento-ev-881": {
+  "arquivo": "evento-ev-881.webp",
+  "slug": "evento-ev-881",
+  "site": "GTABase (xbored_vld)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-881"
+ },
+ "evento-ev-882": {
+  "arquivo": "evento-ev-882.webp",
+  "slug": "evento-ev-882",
+  "site": "GTABase (OperatorY4S2)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-882"
+ },
+ "evento-ev-883": {
+  "arquivo": "evento-ev-883.webp",
+  "slug": "evento-ev-883",
+  "site": "GTABase (HQv2)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-883"
+ },
+ "evento-ev-885": {
+  "arquivo": "evento-ev-885.webp",
+  "slug": "evento-ev-885",
+  "site": "GTABase (Diego GC)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-885"
+ },
+ "evento-ev-886": {
+  "arquivo": "evento-ev-886.webp",
+  "slug": "evento-ev-886",
+  "site": "GTABase (B1G TA1GER)",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-886"
  },
  "passo-p37-bunker-presidencial-de-sharktooth-island-russo-s-2": {
   "arquivo": "passo-p37-bunker-presidencial-de-sharktooth-island-russo-s-2.webp",

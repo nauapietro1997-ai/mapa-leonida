@@ -51,6 +51,8 @@
   let api = null;
   let pontos = [],
     conjuntos = {},
+    conjBase = {}, // slug -> ferro-velho do Wyman (pino à parte)
+    conjAviso = {}, // slug -> texto "como funciona" do conjunto (Wyman)
     fotosGuia = {},
     prints = {};
   const porChave = new Map(); // slug (ou id) e id -> ponto
@@ -429,6 +431,20 @@
       agrupar: true,
       nota: "Veículos que se destacam no jogo. Pino com “?” = posição de uma fonte só: confere no jogo.",
     },
+    carcaca: {
+      sing: "carcaça",
+      plu: "carcaças",
+      de: "Carcaça · ",
+      agrupar: true, // 1 grupo por carro (1 a 4)
+      nota: "Escaneie cada carcaça com o WAiNK. Com todas de um carro, o Wyman monta e o carro fica seu. Pino com “?” = posição de uma fonte só: confere no jogo.",
+    },
+    evento: {
+      sing: "evento",
+      plu: "eventos",
+      de: "Evento · ",
+      agrupar: true,
+      nota: "O mesmo evento aparece em vários lugares e depende de horário e capítulo. Pino com “?” = posição de uma fonte só: confere no jogo.",
+    },
   };
   const tipoConj = (p) => (p && conjTipo[p.slug]) || "carta";
   const cfgConj = (p) => TIPOS_CONJ[tipoConj(p)] || TIPOS_CONJ.carta;
@@ -487,11 +503,22 @@
             x: tem ? x.x : null,
             y: tem ? x.y : null,
             conferir: tem && x.conferir === true,
+            carro: Number.isFinite(x.carro) ? x.carro : null,
             fontes: Array.isArray(x.fontes) ? x.fontes : [],
             foto: slugOk(x.foto) ? x.foto : null,
           };
         });
       conjTipo[slug] = v.tipo;
+      if (txt(v.aviso)) conjAviso[slug] = txt(v.aviso);
+      const b = v.base;
+      if (b && Number.isFinite(b.x) && Number.isFinite(b.y))
+        conjBase[slug] = {
+          nome: txt(b.nome),
+          local: txt(b.local),
+          texto: txt(b.texto),
+          x: b.x,
+          y: b.y,
+        };
     }
   });
   // 29/11/2026: acampamentos (dados/acampamentos.json, gerado por ferramentas/exportar-acampamentos.js):
@@ -1929,6 +1956,22 @@
         ),
       ),
     );
+    const base = conjBase[p.slug];
+    if (conjAviso[p.slug])
+      sec.append(
+        el("p", { class: "cartas-nota cartas-aviso", text: conjAviso[p.slug] }),
+      );
+    if (base)
+      sec.append(
+        el("p", {
+          class: "cartas-nota cartas-base",
+          text:
+            base.nome +
+            " (pino “FV” no mapa): " +
+            base.local +
+            (base.texto ? " " + base.texto : ""),
+        }),
+      );
     const porArea = new Map();
     for (const c of lista) {
       // dobrões: lista corrida (cada grupo já é uma área)
@@ -2088,8 +2131,13 @@
             "pino pino-carta pino-conj-" +
             tipoConj(p) +
             (c.conferir ? " conferir" : "") +
-            (qtdItem(c) > 1 ? " com-qtd" : ""),
-          "data-qtd": qtdItem(c) > 1 ? "x" + qtdItem(c) : null,
+            (c.carro ? " com-qtd com-carro carro-" + c.carro : "") +
+            (!c.carro && qtdItem(c) > 1 ? " com-qtd" : ""),
+          "data-qtd": c.carro
+            ? String(c.carro)
+            : qtdItem(c) > 1
+              ? "x" + qtdItem(c)
+              : null,
         },
         el("img", {
           src: iconeItemConj(p),
@@ -2136,7 +2184,24 @@
       marcadores.set(c.chave, { m, pino, c, pos });
       ll.push(pos);
     }
-    cartasNaTela = { p, marcadores };
+    const bs = conjBase[p.slug];
+    let baseM = null;
+    if (bs) {
+      const pos = L.latLng(paraLatLng(bs.x, bs.y));
+      baseM = L.marker(pos, {
+        pane: "cartas",
+        icon: L.divIcon({
+          className: "pino-wrap",
+          html: el("span", { class: "pino pino-base" }, "FV"),
+          iconSize: [36, 36],
+          iconAnchor: [18, 18],
+        }),
+        title: bs.nome + ": onde você entrega as carcaças",
+        keyboard: false,
+      }).addTo(mapa);
+      ll.push(pos);
+    }
+    cartasNaTela = { p, marcadores, baseM };
     mapa.getContainer().classList.add("com-cartas");
     if (chaveInicial && marcadores.has(chaveInicial)) {
       selecionarCarta(chaveInicial, { daLista: true });
@@ -2156,6 +2221,7 @@
   function esconderCartas() {
     if (!cartasNaTela) return;
     cartasNaTela.marcadores.forEach(({ m }) => m.remove());
+    if (cartasNaTela.baseM) cartasNaTela.baseM.remove();
     cartasNaTela = null;
     mapa.getContainer().classList.remove("com-cartas");
   }

@@ -146,14 +146,46 @@
       ["tatuagem", "Estúdio de tatuagem"],
       ["hospital", "Hospital"],
       ["delegacia", "Delegacia"],
-      ["bombeiros", "Bombeiros"],
+      ["bombeiros", "Corpo de Bombeiros"],
       ["concessionaria", "Concessionária"],
       ["banco", "Banco"],
       ["penhor", "Casa de penhores"],
+      ["restaurante", "Restaurante / fast-food"],
+      ["cafe-lanche", "Café / lanche para viagem"],
+      ["comida-de-rua", "Comida de rua"],
+      ["bar", "Bar"],
+      ["balada", "Balada / boate"],
+      ["roupa-casual", "Roupas casuais e streetwear"],
+      ["roupa-esporte", "Roupas esportivas"],
+      ["roupa-social", "Roupas sociais"],
+      ["brecho", "Brechó"],
+      ["souvenir-praia", "Souvenirs e moda praia"],
+      ["calcado", "Calçados"],
+      ["eletronicos", "Loja de eletrônicos"],
+      ["caixa-eletronico", "Caixa eletrônico (fixo)"],
+      ["onibus", "Ponto de ônibus"],
+      ["estacao", "Estação de trem / metrô"],
+      ["balsa", "Terminal de balsa"],
+      ["cesta-basquete", "Cesta de basquete"],
+      ["lava-rapido", "Lava-rápido"],
+      ["carregador-eletrico", "Carregador de carro elétrico"],
+      ["locadora", "Locadora de veículos"],
+      ["marina", "Marina"],
+      ["estacionamento", "Estacionamento / garagem"],
+      ["heliponto", "Heliponto"],
+      ["aeroporto", "Aeroporto / aeródromo"],
     ],
   };
   // tipos desligados na 1ª visita (depois vale o que o visitante escolher, guardado no navegador)
-  const SUBTIPOS_ESCONDIDOS_PADRAO = ["assaltos:atm-rebocavel"];
+  const SUBTIPOS_ESCONDIDOS_PADRAO = [
+    "assaltos:atm-rebocavel",
+    "servicos:caixa-eletronico",
+    "servicos:onibus",
+    "servicos:cesta-basquete",
+    "servicos:carregador-eletrico",
+    "servicos:comida-de-rua",
+    "servicos:heliponto",
+  ];
   // PNG por tipo (assets/icones/<categoria>-<subtipo>.png, arte do Flow de 30/11/2026); "info" não tem
   const ICONES_SUBTIPO = new Set([
     "assaltos-banco",
@@ -178,6 +210,27 @@
     "servicos-delegacia",
     "servicos-banco",
     "servicos-penhor",
+    "servicos-restaurante",
+    "servicos-cafe-lanche",
+    "servicos-comida-de-rua",
+    "servicos-bar",
+    "servicos-balada",
+    "servicos-roupa-casual",
+    "servicos-roupa-esporte",
+    "servicos-roupa-social",
+    "servicos-brecho",
+    "servicos-souvenir-praia",
+    "servicos-calcado",
+    "servicos-eletronicos",
+    "servicos-caixa-eletronico",
+    "servicos-onibus",
+    "servicos-estacao",
+    "servicos-balsa",
+    "servicos-cesta-basquete",
+    "servicos-lava-rapido",
+    "servicos-carregador-eletrico",
+    "servicos-locadora",
+    "servicos-estacionamento",
   ]);
   const temTipos = (cat) => !!SUBTIPOS_CAT[cat];
   function nomeSubtipo(cat, sub) {
@@ -196,12 +249,12 @@
   // conj = tipo do conjunto (ícone do jogo, assets/icones/conj-<tipo>.png, 10/12/2026)
   const ICONES_CONJ = new Set([
     "meditacao", "waink", "leitura", "mural", "playlist", "salto", "ponte", "faca",
-    "basejump", "corrida", "moses", "standout", "randy",
+    "basejump", "corrida", "moses", "standout", "randy", "carcaca",
   ]);
   function iconeSrc(categoria, ehConjunto, subtipo, conj) {
     if (conj && ICONES_CONJ.has(conj))
-      return "assets/icones/conj-" + conj + ".png?v=20261210";
-    if (ehConjunto) return "assets/icones/carta.png?v=20261210";
+      return "assets/icones/conj-" + conj + ".png?v=20261210d";
+    if (ehConjunto) return "assets/icones/carta.png?v=20261210d";
     if (categoria === "acampamentos")
       return (
         "assets/icones/" +
@@ -215,7 +268,7 @@
         (ICONES_SUBTIPO.has(categoria + "-" + subtipo)
           ? categoria + "-" + subtipo
           : categoria) +
-        ".png?v=20261210"
+        ".png?v=20261210d"
       );
     const nome =
       categoria === "veiculos" && SUBTIPOS[subtipo]
@@ -223,7 +276,7 @@
         : CATEGORIAS[categoria]
           ? categoria
           : "misterios";
-    return "assets/icones/" + nome + ".png?v=20261210";
+    return "assets/icones/" + nome + ".png?v=20261210d";
   }
 
   // Zoom que o Leaflet escolhe no fitBounds (padding 8, zoomSnap 0.25): a entrada termina

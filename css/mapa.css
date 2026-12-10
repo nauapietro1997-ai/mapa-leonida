@@ -2913,3 +2913,25 @@ html.emoldurado body {
 .passo-foto figcaption {
   margin-top: 4px;
 }
+
+/* Wyman (10/12/2026): número do carro no pino (1 a 4) e pino do ferro-velho */
+.pino-carta.com-carro::before {
+  transform: translate(11px, 10px);
+  color: #12072a;
+  font-weight: 900;
+}
+.pino-carta.carro-1::before { background: #ff9f43; }
+.pino-carta.carro-2::before { background: #4de3ff; }
+.pino-carta.carro-3::before { background: #b8ff5a; }
+.pino-carta.carro-4::before { background: #ff6bd5; }
+.pino.pino-base {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  background: var(--noite);
+  color: var(--tinta);
+  box-shadow: 0 0 0 2px var(--tinta);
+  font: 900 11px/1 var(--f-texto);
+  letter-spacing: 0.02em;
+}

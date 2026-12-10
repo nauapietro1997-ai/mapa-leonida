@@ -1971,5 +1971,77 @@
     "Lavagem/receptação: US$ 100 mil em joias",
     "Lavagem/receptação: US$ 250 mil em notas marcadas",
     "Lavagem/receptação: US$ 200 mil em veículos"
-  ]
+  ],
+  "mapa_destino_trofeu": {
+    "14": null,
+    "15": {
+      "slug": "i-sob-as-pontes",
+      "rotulo": "Ver as pontes no mapa"
+    },
+    "18": {
+      "slug": "i-corridas-e-drones"
+    },
+    "19": {
+      "slug": "i-corridas-e-drones"
+    },
+    "23": {
+      "slug": "p15-mergulhos-do-kenton-tesouros"
+    },
+    "26": {
+      "slug": "i-lista-do-randy-16-a-18-carros-de-luxo"
+    },
+    "27": {
+      "categoria": "assaltos",
+      "busca": "kitty litter"
+    },
+    "28": {
+      "slug": "i-pontos-de-meditacao-10-lugares-18-meditacoes"
+    },
+    "29": {
+      "slug": "i-bret-vogel-cacadas-estranhos-e-malucos"
+    },
+    "30": {
+      "categoria": "colecionaveis",
+      "busca": "carta"
+    },
+    "31": {
+      "slug": "i-escaneamentos-waink"
+    },
+    "34": {
+      "categoria": "assaltos",
+      "busca": "joalheria"
+    },
+    "35": null,
+    "38": {
+      "slug": "i-hauners-rhino-tanque"
+    },
+    "39": {
+      "categoria": "assaltos",
+      "busca": "joalheria"
+    },
+    "40": {
+      "categoria": "assaltos",
+      "busca": "banco"
+    },
+    "41": null,
+    "43": {
+      "categoria": "acampamentos"
+    },
+    "45": {
+      "slug": "i-bravado-banshee"
+    },
+    "46": {
+      "slug": "i-hit-kingpin-bowling-missao-opcional"
+    },
+    "49": {
+      "slug": "i-emprestimo-payday-loans-little-cuba-perto-de-lit"
+    },
+    "50": {
+      "slug": "p57-ovni-abducao"
+    },
+    "53": null,
+    "55": {
+      "slug": "p53-vender-carros-ao-moses"
+    }
+  }
 }

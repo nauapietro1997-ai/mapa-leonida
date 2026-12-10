@@ -50,7 +50,7 @@
   // Conjunto de cartas e pinos das cartas: a cartinha dourada (assets/icones/carta.png, 28/11/2026,
   // arte do Flow aprovada pelo dono). Use iconeCategoria("carta", null, classe) ou passe
   // ehConjunto = true para um ponto de conjunto. Os outros colecionáveis seguem com a estrela.
-  const ICONE_CARTA = { nome: "carta", emoji: "🃏", v: "20261210" };
+  const ICONE_CARTA = { nome: "carta", emoji: "🃏", v: "20261210d" };
   function iconeCategoria(categoria, subtipo, classe, ehConjunto) {
     const carta = categoria === "carta" || !!ehConjunto;
     const cat = CATEGORIAS[categoria] || CATEGORIAS.misterios;
