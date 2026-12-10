@@ -1731,26 +1731,6 @@
       );
     if (p.regiao)
       corpo.append(el("p", { class: "ponto-regiao", text: p.regiao }));
-    if (autor)
-      corpo.append(
-        el(
-          "p",
-          { class: "ponto-autor" },
-          "Marcado por ",
-          el("strong", { text: autor }),
-          p.descoberto_em ? ", " + data(p.descoberto_em) : "",
-        ),
-      );
-    if (p.o_que_tem)
-      corpo.append(el("p", { class: "ponto-recompensa", text: p.o_que_tem }));
-    if (p.valor)
-      corpo.append(
-        el("p", {
-          class: "ponto-recompensa ponto-valor",
-          text: dinheiro(p.valor),
-        }),
-      );
-
     const acoes = el("div", { class: "ponto-acoes" });
     const copiar = el("button", {
       type: "button",
@@ -1773,8 +1753,46 @@
     }
     corpo.append(acoes);
 
-    if (!p._ll && !p.ehConjunto) {
+    // 10/12/2026: ordem nova. Como fazer e Onde fica em destaque; o resto vai para "Mais detalhes".
+    if (p.como_pegar)
       corpo.append(
+        el(
+          "section",
+          { class: "ponto-secao ponto-comofazer" },
+          el("h3", { text: "Como fazer" }),
+          el("p", { text: p.como_pegar }),
+        ),
+      );
+    if (p.codigo)
+      corpo.append(
+        secao(
+          "Código",
+          el("ul", { class: "codigos" }, el("li", { text: p.codigo })),
+        ),
+      );
+    if (p.passos) corpo.append(montarPassos(p));
+    if (p.referencia)
+      corpo.append(secao("Onde fica", el("p", { text: p.referencia })));
+    if (p.ehConjunto) corpo.append(montarCartas(p));
+    if (p === pontoRandy) corpo.append(montarRandy());
+    if (p.acamp) corpo.append(montarAcamp(p));
+
+    const mais = el(
+      "section",
+      { class: "ponto-secao ponto-mais" },
+      el("h3", { text: "Mais detalhes" }),
+    );
+    if (p.o_que_tem)
+      mais.append(el("p", { class: "ponto-recompensa", text: p.o_que_tem }));
+    if (p.valor)
+      mais.append(
+        el("p", {
+          class: "ponto-recompensa ponto-valor",
+          text: dinheiro(p.valor),
+        }),
+      );
+    if (!p._ll && !p.ehConjunto) {
+      mais.append(
         el(
           "p",
           { class: "ponto-aviso" },
@@ -1783,7 +1801,7 @@
         ),
       );
     } else if (p.conferir) {
-      corpo.append(
+      mais.append(
         el(
           "p",
           { class: "ponto-aviso" },
@@ -1792,32 +1810,27 @@
         ),
       );
     } else if (p.precisao && p._ll) {
-      corpo.append(
+      mais.append(
         el("p", { class: "ponto-precisao", text: "Posição: " + p.precisao }),
       );
     }
-    if (p.referencia)
-      corpo.append(secao("Onde fica", el("p", { text: p.referencia })));
-    if (p.como_pegar)
-      corpo.append(secao("Como pegar", el("p", { text: p.como_pegar })));
-    if (p.codigo)
-      corpo.append(
-        secao(
-          "Código",
-          el("ul", { class: "codigos" }, el("li", { text: p.codigo })),
+    if (p.observacoes)
+      mais.append(
+        el(
+          "p",
+          { class: "ponto-atencao" },
+          el("strong", { text: "Atenção: " }),
+          p.observacoes,
         ),
       );
-    if (p.ehConjunto) corpo.append(montarCartas(p));
-    if (p.passos) corpo.append(montarPassos(p));
-    if (p === pontoRandy) corpo.append(montarRandy());
-    if (p.acamp) corpo.append(montarAcamp(p));
-    if (p.observacoes)
-      corpo.append(
+    if (autor)
+      mais.append(
         el(
-          "section",
-          { class: "ponto-secao ponto-atencao" },
-          el("h3", { text: "Atenção" }),
-          el("p", { text: p.observacoes }),
+          "p",
+          { class: "ponto-autor" },
+          "Marcado por ",
+          el("strong", { text: autor }),
+          p.descoberto_em ? ", " + data(p.descoberto_em) : "",
         ),
       );
     const fontes = (p.fontes || [])
@@ -1844,9 +1857,16 @@
           ),
         );
       }
-      corpo.append(secao("Achado por", el("ul", { class: "fontes" }, links)));
+      mais.append(
+        el(
+          "div",
+          { class: "ponto-fontes" },
+          el("span", { class: "ponto-fontes-rot", text: "Achado por" }),
+          el("ul", { class: "fontes" }, links),
+        ),
+      );
     }
-    corpo.append(
+    mais.append(
       el(
         "p",
         { class: "ponto-rodape" },
@@ -1858,6 +1878,7 @@
         }),
       ),
     );
+    corpo.append(mais);
     partes.push(corpo);
     $rolagem.replaceChildren(...partes);
   }
