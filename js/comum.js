@@ -141,6 +141,8 @@
       ["tatuagem", "Estúdio de tatuagem"],
       ["hospital", "Hospital"],
       ["delegacia", "Delegacia"],
+      ["bombeiros", "Bombeiros"],
+      ["concessionaria", "Concessionária"],
       ["banco", "Banco"],
       ["penhor", "Casa de penhores"],
     ],

@@ -138,17 +138,31 @@
       !/^https:\/\/[a-z0-9]{20}\.supabase\.co$/.test(C.SUPABASE_URL || "")
     )
       return Promise.resolve(null);
-    return fetch(
-      C.SUPABASE_URL + "/rest/v1/pontos?select=x,y,categoria&limit=2000",
-      {
-        headers: { apikey: C.SUPABASE_ANON_KEY },
-        referrerPolicy: "no-referrer",
-        credentials: "omit",
-      },
-    )
-      .then((r) => (r.ok ? r.json() : null))
-      .then((l) => (Array.isArray(l) ? l : null))
-      .catch(() => null);
+    // O Supabase devolve no máximo 1000 linhas por pedido: lê em páginas (offset/limit), ordem estável.
+    const PAGINA = 1000;
+    const pagina = (de) =>
+      fetch(
+        C.SUPABASE_URL +
+          "/rest/v1/pontos?select=x,y,categoria&order=criado.asc,id.asc&limit=" +
+          PAGINA +
+          "&offset=" +
+          de,
+        {
+          headers: { apikey: C.SUPABASE_ANON_KEY },
+          referrerPolicy: "no-referrer",
+          credentials: "omit",
+        },
+      ).then((r) => (r.ok ? r.json() : null));
+    const tudo = [];
+    const proxima = (de) =>
+      pagina(de).then((l) => {
+        if (!Array.isArray(l)) return de === 0 ? null : tudo;
+        tudo.push(...l);
+        return l.length < PAGINA || de + PAGINA >= 5000
+          ? tudo
+          : proxima(de + PAGINA);
+      });
+    return proxima(0).catch(() => null);
   }
   const lerCartas = () =>
     fetch("dados/cartas.json" + (C.DADOS_V ? "?v=" + C.DADOS_V : ""))

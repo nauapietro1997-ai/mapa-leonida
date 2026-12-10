@@ -71,7 +71,7 @@
   let pontoRandy = null; // o ponto do Randy (Balsero)
   let randyNaTela = null; // {pinos: Map(chave do lugar -> {m, pino, c, l, pos})}
   let randyDestacado = null; // chave do carro destacado no cartão
-  let conjTipo = {}; // slug do conjunto -> "carta" | "flamingo" | "meteorito" | "dobrao"
+  let conjTipo = {}; // slug do conjunto -> "carta" | "flamingo" | "meteorito" | "dobrao" | "relogio" | ... (ver TIPOS_CONJ)
   let acamps = {}; // slug do acampamento -> {gangue, gangue_nome, itens} (dados/acampamentos.json)
   let soNoAcamp = new Map(); // slug do ponto antigo -> slug do acampamento onde ele virou item
   let acampDestacado = null; // chave do item destacado no cartão do acampamento
@@ -328,7 +328,56 @@
       plu: "dobrões",
       de: "Dobrões · ",
       agrupar: false,
-      nota: "Use o detector de metais. Os grupos sem pino só têm a descrição do lugar (nenhuma fonte com marcador ainda). Pino com “?” = posição de uma fonte só: confere no jogo.",
+      nota: "Use o detector de metais. Pino com “x3” ou “x4” = grupo de dobrões no mesmo lugar. Pino com “?” = posição de uma fonte só: confere no jogo.",
+    },
+    relogio: {
+      sing: "relógio",
+      plu: "relógios",
+      de: "Relógio · ",
+      agrupar: true,
+      nota: "Pino com “?” = posição de uma fonte só: confere no jogo.",
+    },
+    meditacao: {
+      sing: "meditação",
+      plu: "meditações",
+      de: "Meditação · ",
+      agrupar: false,
+      nota: "Pino com “?” = posição de uma fonte só: confere no jogo.",
+    },
+    garrafa: {
+      sing: "mensagem em garrafa",
+      plu: "mensagens em garrafa",
+      de: "Garrafa · ",
+      agrupar: false,
+      nota: "Pino com “?” = posição de uma fonte só: confere no jogo.",
+    },
+    waink: {
+      sing: "escaneamento",
+      plu: "escaneamentos",
+      de: "WAiNK · ",
+      agrupar: true,
+      nota: "Pino com “?” = posição de uma fonte só: confere no jogo.",
+    },
+    leitura: {
+      sing: "leitura",
+      plu: "leituras",
+      de: "Leitura · ",
+      agrupar: true,
+      nota: "Pino com “?” = posição de uma fonte só: confere no jogo.",
+    },
+    mural: {
+      sing: "mural",
+      plu: "murais",
+      de: "Mural · ",
+      agrupar: false,
+      nota: "Pino com “?” = posição de uma fonte só: confere no jogo.",
+    },
+    playlist: {
+      sing: "playlist",
+      plu: "playlists",
+      de: "Playlist · ",
+      agrupar: false,
+      nota: "Pino com “?” = posição de uma fonte só: confere no jogo.",
     },
   };
   const tipoConj = (p) => (p && conjTipo[p.slug]) || "carta";
@@ -472,6 +521,19 @@
             y: tem ? y : null,
             conferir: tem && s.conferir === true,
             fontes: tem && Array.isArray(s.fontes) ? s.fontes : [],
+            // foto da etapa: só arquivo do próprio site (img/guias/passo-*.webp)
+            foto:
+              typeof s.imagem === "string" &&
+              /^img\/guias\/passo-[a-z0-9-]{1,120}\.webp$/.test(s.imagem)
+                ? {
+                    src: s.imagem,
+                    site:
+                      typeof s.imagem_site === "string"
+                        ? s.imagem_site.slice(0, 80)
+                        : "print do jogo",
+                    url: linkSeguro(s.image_pagina || ""),
+                  }
+                : null,
           };
         })
         .sort((a, b) => a.n - b.n);
@@ -2127,6 +2189,37 @@
       );
       if (s.lugar)
         corpo.append(el("p", { class: "passo-lugar", text: s.lugar }));
+      if (s.foto) {
+        // o el() só aceita link https/.html no href: a foto é do próprio site e o caminho já foi
+        // validado (img/guias/passo-*.webp), então o href vai direto
+        const abrir = el(
+          "a",
+          {
+            target: "_blank",
+            rel: "noopener noreferrer",
+            "aria-label": "Abrir a foto do passo " + s.n + " inteira",
+          },
+          el("img", {
+            src: s.foto.src,
+            alt: "Foto do passo " + s.n,
+            loading: "lazy",
+            decoding: "async",
+            onerror: (ev) => {
+              const f = ev.target.closest(".passo-foto");
+              if (f) f.remove();
+            },
+          }),
+        );
+        abrir.setAttribute("href", s.foto.src);
+        corpo.append(
+          el(
+            "figure",
+            { class: "passo-foto" },
+            abrir,
+            el("figcaption", { class: "passo-fonte" }, credito(s.foto)),
+          ),
+        );
+      }
       if (tem) {
         const linha = el(
           "div",

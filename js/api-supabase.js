@@ -115,14 +115,25 @@
         ouvintes.forEach((f) => f(null));
       },
       async pontos() {
-        const lista = checar(
-          await sb
-            .from("pontos")
-            .select(COLUNAS_PONTO)
-            .order("criado", { ascending: true })
-            .limit(2000),
-        );
-        return lista;
+        // O Supabase devolve no máximo 1000 linhas por pedido: lê em páginas (Range) até acabar.
+        // Ordem estável (criado + id) para uma linha não pular nem repetir entre páginas.
+        const PAGINA = 1000;
+        const MAX = 5000;
+        const tudo = [];
+        for (let de = 0; de < MAX; de += PAGINA) {
+          const lote = checar(
+            await sb
+              .from("pontos")
+              .select(COLUNAS_PONTO)
+              .order("criado", { ascending: true })
+              .order("id", { ascending: true })
+              .range(de, de + PAGINA - 1),
+          );
+          if (!lote || !lote.length) break;
+          tudo.push(...lote);
+          if (lote.length < PAGINA) break;
+        }
+        return tudo;
       },
       urlsPrints,
       async enviarSugestao(campos, blob, ext) {

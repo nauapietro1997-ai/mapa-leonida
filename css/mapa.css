@@ -2894,3 +2894,22 @@ html.emoldurado body {
     transition: none;
   }
 }
+
+/* foto dentro da etapa do passo a passo */
+.passo-foto {
+  margin: 8px 0 4px;
+  max-width: 420px;
+}
+.passo-foto a {
+  display: block;
+  line-height: 0;
+}
+.passo-foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: rgb(255 255 255 / 0.06);
+}
+.passo-foto figcaption {
+  margin-top: 4px;
+}

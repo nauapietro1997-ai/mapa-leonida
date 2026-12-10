@@ -272,8 +272,14 @@
  "p46-phil-s-ammu-nation": {
   "arquivo": "p46-phil-s-ammu-nation.webp",
   "slug": "p46-phil-s-ammu-nation",
-  "site": "GTA6Intel",
-  "url": "https://gta6intel.com/businesses/phils-ammu-nation"
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=ammu-nation#ammu-nation-001"
+ },
+ "p47-black-eagle-loja-de-armas": {
+  "arquivo": "p47-black-eagle-loja-de-armas.webp",
+  "slug": "p47-black-eagle-loja-de-armas",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=ammu-nation#ammu-nation-018"
  },
  "p49-trailer-da-carta-lucky-maivia": {
   "arquivo": "p49-trailer-da-carta-lucky-maivia.webp",
@@ -286,6 +292,12 @@
   "slug": "p50-casa-isolada-da-smg-dourada-silenciada",
   "site": "Grand Leonida",
   "url": "https://grandleonida.com/guides/gta-6-golden-silenced-smg-mariana-county-robbery/"
+ },
+ "p51-barcos-que-explodem-no-mar": {
+  "arquivo": "p51-barcos-que-explodem-no-mar.webp",
+  "slug": "p51-barcos-que-explodem-no-mar",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-015"
  },
  "p52-queda-de-aviao-de-contrabando": {
   "arquivo": "p52-queda-de-aviao-de-contrabando.webp",
@@ -616,12 +628,6 @@
   "slug": "i-lojas-de-pintura-pay-n-spray-vender-qualquer-car",
   "site": "MetaForge",
   "url": "https://metaforge.app/gta-6/gta-6-pay-n-spray-locations-how-to-lose-the-cops"
- },
- "i-randy-compra-os-carros-da-lista-showroom": {
-  "arquivo": "i-randy-compra-os-carros-da-lista-showroom.webp",
-  "slug": "i-randy-compra-os-carros-da-lista-showroom",
-  "site": "GTABase",
-  "url": "https://www.gtabase.com/gta-6/strangers/randys-wish-list"
  },
  "i-conjunto-de-cartas-vice-city-flamingos-24-cartas": {
   "arquivo": "i-conjunto-de-cartas-vice-city-flamingos-24-cartas.webp",
@@ -1073,11 +1079,41 @@
   "site": "NerdsChalk",
   "url": "https://nerdschalk.com/big-shots-location-grand-theft-auto-vi/"
  },
+ "i-quickscope-loja-de-armas": {
+  "arquivo": "i-quickscope-loja-de-armas.webp",
+  "slug": "i-quickscope-loja-de-armas",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=ammu-nation#ammu-nation-017"
+ },
  "i-iron-oak-loja-de-armas": {
   "arquivo": "i-iron-oak-loja-de-armas.webp",
   "slug": "i-iron-oak-loja-de-armas",
   "site": "GTABase",
   "url": "https://www.gtabase.com/gta-6/map/?feature=ammu-nation"
+ },
+ "i-tequesta-guns-ammo-loja-de-armas": {
+  "arquivo": "i-tequesta-guns-ammo-loja-de-armas.webp",
+  "slug": "i-tequesta-guns-ammo-loja-de-armas",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=ammu-nation#ammu-nation-012"
+ },
+ "i-vice-city-firearms-loja-de-armas": {
+  "arquivo": "i-vice-city-firearms-loja-de-armas.webp",
+  "slug": "i-vice-city-firearms-loja-de-armas",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=ammu-nation#ammu-nation-013"
+ },
+ "i-jackson-firearms-loja-de-armas": {
+  "arquivo": "i-jackson-firearms-loja-de-armas.webp",
+  "slug": "i-jackson-firearms-loja-de-armas",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=ammu-nation#ammu-nation-015"
+ },
+ "i-tactical-outlet-guns-loja-de-armas": {
+  "arquivo": "i-tactical-outlet-guns-loja-de-armas.webp",
+  "slug": "i-tactical-outlet-guns-loja-de-armas",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=ammu-nation#ammu-nation-022"
  },
  "i-pawn-gun-port-gellhorn-loja-de-armas": {
   "arquivo": "i-pawn-gun-port-gellhorn-loja-de-armas.webp",
@@ -1091,6 +1127,12 @@
   "site": "GTABase",
   "url": "https://www.gtabase.com/gta-6/map/?feature=ammu-nation"
  },
+ "i-zenon-s-pawn-shop-loja-de-armas": {
+  "arquivo": "i-zenon-s-pawn-shop-loja-de-armas.webp",
+  "slug": "i-zenon-s-pawn-shop-loja-de-armas",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=ammu-nation#ammu-nation-019"
+ },
  "i-woodhatch-loja-de-armas": {
   "arquivo": "i-woodhatch-loja-de-armas.webp",
   "slug": "i-woodhatch-loja-de-armas",
@@ -1103,17 +1145,53 @@
   "site": "GTABase",
   "url": "https://www.gtabase.com/gta-6/map/?feature=ammu-nation"
  },
+ "i-prestige-firearms-loja-de-armas": {
+  "arquivo": "i-prestige-firearms-loja-de-armas.webp",
+  "slug": "i-prestige-firearms-loja-de-armas",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=ammu-nation#ammu-nation-021"
+ },
+ "i-martez-empenos-loja-de-armas": {
+  "arquivo": "i-martez-empenos-loja-de-armas.webp",
+  "slug": "i-martez-empenos-loja-de-armas",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=ammu-nation#ammu-nation-014"
+ },
+ "i-guns-aplenty-loja-de-caca": {
+  "arquivo": "i-guns-aplenty-loja-de-caca.webp",
+  "slug": "i-guns-aplenty-loja-de-caca",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=ammu-nation#ammu-nation-007"
+ },
+ "i-barrage-gun-supply-loja-de-armas": {
+  "arquivo": "i-barrage-gun-supply-loja-de-armas.webp",
+  "slug": "i-barrage-gun-supply-loja-de-armas",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=ammu-nation#ammu-nation-005"
+ },
  "i-chuck-s-tackle-shot-loja-de-armas-e-pesca": {
   "arquivo": "i-chuck-s-tackle-shot-loja-de-armas-e-pesca.webp",
   "slug": "i-chuck-s-tackle-shot-loja-de-armas-e-pesca",
-  "site": "Games.gg",
-  "url": "https://games.gg/grand-theft-auto-vi/guides/gta-6-gear-up-mission/"
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=ammu-nation#ammu-nation-006"
+ },
+ "i-rusty-willis-jr-hunting-supplies-loja-de-caca": {
+  "arquivo": "i-rusty-willis-jr-hunting-supplies-loja-de-caca.webp",
+  "slug": "i-rusty-willis-jr-hunting-supplies-loja-de-caca",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=ammu-nation#ammu-nation-025"
  },
  "i-biff-s-gun-supply-loja-de-armas": {
   "arquivo": "i-biff-s-gun-supply-loja-de-armas.webp",
   "slug": "i-biff-s-gun-supply-loja-de-armas",
   "site": "GTABase",
-  "url": "https://www.gtabase.com/gta-6/map/?feature=ammu-nation"
+  "url": "https://www.gtabase.com/gta-6/map/?feature=ammu-nation#ammu-nation-024"
+ },
+ "i-hamlet-traders-loja-de-armas": {
+  "arquivo": "i-hamlet-traders-loja-de-armas.webp",
+  "slug": "i-hamlet-traders-loja-de-armas",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=ammu-nation#ammu-nation-011"
  },
  "i-richardson-hunting-supplies-loja-de-armas": {
   "arquivo": "i-richardson-hunting-supplies-loja-de-armas.webp",
@@ -1211,6 +1289,84 @@
   "site": "gamerhour.net",
   "url": "https://gamerhour.net/locations/gta-6-all-6-urca-de-santa-sierra-treasures-locations/"
  },
+ "i-esposa-do-fazendeiro-pede-socorro-de-noite": {
+  "arquivo": "i-esposa-do-fazendeiro-pede-socorro-de-noite.webp",
+  "slug": "i-esposa-do-fazendeiro-pede-socorro-de-noite",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-083"
+ },
+ "i-caleb-o-tratorista-bebado-bone-stanley-engines": {
+  "arquivo": "i-caleb-o-tratorista-bebado-bone-stanley-engines.webp",
+  "slug": "i-caleb-o-tratorista-bebado-bone-stanley-engines",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-047"
+ },
+ "i-vidente-de-key-lento": {
+  "arquivo": "i-vidente-de-key-lento.webp",
+  "slug": "i-vidente-de-key-lento",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-036"
+ },
+ "i-bebado-na-porta-do-rusty-anchor": {
+  "arquivo": "i-bebado-na-porta-do-rusty-anchor.webp",
+  "slug": "i-bebado-na-porta-do-rusty-anchor",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-058"
+ },
+ "i-bruxa-do-pantano-volta-dias-depois": {
+  "arquivo": "i-bruxa-do-pantano-volta-dias-depois.webp",
+  "slug": "i-bruxa-do-pantano-volta-dias-depois",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-022"
+ },
+ "i-homem-das-cavernas-paleo-bro-desafia-para-corrid": {
+  "arquivo": "i-homem-das-cavernas-paleo-bro-desafia-para-corrid.webp",
+  "slug": "i-homem-das-cavernas-paleo-bro-desafia-para-corrid",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-144"
+ },
+ "i-turista-de-san-fierro-e-o-urso-da-mina-macaliste": {
+  "arquivo": "i-turista-de-san-fierro-e-o-urso-da-mina-macaliste.webp",
+  "slug": "i-turista-de-san-fierro-e-o-urso-da-mina-macaliste",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-164"
+ },
+ "i-iate-da-cocaina-continuacao-da-queda-de-aviao": {
+  "arquivo": "i-iate-da-cocaina-continuacao-da-queda-de-aviao.webp",
+  "slug": "i-iate-da-cocaina-continuacao-da-queda-de-aviao",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-012"
+ },
+ "i-homem-amarrado-no-celeiro-espingarda-na-picape": {
+  "arquivo": "i-homem-amarrado-no-celeiro-espingarda-na-picape.webp",
+  "slug": "i-homem-amarrado-no-celeiro-espingarda-na-picape",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-128"
+ },
+ "i-jovens-pulando-da-ponte": {
+  "arquivo": "i-jovens-pulando-da-ponte.webp",
+  "slug": "i-jovens-pulando-da-ponte",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-102"
+ },
+ "i-jumbo-o-jacare-da-loja-dar-cachorro-quente": {
+  "arquivo": "i-jumbo-o-jacare-da-loja-dar-cachorro-quente.webp",
+  "slug": "i-jumbo-o-jacare-da-loja-dar-cachorro-quente",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-184"
+ },
+ "i-acampamento-do-terra-oca-hollow-earth": {
+  "arquivo": "i-acampamento-do-terra-oca-hollow-earth.webp",
+  "slug": "i-acampamento-do-terra-oca-hollow-earth",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=random-event#random-event-030"
+ },
+ "acamp-fishing-shacks": {
+  "arquivo": "acamp-fishing-shacks.webp",
+  "slug": "acamp-fishing-shacks",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=gang-operation#gang-operation-001"
+ },
  "acamp-manatee-motel": {
   "arquivo": "acamp-manatee-motel.webp",
   "slug": "acamp-manatee-motel",
@@ -1223,11 +1379,59 @@
   "site": "Space4Games",
   "url": "https://space4games.com/en/games-en/gta-6-unique-weapons-locations-stats/"
  },
+ "acamp-la-cascara-motel": {
+  "arquivo": "acamp-la-cascara-motel.webp",
+  "slug": "acamp-la-cascara-motel",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=gang-operation#gang-operation-006"
+ },
+ "acamp-stash-house-kolt": {
+  "arquivo": "acamp-stash-house-kolt.webp",
+  "slug": "acamp-stash-house-kolt",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=gang-operation#gang-operation-008"
+ },
+ "acamp-watson-bay-safehouse": {
+  "arquivo": "acamp-watson-bay-safehouse.webp",
+  "slug": "acamp-watson-bay-safehouse",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=gang-operation#gang-operation-042"
+ },
+ "acamp-farm-fix-meth-lab": {
+  "arquivo": "acamp-farm-fix-meth-lab.webp",
+  "slug": "acamp-farm-fix-meth-lab",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=gang-operation#gang-operation-012"
+ },
+ "acamp-biker-hideout": {
+  "arquivo": "acamp-biker-hideout.webp",
+  "slug": "acamp-biker-hideout",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=gang-operation#gang-operation-013"
+ },
  "acamp-illegal-goods-store": {
   "arquivo": "acamp-illegal-goods-store.webp",
   "slug": "acamp-illegal-goods-store",
   "site": "KeenGamer",
   "url": "https://www.keengamer.com/articles/guides/how-to-rob-illegal-operations-in-gta-6-all-9-gangs-and-the-pest-control-trophy/"
+ },
+ "acamp-chatfield-storage": {
+  "arquivo": "acamp-chatfield-storage.webp",
+  "slug": "acamp-chatfield-storage",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=gang-operation#gang-operation-027"
+ },
+ "acamp-vespucci-mansion": {
+  "arquivo": "acamp-vespucci-mansion.webp",
+  "slug": "acamp-vespucci-mansion",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=gang-operation#gang-operation-036"
+ },
+ "acamp-backroom-weed-front": {
+  "arquivo": "acamp-backroom-weed-front.webp",
+  "slug": "acamp-backroom-weed-front",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=gang-operation#gang-operation-031"
  },
  "i-van-flutuante-do-guru-bravado-interdimensional-y": {
   "arquivo": "i-van-flutuante-do-guru-bravado-interdimensional-y.webp",
@@ -1367,17 +1571,35 @@
   "site": "GTABase",
   "url": "https://www.gtabase.com/gta-6/map/?feature=underwater#underwater-010"
  },
+ "i-bondes-recifes-bondes-submersos-trolley-car-reef": {
+  "arquivo": "i-bondes-recifes-bondes-submersos-trolley-car-reef.webp",
+  "slug": "i-bondes-recifes-bondes-submersos-trolley-car-reef",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=underwater#underwater-013"
+ },
  "i-veleiro-naufragado-wrecked-sailing-ship": {
   "arquivo": "i-veleiro-naufragado-wrecked-sailing-ship.webp",
   "slug": "i-veleiro-naufragado-wrecked-sailing-ship",
   "site": "GTABase",
   "url": "https://www.gtabase.com/gta-6/map/?feature=underwater#underwater-014"
  },
+ "i-carcaca-de-criatura-marinha-em-capri-sound-capri": {
+  "arquivo": "i-carcaca-de-criatura-marinha-em-capri-sound-capri.webp",
+  "slug": "i-carcaca-de-criatura-marinha-em-capri-sound-capri",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=underwater#underwater-016"
+ },
  "i-barco-de-pesca-afundado-sunken-fishing-vessel": {
   "arquivo": "i-barco-de-pesca-afundado-sunken-fishing-vessel.webp",
   "slug": "i-barco-de-pesca-afundado-sunken-fishing-vessel",
   "site": "GTABase",
   "url": "https://www.gtabase.com/gta-6/map/?feature=underwater#underwater-018"
+ },
+ "i-circulo-de-selfie-selfie-circle": {
+  "arquivo": "i-circulo-de-selfie-selfie-circle.webp",
+  "slug": "i-circulo-de-selfie-selfie-circle",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=underwater#underwater-019"
  },
  "i-caca-afundado-sunken-fighter-plane": {
   "arquivo": "i-caca-afundado-sunken-fighter-plane.webp",
@@ -1396,6 +1618,564 @@
   "slug": "i-jato-de-passageiros-afundado-sunken-passenger-je",
   "site": "GTABase",
   "url": "https://www.gtabase.com/gta-6/map/?feature=underwater#underwater-025"
+ },
+ "i-banco-fleeca-washington-beach-perto-de-oldby-isl": {
+  "arquivo": "i-banco-fleeca-washington-beach-perto-de-oldby-isl.webp",
+  "slug": "i-banco-fleeca-washington-beach-perto-de-oldby-isl",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=bank"
+ },
+ "i-banco-fleeca-ocean-beach-cofre-perto-de-ocean-be": {
+  "arquivo": "i-banco-fleeca-ocean-beach-cofre-perto-de-ocean-be.webp",
+  "slug": "i-banco-fleeca-ocean-beach-cofre-perto-de-ocean-be",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=bank"
+ },
+ "i-banco-fleeca-key-lento-perto-de-key-lento": {
+  "arquivo": "i-banco-fleeca-key-lento-perto-de-key-lento.webp",
+  "slug": "i-banco-fleeca-key-lento-perto-de-key-lento",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=bank"
+ },
+ "i-banco-gibson-brothers-bank-perto-de-capri": {
+  "arquivo": "i-banco-gibson-brothers-bank-perto-de-capri.webp",
+  "slug": "i-banco-gibson-brothers-bank-perto-de-capri",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=bank"
+ },
+ "i-banco-lombank-peacock-bay-perto-de-southside": {
+  "arquivo": "i-banco-lombank-peacock-bay-perto-de-southside.webp",
+  "slug": "i-banco-lombank-peacock-bay-perto-de-southside",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=bank"
+ },
+ "i-banco-fleeca-peacock-bay-perto-de-tequesta": {
+  "arquivo": "i-banco-fleeca-peacock-bay-perto-de-tequesta.webp",
+  "slug": "i-banco-fleeca-peacock-bay-perto-de-tequesta",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=bank"
+ },
+ "i-banco-shorefront-rockridge-perto-de-rockridge": {
+  "arquivo": "i-banco-shorefront-rockridge-perto-de-rockridge.webp",
+  "slug": "i-banco-shorefront-rockridge-perto-de-rockridge",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=bank"
+ },
+ "i-banco-lombank-bayside-perto-de-stockyard": {
+  "arquivo": "i-banco-lombank-bayside-perto-de-stockyard.webp",
+  "slug": "i-banco-lombank-bayside-perto-de-stockyard",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=bank"
+ },
+ "i-banco-lombank-ocean-beach-perto-de-vice-beach": {
+  "arquivo": "i-banco-lombank-ocean-beach-perto-de-vice-beach.webp",
+  "slug": "i-banco-lombank-ocean-beach-perto-de-vice-beach",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=bank"
+ },
+ "i-banco-fleeca-ocean-beach-perto-de-ocean-beach": {
+  "arquivo": "i-banco-fleeca-ocean-beach-perto-de-ocean-beach.webp",
+  "slug": "i-banco-fleeca-ocean-beach-perto-de-ocean-beach",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=bank"
+ },
+ "i-banco-shorefront-ocean-beach-perto-de-ocean-beac": {
+  "arquivo": "i-banco-shorefront-ocean-beach-perto-de-ocean-beac.webp",
+  "slug": "i-banco-shorefront-ocean-beach-perto-de-ocean-beac",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=bank"
+ },
+ "i-banco-druthers-state-bank-perto-de-belville": {
+  "arquivo": "i-banco-druthers-state-bank-perto-de-belville.webp",
+  "slug": "i-banco-druthers-state-bank-perto-de-belville",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=bank"
+ },
+ "i-banco-shorefront-ambrosia-perto-de-ambrosia-race": {
+  "arquivo": "i-banco-shorefront-ambrosia-perto-de-ambrosia-race.webp",
+  "slug": "i-banco-shorefront-ambrosia-perto-de-ambrosia-race",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=bank"
+ },
+ "i-banco-fleeca-vcia-cofre-perto-de-little-cuba": {
+  "arquivo": "i-banco-fleeca-vcia-cofre-perto-de-little-cuba.webp",
+  "slug": "i-banco-fleeca-vcia-cofre-perto-de-little-cuba",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=bank"
+ },
+ "i-banco-fleeca-tequesta-cofre-perto-de-tequesta": {
+  "arquivo": "i-banco-fleeca-tequesta-cofre-perto-de-tequesta.webp",
+  "slug": "i-banco-fleeca-tequesta-cofre-perto-de-tequesta",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=bank"
+ },
+ "i-banco-lombank-downtown-cofre-perto-de-downtown": {
+  "arquivo": "i-banco-lombank-downtown-cofre-perto-de-downtown.webp",
+  "slug": "i-banco-lombank-downtown-cofre-perto-de-downtown",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=bank"
+ },
+ "i-banco-lombank-ocean-beach-cofre-perto-de-ocean-b": {
+  "arquivo": "i-banco-lombank-ocean-beach-cofre-perto-de-ocean-b.webp",
+  "slug": "i-banco-lombank-ocean-beach-cofre-perto-de-ocean-b",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=bank"
+ },
+ "i-banco-lombank-ocean-beach-cofre-perto-de-ocean-b-2": {
+  "arquivo": "i-banco-lombank-ocean-beach-cofre-perto-de-ocean-b-2.webp",
+  "slug": "i-banco-lombank-ocean-beach-cofre-perto-de-ocean-b-2",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=bank"
+ },
+ "i-banco-shorefront-ocean-beach-cofre-perto-de-vice": {
+  "arquivo": "i-banco-shorefront-ocean-beach-cofre-perto-de-vice.webp",
+  "slug": "i-banco-shorefront-ocean-beach-cofre-perto-de-vice",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=bank"
+ },
+ "i-emprestimo-quick-buck-hamlet-perto-de-boone-spee": {
+  "arquivo": "i-emprestimo-quick-buck-hamlet-perto-de-boone-spee.webp",
+  "slug": "i-emprestimo-quick-buck-hamlet-perto-de-boone-spee",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=payday-loan"
+ },
+ "i-emprestimo-payline-loans-247-perto-de-hamlet": {
+  "arquivo": "i-emprestimo-payline-loans-247-perto-de-hamlet.webp",
+  "slug": "i-emprestimo-payline-loans-247-perto-de-hamlet",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=payday-loan"
+ },
+ "i-emprestimo-payday-loans-southside-perto-de-south": {
+  "arquivo": "i-emprestimo-payday-loans-southside-perto-de-south.webp",
+  "slug": "i-emprestimo-payday-loans-southside-perto-de-south",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=payday-loan"
+ },
+ "i-emprestimo-payday-loans-little-cuba-perto-de-lit": {
+  "arquivo": "i-emprestimo-payday-loans-little-cuba-perto-de-lit.webp",
+  "slug": "i-emprestimo-payday-loans-little-cuba-perto-de-lit",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=payday-loan"
+ },
+ "i-emprestimo-payday-loans-rockridge-perto-de-rockr": {
+  "arquivo": "i-emprestimo-payday-loans-rockridge-perto-de-rockr.webp",
+  "slug": "i-emprestimo-payday-loans-rockridge-perto-de-rockr",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=payday-loan"
+ },
+ "i-emprestimo-cash-flow-perto-de-port-gellhorn": {
+  "arquivo": "i-emprestimo-cash-flow-perto-de-port-gellhorn.webp",
+  "slug": "i-emprestimo-cash-flow-perto-de-port-gellhorn",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=payday-loan"
+ },
+ "i-joalheria-the-siren-s-chest": {
+  "arquivo": "i-joalheria-the-siren-s-chest.webp",
+  "slug": "i-joalheria-the-siren-s-chest",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=smash-n-grab"
+ },
+ "i-penhores-timeless-peculiars-perto-de-watson-bay": {
+  "arquivo": "i-penhores-timeless-peculiars-perto-de-watson-bay.webp",
+  "slug": "i-penhores-timeless-peculiars-perto-de-watson-bay",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=smash-n-grab"
+ },
+ "i-joalheria-victoria-lee-jeweler": {
+  "arquivo": "i-joalheria-victoria-lee-jeweler.webp",
+  "slug": "i-joalheria-victoria-lee-jeweler",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=smash-n-grab"
+ },
+ "i-penhores-hamlet-pawn-perto-de-boone-speedway": {
+  "arquivo": "i-penhores-hamlet-pawn-perto-de-boone-speedway.webp",
+  "slug": "i-penhores-hamlet-pawn-perto-de-boone-speedway",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=smash-n-grab"
+ },
+ "i-penhores-joyeria-empenos-perto-de-southside": {
+  "arquivo": "i-penhores-joyeria-empenos-perto-de-southside.webp",
+  "slug": "i-penhores-joyeria-empenos-perto-de-southside",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=smash-n-grab"
+ },
+ "i-penhores-ernesto-s-pawn-perto-de-southside": {
+  "arquivo": "i-penhores-ernesto-s-pawn-perto-de-southside.webp",
+  "slug": "i-penhores-ernesto-s-pawn-perto-de-southside",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=smash-n-grab"
+ },
+ "i-joalheria-donovan-banks-co": {
+  "arquivo": "i-joalheria-donovan-banks-co.webp",
+  "slug": "i-joalheria-donovan-banks-co",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=smash-n-grab"
+ },
+ "i-joalheria-plush": {
+  "arquivo": "i-joalheria-plush.webp",
+  "slug": "i-joalheria-plush",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=smash-n-grab"
+ },
+ "i-joalheria-icegem-diamonds-watches": {
+  "arquivo": "i-joalheria-icegem-diamonds-watches.webp",
+  "slug": "i-joalheria-icegem-diamonds-watches",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=smash-n-grab"
+ },
+ "i-joalheria-richardson-jewelry-diamonds": {
+  "arquivo": "i-joalheria-richardson-jewelry-diamonds.webp",
+  "slug": "i-joalheria-richardson-jewelry-diamonds",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=smash-n-grab"
+ },
+ "i-joalheria-all-that-glitters": {
+  "arquivo": "i-joalheria-all-that-glitters.webp",
+  "slug": "i-joalheria-all-that-glitters",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=smash-n-grab"
+ },
+ "i-joalheria-peacock": {
+  "arquivo": "i-joalheria-peacock.webp",
+  "slug": "i-joalheria-peacock",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=smash-n-grab"
+ },
+ "i-penhores-fast-cash-perto-de-little-cuba": {
+  "arquivo": "i-penhores-fast-cash-perto-de-little-cuba.webp",
+  "slug": "i-penhores-fast-cash-perto-de-little-cuba",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=smash-n-grab"
+ },
+ "i-joalheria-the-jewelry-place": {
+  "arquivo": "i-joalheria-the-jewelry-place.webp",
+  "slug": "i-joalheria-the-jewelry-place",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=smash-n-grab"
+ },
+ "i-joalheria-crown-jewels": {
+  "arquivo": "i-joalheria-crown-jewels.webp",
+  "slug": "i-joalheria-crown-jewels",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=smash-n-grab"
+ },
+ "i-penhores-dorado-pawn-shop-perto-de-rockridge": {
+  "arquivo": "i-penhores-dorado-pawn-shop-perto-de-rockridge.webp",
+  "slug": "i-penhores-dorado-pawn-shop-perto-de-rockridge",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=smash-n-grab"
+ },
+ "i-penhores-white-sand-jewelry-pawn-perto-de-rockri": {
+  "arquivo": "i-penhores-white-sand-jewelry-pawn-perto-de-rockri.webp",
+  "slug": "i-penhores-white-sand-jewelry-pawn-perto-de-rockri",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=smash-n-grab"
+ },
+ "i-penhores-down-town-pawn-perto-de-crosstown": {
+  "arquivo": "i-penhores-down-town-pawn-perto-de-crosstown.webp",
+  "slug": "i-penhores-down-town-pawn-perto-de-crosstown",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=smash-n-grab"
+ },
+ "i-penhores-vice-city-pawn-perto-de-crosstown": {
+  "arquivo": "i-penhores-vice-city-pawn-perto-de-crosstown.webp",
+  "slug": "i-penhores-vice-city-pawn-perto-de-crosstown",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=smash-n-grab"
+ },
+ "i-joalheria-covgari": {
+  "arquivo": "i-joalheria-covgari.webp",
+  "slug": "i-joalheria-covgari",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=smash-n-grab"
+ },
+ "i-joalheria-akoya-jewelers": {
+  "arquivo": "i-joalheria-akoya-jewelers.webp",
+  "slug": "i-joalheria-akoya-jewelers",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=smash-n-grab"
+ },
+ "i-joalheria-marshal-s": {
+  "arquivo": "i-joalheria-marshal-s.webp",
+  "slug": "i-joalheria-marshal-s",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=smash-n-grab"
+ },
+ "i-penhores-casa-de-empeno-perto-de-vice-beach": {
+  "arquivo": "i-penhores-casa-de-empeno-perto-de-vice-beach.webp",
+  "slug": "i-penhores-casa-de-empeno-perto-de-vice-beach",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=smash-n-grab"
+ },
+ "i-joalheria-rococo-rich": {
+  "arquivo": "i-joalheria-rococo-rich.webp",
+  "slug": "i-joalheria-rococo-rich",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=smash-n-grab"
+ },
+ "i-joalheria-legendary-custom-jewelry": {
+  "arquivo": "i-joalheria-legendary-custom-jewelry.webp",
+  "slug": "i-joalheria-legendary-custom-jewelry",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=smash-n-grab"
+ },
+ "i-joalheria-brilliant-cuts": {
+  "arquivo": "i-joalheria-brilliant-cuts.webp",
+  "slug": "i-joalheria-brilliant-cuts",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=smash-n-grab"
+ },
+ "i-joalheria-skala": {
+  "arquivo": "i-joalheria-skala.webp",
+  "slug": "i-joalheria-skala",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=smash-n-grab"
+ },
+ "i-joalheria-kowalski": {
+  "arquivo": "i-joalheria-kowalski.webp",
+  "slug": "i-joalheria-kowalski",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=smash-n-grab"
+ },
+ "i-penhores-buck-s-jewelry-pawn-perto-de-port-gellh": {
+  "arquivo": "i-penhores-buck-s-jewelry-pawn-perto-de-port-gellh.webp",
+  "slug": "i-penhores-buck-s-jewelry-pawn-perto-de-port-gellh",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=smash-n-grab"
+ },
+ "i-penhores-avery-pawn-perto-de-port-gellhorn": {
+  "arquivo": "i-penhores-avery-pawn-perto-de-port-gellhorn.webp",
+  "slug": "i-penhores-avery-pawn-perto-de-port-gellhorn",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=smash-n-grab"
+ },
+ "i-cofre-do-posto-southwind": {
+  "arquivo": "i-cofre-do-posto-southwind.webp",
+  "slug": "i-cofre-do-posto-southwind",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=safe"
+ },
+ "i-cofre-do-quarto-casa-em-key-lento": {
+  "arquivo": "i-cofre-do-quarto-casa-em-key-lento.webp",
+  "slug": "i-cofre-do-quarto-casa-em-key-lento",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=safe"
+ },
+ "i-cofre-do-naufragio-de-belpoint": {
+  "arquivo": "i-cofre-do-naufragio-de-belpoint.webp",
+  "slug": "i-cofre-do-naufragio-de-belpoint",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=safe"
+ },
+ "i-cofre-do-aluguel-de-canoas-e-caiaques": {
+  "arquivo": "i-cofre-do-aluguel-de-canoas-e-caiaques.webp",
+  "slug": "i-cofre-do-aluguel-de-canoas-e-caiaques",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=safe"
+ },
+ "i-cofre-da-casa-do-gun-nut": {
+  "arquivo": "i-cofre-da-casa-do-gun-nut.webp",
+  "slug": "i-cofre-da-casa-do-gun-nut",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=safe"
+ },
+ "i-cofre-da-vanessa": {
+  "arquivo": "i-cofre-da-vanessa.webp",
+  "slug": "i-cofre-da-vanessa",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=safe"
+ },
+ "i-cofre-da-casa-do-gamer-de-realidade-virtual": {
+  "arquivo": "i-cofre-da-casa-do-gamer-de-realidade-virtual.webp",
+  "slug": "i-cofre-da-casa-do-gamer-de-realidade-virtual",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=safe"
+ },
+ "i-cofre-da-casa-de-lavagem-wash-house": {
+  "arquivo": "i-cofre-da-casa-de-lavagem-wash-house.webp",
+  "slug": "i-cofre-da-casa-de-lavagem-wash-house",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=safe"
+ },
+ "i-cofre-do-navio-naufragado-litoral-sul": {
+  "arquivo": "i-cofre-do-navio-naufragado-litoral-sul.webp",
+  "slug": "i-cofre-do-navio-naufragado-litoral-sul",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=safe"
+ },
+ "i-cofre-da-sala-de-jogos": {
+  "arquivo": "i-cofre-da-sala-de-jogos.webp",
+  "slug": "i-cofre-da-sala-de-jogos",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=safe"
+ },
+ "i-cofre-da-casa-de-prairie-court": {
+  "arquivo": "i-cofre-da-casa-de-prairie-court.webp",
+  "slug": "i-cofre-da-casa-de-prairie-court",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=safe"
+ },
+ "i-contato-donnie-perto-de-key-lento": {
+  "arquivo": "i-contato-donnie-perto-de-key-lento.webp",
+  "slug": "i-contato-donnie-perto-de-key-lento",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=fence"
+ },
+ "i-contato-kenton-perto-de-key-lento": {
+  "arquivo": "i-contato-kenton-perto-de-key-lento.webp",
+  "slug": "i-contato-kenton-perto-de-key-lento",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=fence"
+ },
+ "i-contato-tyrone-perto-de-la-perle": {
+  "arquivo": "i-contato-tyrone-perto-de-la-perle.webp",
+  "slug": "i-contato-tyrone-perto-de-la-perle",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=fence"
+ },
+ "i-contato-moses-perto-de-port-gellhorn": {
+  "arquivo": "i-contato-moses-perto-de-port-gellhorn.webp",
+  "slug": "i-contato-moses-perto-de-port-gellhorn",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=fence"
+ },
+ "i-contato-randy-perto-de-balsero": {
+  "arquivo": "i-contato-randy-perto-de-balsero.webp",
+  "slug": "i-contato-randy-perto-de-balsero",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=fence"
+ },
+ "i-contato-brian-s-lockup-perto-de-key-lento": {
+  "arquivo": "i-contato-brian-s-lockup-perto-de-key-lento.webp",
+  "slug": "i-contato-brian-s-lockup-perto-de-key-lento",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=fence"
+ },
+ "i-contato-yasmani-perto-de-little-cuba": {
+  "arquivo": "i-contato-yasmani-perto-de-little-cuba.webp",
+  "slug": "i-contato-yasmani-perto-de-little-cuba",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=fence"
+ },
+ "i-laboratorio-kitty-litter-perto-de-decor-district": {
+  "arquivo": "i-laboratorio-kitty-litter-perto-de-decor-district.webp",
+  "slug": "i-laboratorio-kitty-litter-perto-de-decor-district",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=kitty-litter-lab"
+ },
+ "i-laboratorio-kitty-litter-perto-de-little-cuba": {
+  "arquivo": "i-laboratorio-kitty-litter-perto-de-little-cuba.webp",
+  "slug": "i-laboratorio-kitty-litter-perto-de-little-cuba",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=kitty-litter-lab"
+ },
+ "i-laboratorio-kitty-litter-perto-de-crosstown": {
+  "arquivo": "i-laboratorio-kitty-litter-perto-de-crosstown.webp",
+  "slug": "i-laboratorio-kitty-litter-perto-de-crosstown",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=kitty-litter-lab"
+ },
+ "i-laboratorio-kitty-litter-perto-de-rockridge": {
+  "arquivo": "i-laboratorio-kitty-litter-perto-de-rockridge.webp",
+  "slug": "i-laboratorio-kitty-litter-perto-de-rockridge",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=kitty-litter-lab"
+ },
+ "i-laboratorio-kitty-litter-perto-de-crosstown-2": {
+  "arquivo": "i-laboratorio-kitty-litter-perto-de-crosstown-2.webp",
+  "slug": "i-laboratorio-kitty-litter-perto-de-crosstown-2",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=kitty-litter-lab"
+ },
+ "i-laboratorio-kitty-litter-perto-de-la-perle": {
+  "arquivo": "i-laboratorio-kitty-litter-perto-de-la-perle.webp",
+  "slug": "i-laboratorio-kitty-litter-perto-de-la-perle",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=kitty-litter-lab"
+ },
+ "i-laboratorio-kitty-litter-perto-de-balsero": {
+  "arquivo": "i-laboratorio-kitty-litter-perto-de-balsero.webp",
+  "slug": "i-laboratorio-kitty-litter-perto-de-balsero",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=kitty-litter-lab"
+ },
+ "i-laboratorio-kitty-litter-perto-de-crosstown-3": {
+  "arquivo": "i-laboratorio-kitty-litter-perto-de-crosstown-3.webp",
+  "slug": "i-laboratorio-kitty-litter-perto-de-crosstown-3",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=kitty-litter-lab"
+ },
+ "i-laboratorio-kitty-litter-perto-de-crosstown-4": {
+  "arquivo": "i-laboratorio-kitty-litter-perto-de-crosstown-4.webp",
+  "slug": "i-laboratorio-kitty-litter-perto-de-crosstown-4",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=kitty-litter-lab"
+ },
+ "i-laboratorio-kitty-litter-perto-de-little-cuba-2": {
+  "arquivo": "i-laboratorio-kitty-litter-perto-de-little-cuba-2.webp",
+  "slug": "i-laboratorio-kitty-litter-perto-de-little-cuba-2",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=kitty-litter-lab"
+ },
+ "i-laboratorio-kitty-litter-perto-de-la-perle-2": {
+  "arquivo": "i-laboratorio-kitty-litter-perto-de-la-perle-2.webp",
+  "slug": "i-laboratorio-kitty-litter-perto-de-la-perle-2",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=kitty-litter-lab"
+ },
+ "i-laboratorio-kitty-litter-perto-de-rockridge-2": {
+  "arquivo": "i-laboratorio-kitty-litter-perto-de-rockridge-2.webp",
+  "slug": "i-laboratorio-kitty-litter-perto-de-rockridge-2",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=kitty-litter-lab"
+ },
+ "i-laboratorio-kitty-litter-perto-de-balsero-2": {
+  "arquivo": "i-laboratorio-kitty-litter-perto-de-balsero-2.webp",
+  "slug": "i-laboratorio-kitty-litter-perto-de-balsero-2",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=kitty-litter-lab"
+ },
+ "i-laboratorio-kitty-litter-perto-de-tequesta": {
+  "arquivo": "i-laboratorio-kitty-litter-perto-de-tequesta.webp",
+  "slug": "i-laboratorio-kitty-litter-perto-de-tequesta",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=kitty-litter-lab"
+ },
+ "i-laboratorio-kitty-litter-perto-de-rockridge-3": {
+  "arquivo": "i-laboratorio-kitty-litter-perto-de-rockridge-3.webp",
+  "slug": "i-laboratorio-kitty-litter-perto-de-rockridge-3",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=kitty-litter-lab"
+ },
+ "i-laboratorio-kitty-litter-perto-de-tequesta-2": {
+  "arquivo": "i-laboratorio-kitty-litter-perto-de-tequesta-2.webp",
+  "slug": "i-laboratorio-kitty-litter-perto-de-tequesta-2",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=kitty-litter-lab"
+ },
+ "i-laboratorio-kitty-litter-perto-de-tequesta-3": {
+  "arquivo": "i-laboratorio-kitty-litter-perto-de-tequesta-3.webp",
+  "slug": "i-laboratorio-kitty-litter-perto-de-tequesta-3",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=kitty-litter-lab"
+ },
+ "i-laboratorio-kitty-litter-perto-de-balsero-3": {
+  "arquivo": "i-laboratorio-kitty-litter-perto-de-balsero-3.webp",
+  "slug": "i-laboratorio-kitty-litter-perto-de-balsero-3",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=kitty-litter-lab"
+ },
+ "i-laboratorio-kitty-litter-perto-de-la-perle-3": {
+  "arquivo": "i-laboratorio-kitty-litter-perto-de-la-perle-3.webp",
+  "slug": "i-laboratorio-kitty-litter-perto-de-la-perle-3",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=kitty-litter-lab"
+ },
+ "i-laboratorio-kitty-litter-perto-de-rockridge-4": {
+  "arquivo": "i-laboratorio-kitty-litter-perto-de-rockridge-4.webp",
+  "slug": "i-laboratorio-kitty-litter-perto-de-rockridge-4",
+  "site": "GTABase",
+  "url": "https://www.gtabase.com/gta-6/map/?feature=kitty-litter-lab"
  },
  "randy-invetero-coquette-d10": {
   "arquivo": "randy-invetero-coquette-d10.webp",
@@ -3022,5 +3802,47 @@
   "slug": "dobrao-d-cabanas",
   "site": "GTABase (Joseph Mesa)",
   "url": "https://www.gtabase.com/gta-6/map/?feature=treasure#treasure-006"
+ },
+ "passo-p37-bunker-presidencial-de-sharktooth-island-russo-s-2": {
+  "arquivo": "passo-p37-bunker-presidencial-de-sharktooth-island-russo-s-2.webp",
+  "slug": "passo-p37-bunker-presidencial-de-sharktooth-island-russo-s-2",
+  "site": "print do jogo enviado pelo dono (marca d'água Sportskeeda)",
+  "url": null
+ },
+ "passo-i-qr-code-nao-de-descarga-no-flushers-missao-the-f-5": {
+  "arquivo": "passo-i-qr-code-nao-de-descarga-no-flushers-missao-the-f-5.webp",
+  "slug": "passo-i-qr-code-nao-de-descarga-no-flushers-missao-the-f-5",
+  "site": "KeenGamer",
+  "url": "https://www.keengamer.com/articles/guides/gta-6-the-final-flush-walkthrough/"
+ },
+ "passo-i-qr-code-nao-de-descarga-no-flushers-missao-the-f-6": {
+  "arquivo": "passo-i-qr-code-nao-de-descarga-no-flushers-missao-the-f-6.webp",
+  "slug": "passo-i-qr-code-nao-de-descarga-no-flushers-missao-the-f-6",
+  "site": "KeenGamer",
+  "url": "https://www.keengamer.com/articles/guides/gta-6-the-final-flush-walkthrough/"
+ },
+ "passo-i-qr-code-nao-de-descarga-no-flushers-missao-the-f-7": {
+  "arquivo": "passo-i-qr-code-nao-de-descarga-no-flushers-missao-the-f-7.webp",
+  "slug": "passo-i-qr-code-nao-de-descarga-no-flushers-missao-the-f-7",
+  "site": "KeenGamer",
+  "url": "https://www.keengamer.com/articles/guides/gta-6-the-final-flush-walkthrough/"
+ },
+ "passo-i-dr-merle-e-os-no-flushers-the-final-flush-estran-5": {
+  "arquivo": "passo-i-dr-merle-e-os-no-flushers-the-final-flush-estran-5.webp",
+  "slug": "passo-i-dr-merle-e-os-no-flushers-the-final-flush-estran-5",
+  "site": "KeenGamer",
+  "url": "https://www.keengamer.com/articles/guides/gta-6-the-final-flush-walkthrough/"
+ },
+ "passo-i-dr-merle-e-os-no-flushers-the-final-flush-estran-6": {
+  "arquivo": "passo-i-dr-merle-e-os-no-flushers-the-final-flush-estran-6.webp",
+  "slug": "passo-i-dr-merle-e-os-no-flushers-the-final-flush-estran-6",
+  "site": "KeenGamer",
+  "url": "https://www.keengamer.com/articles/guides/gta-6-the-final-flush-walkthrough/"
+ },
+ "passo-i-dr-merle-e-os-no-flushers-the-final-flush-estran-7": {
+  "arquivo": "passo-i-dr-merle-e-os-no-flushers-the-final-flush-estran-7.webp",
+  "slug": "passo-i-dr-merle-e-os-no-flushers-the-final-flush-estran-7",
+  "site": "KeenGamer",
+  "url": "https://www.keengamer.com/articles/guides/gta-6-the-final-flush-walkthrough/"
  }
 }
