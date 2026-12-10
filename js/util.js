@@ -31,6 +31,8 @@
     // 30/11/2026: vieram do mapa da live (ícones assets/icones/assaltos.png e servicos.png)
     assaltos: { nome: "Assaltos e cofres", icone: "💰", cor: "#6f7dff" },
     servicos: { nome: "Serviços da cidade", icone: "🏙️", cor: "#8a97ff" },
+    // 10/12/2026: acrobacias e outras atividades (ícone assets/icones/atividades.png)
+    atividades: { nome: "Atividades e acrobacias", icone: "🏍️", cor: "#8affd9" },
   };
 
   // Tipos de veículo com ícone próprio (coluna "subtipo" dos pontos).
@@ -48,7 +50,7 @@
   // Conjunto de cartas e pinos das cartas: a cartinha dourada (assets/icones/carta.png, 28/11/2026,
   // arte do Flow aprovada pelo dono). Use iconeCategoria("carta", null, classe) ou passe
   // ehConjunto = true para um ponto de conjunto. Os outros colecionáveis seguem com a estrela.
-  const ICONE_CARTA = { nome: "carta", emoji: "🃏", v: "20261128b" };
+  const ICONE_CARTA = { nome: "carta", emoji: "🃏", v: "20261210" };
   function iconeCategoria(categoria, subtipo, classe, ehConjunto) {
     const carta = categoria === "carta" || !!ehConjunto;
     const cat = CATEGORIAS[categoria] || CATEGORIAS.misterios;

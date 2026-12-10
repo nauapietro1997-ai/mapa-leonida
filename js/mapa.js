@@ -131,7 +131,7 @@
 
   // Crédito obrigatório do fundo do jogo (CC BY 4.0): texto com links (map.gtadb.org e a licença)
   function creditoJogo() {
-    return 'Mapa: <a href="https://map.gtadb.org" target="_blank" rel="noopener noreferrer">gtadb.org</a> e colaboradores (<a href="https://creativecommons.org/licenses/by/4.0/deed.pt_BR" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>) · arte © Rockstar Games';
+    return 'Mapa: <a href="https://map.gtadb.org" target="_blank" rel="noopener noreferrer">gtadb.org</a> e colaboradores (<a href="https://creativecommons.org/licenses/by/4.0/deed.pt_BR" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>) · arte e ícones © Rockstar Games';
   }
 
   function criarMapa(elemento, opcoes) {

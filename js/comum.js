@@ -34,6 +34,8 @@
     // 30/11/2026: vieram do mapa da live; têm TIPOS (coluna subtipo, ver SUBTIPOS_CAT abaixo)
     assaltos: { nome: "Assaltos e cofres", cor: "#6f7dff" },
     servicos: { nome: "Serviços da cidade", cor: "#8a97ff" },
+    // 10/12/2026: acrobacias, voos, corridas... (vieram do mapa da live; cada atividade é um conjunto com pinos)
+    atividades: { nome: "Atividades e acrobacias", cor: "#8affd9" },
   };
   // ordem do carrossel: o que mais se procura primeiro
   const ORDEM = [
@@ -51,6 +53,7 @@
     "eventos",
     "estranhos",
     "missoes",
+    "atividades",
   ];
   // nomes no plural minúsculo para a entrada ("68 armas")
   const PLURAL = {
@@ -68,6 +71,7 @@
     acampamentos: ["acampamento", "acampamentos"],
     assaltos: ["lugar para assaltar", "lugares para assaltar"],
     servicos: ["serviço da cidade", "serviços da cidade"],
+    atividades: ["atividade", "atividades"],
   };
   // 29/11/2026: GRUPOS da lista de tipos (igual ao mapa da live). Categoria nova: ponha o id em
   // "categorias" do grupo certo; categoria fora de todos os grupos cai em "Outros" sozinha.
@@ -96,6 +100,7 @@
         "estranhos",
         "easter-eggs",
         "misterios",
+        "atividades",
       ],
     },
   ];
@@ -188,8 +193,15 @@
   // Ícones em silhueta (arte do Flow). ?v= troca o cache quando os ícones mudam (igual ao util.js).
   const SUBTIPOS = { moto: 1, barco: 1, aviao: 1, helicoptero: 1 };
   // acampamento: subtipo = gangue (ícone da gangue; sem ele, o da categoria)
-  function iconeSrc(categoria, ehConjunto, subtipo) {
-    if (ehConjunto) return "assets/icones/carta.png?v=20261128b";
+  // conj = tipo do conjunto (ícone do jogo, assets/icones/conj-<tipo>.png, 10/12/2026)
+  const ICONES_CONJ = new Set([
+    "meditacao", "waink", "leitura", "mural", "playlist", "salto", "ponte", "faca",
+    "basejump", "corrida", "moses", "standout", "randy",
+  ]);
+  function iconeSrc(categoria, ehConjunto, subtipo, conj) {
+    if (conj && ICONES_CONJ.has(conj))
+      return "assets/icones/conj-" + conj + ".png?v=20261210";
+    if (ehConjunto) return "assets/icones/carta.png?v=20261210";
     if (categoria === "acampamentos")
       return (
         "assets/icones/" +
@@ -203,7 +215,7 @@
         (ICONES_SUBTIPO.has(categoria + "-" + subtipo)
           ? categoria + "-" + subtipo
           : categoria) +
-        ".png?v=20261130"
+        ".png?v=20261210"
       );
     const nome =
       categoria === "veiculos" && SUBTIPOS[subtipo]
@@ -211,7 +223,7 @@
         : CATEGORIAS[categoria]
           ? categoria
           : "misterios";
-    return "assets/icones/" + nome + ".png?v=20261128";
+    return "assets/icones/" + nome + ".png?v=20261210";
   }
 
   // Zoom que o Leaflet escolhe no fitBounds (padding 8, zoomSnap 0.25): a entrada termina
@@ -289,6 +301,7 @@
     nomeSubtipo,
     ordemSubtipo,
     iconeSrc,
+    ICONES_CONJ,
     zoomEncaixe,
     reduzMovimento,
     quadrante,

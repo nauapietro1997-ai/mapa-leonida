@@ -379,6 +379,56 @@
       agrupar: false,
       nota: "Pino com “?” = posição de uma fonte só: confere no jogo.",
     },
+    // 10/12/2026: atividades (vieram do mapa da live)
+    salto: {
+      sing: "salto",
+      plu: "saltos",
+      de: "Salto · ",
+      agrupar: true,
+      nota: "Pino com “?” = posição de uma fonte só: confere no jogo.",
+    },
+    ponte: {
+      sing: "ponte",
+      plu: "pontes",
+      de: "Sob a ponte · ",
+      agrupar: true,
+      nota: "Passar por baixo da ponte, voando ou dirigindo. Pino com “?” = posição de uma fonte só: confere no jogo.",
+    },
+    faca: {
+      sing: "voo de faca",
+      plu: "voos de faca",
+      de: "Voo de faca · ",
+      agrupar: true,
+      nota: "Pino com “?” = posição de uma fonte só: confere no jogo.",
+    },
+    basejump: {
+      sing: "BASE jump",
+      plu: "BASE jumps",
+      de: "BASE jump · ",
+      agrupar: false,
+      nota: "Pino com “?” = posição de uma fonte só: confere no jogo.",
+    },
+    corrida: {
+      sing: "corrida",
+      plu: "corridas e drones",
+      de: "Corrida · ",
+      agrupar: true,
+      nota: "Pino com “?” = posição de uma fonte só: confere no jogo.",
+    },
+    moses: {
+      sing: "entrega",
+      plu: "entregas",
+      de: "Entrega · ",
+      agrupar: false,
+      nota: "Pino com “?” = posição de uma fonte só: confere no jogo.",
+    },
+    standout: {
+      sing: "veículo",
+      plu: "veículos",
+      de: "Veículo · ",
+      agrupar: true,
+      nota: "Veículos que se destacam no jogo. Pino com “?” = posição de uma fonte só: confere no jogo.",
+    },
   };
   const tipoConj = (p) => (p && conjTipo[p.slug]) || "carta";
   const cfgConj = (p) => TIPOS_CONJ[tipoConj(p)] || TIPOS_CONJ.carta;
@@ -388,9 +438,15 @@
       p.cat,
       p.ehConjunto && tipoConj(p) === "carta",
       p.cat === "acampamentos" ? p.gangue : p.subtipo,
+      p.ehConjunto && tipoConj(p) !== "carta"
+        ? tipoConj(p)
+        : randy && randy.slug === p.slug
+          ? "randy"
+          : null,
     );
   // ícone dos itens de um conjunto (pinos e linhas): cartinha nas cartas, o do tipo nos outros
-  const iconeItemConj = (p) => iconeSrc(p.cat, tipoConj(p) === "carta");
+  const iconeItemConj = (p) =>
+    iconeSrc(p.cat, tipoConj(p) === "carta", null, tipoConj(p));
   const qtdItem = (c) => Math.max(1, Number(c && c.quantidade) || 1);
 
   // ---------- Dados ----------
@@ -2583,7 +2639,7 @@
           " lugares no mapa",
       },
       el("img", {
-        src: iconeSrc(p.cat, false, "carro"),
+        src: iconeSrc(p.cat, false, "carro", "randy"),
         alt: "",
         width: 32,
         height: 32,
@@ -2606,7 +2662,7 @@
           "data-carro": c.chave,
         },
         el("img", {
-          src: iconeSrc("veiculos", false, "carro"),
+          src: iconeSrc("veiculos", false, "carro", "randy"),
           alt: "",
           width: 32,
           height: 32,
@@ -2864,7 +2920,7 @@
             cor: CATEGORIAS.veiculos.cor,
           },
           el("img", {
-            src: iconeSrc("veiculos", false, "carro"),
+            src: iconeSrc("veiculos", false, "carro", "randy"),
             alt: "",
             width: 24,
             height: 24,
